@@ -1,0 +1,8 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # path('admin/', admin.site.urls),
+    path('apply/', views.index, name="apply1"),
+    path('register/', views.applicationSaveView, name='apply')
+]

@@ -21,7 +21,8 @@ environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 SECRET_KEY = env('SECRET_KEY', default='S#perS3crEt_007')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env('DEBUG')
+# DEBUG = env('DEBUG')
+DEBUG = True
 
 # Assets Management
 ASSETS_ROOT = os.getenv('ASSETS_ROOT', '/static/assets') 
@@ -39,7 +40,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'apps.home'  # Enable the inner home (home)
+    'apps.home',# Enable the inner home (home)
+    'phonenumbers',
+    'phonenumber_field',
+    
+    'apply'
 ]
 
 MIDDLEWARE = [
@@ -80,24 +85,35 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.0/ref/settings/#databases
 
-if os.environ.get('DB_ENGINE') and os.environ.get('DB_ENGINE') == "mysql":
-    DATABASES = { 
-      'default': {
-        'ENGINE'  : 'django.db.backends.mysql', 
-        'NAME'    : os.getenv('DB_NAME'     , 'appseed_db'),
-        'USER'    : os.getenv('DB_USERNAME' , 'appseed_db_usr'),
-        'PASSWORD': os.getenv('DB_PASS'     , 'pass'),
-        'HOST'    : os.getenv('DB_HOST'     , 'localhost'),
-        'PORT'    : os.getenv('DB_PORT'     , 3306),
-        }, 
-    }
-else:
-    DATABASES = {
+DATABASES = { 
         'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': 'db.sqlite3',
+            'ENGINE'  : 'django.db.backends.postgresql', 
+            'NAME'    : os.getenv('DB_NAME'     , 'navy_manpower'),
+            'USER'    : os.getenv('DB_USERNAME' , 'navyuser'),
+            'PASSWORD': os.getenv('DB_PASS'     , 'Root1234#$'),
+            'HOST'    : os.getenv('DB_HOST'     , 'localhost'),
+            # 'PORT'    : os.getenv('DB_PORT'     , 3306),
+            }, 
         }
-    }
+
+# if os.environ.get('DB_ENGINE') and os.environ.get('DB_ENGINE') == "postgres":
+#     DATABASES = { 
+#       'default': {
+#         'ENGINE'  : 'django.db.backends.postgresql', 
+#         'NAME'    : os.getenv('DB_NAME'     , 'navy_manpower'),
+#         'USER'    : os.getenv('DB_USERNAME' , 'navyuser'),
+#         'PASSWORD': os.getenv('DB_PASS'     , 'Root1234#$'),
+#         'HOST'    : os.getenv('DB_HOST'     , 'localhost'),
+#         'PORT'    : os.getenv('DB_PORT'     , 3306),
+#         }, 
+#     }
+# else:
+#     DATABASES = {
+#         'default': {
+#             'ENGINE': 'django.db.backends.sqlite3',
+#             'NAME': 'db.sqlite3',
+#         }
+#     }
 
 # Password validation
 # https://docs.djangoproject.com/en/3.0/ref/settings/#auth-password-validators
