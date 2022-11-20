@@ -23,6 +23,13 @@ def applicationSaveView(request):
         context = {}
         context['form'] = forms.ApplicationForm()
 
+        # if request.device.is_mobile:
+        #     return render(request, 'mobile_application.html', context)
+        # else:
+        
+        print(request)
+            
+
         return render(request, 'application.html', context)
     elif request.method == "POST":
         form = forms.ApplicationForm(request.POST)

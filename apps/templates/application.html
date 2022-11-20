@@ -42,307 +42,252 @@
                         </div> {% endcomment %}
                     </div>
                     <div class="card-body">
-                        <form method="post" enctype="multipart/form-data">
-                            {% csrf_token %}
-                            {% if form.errors %}
-                            <p>
-                                There were some errors in the information you entered. Please correct the following:
-                            </p>
-                            <ul>
-                                {% for field in form %}
-                                {% if field.errors %}<li>{{ field.label }}: {{ field.errors|striptags }}</li>{% endif %}
-                                {% endfor %}
-                            </ul {% endif %} <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                        <div class="container">
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                {% if form.errors %}
+                                <p>
+                                    There were some errors in the information you entered. Please correct the following:
+                                </p>
+                                <ul>
+                                    {% for field in form %}
+                                    {% if field.errors %}
+                                    <li>
+                                        {{ field.label }}: {{ field.errors|striptags }}
+                                    </li>
+                                    {% endif %}
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="applicant_name">
+                                                    <span style="font-weight: bold;">
+                                                        Name:
+                                                    </span>
+                                                </label>
+                                                {{ form.applicant_name }}
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            &nbsp;
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="date_of_birth">
+                                                    <span style="font-weight: bold;">
+                                                        DoB:
+                                                    </span>
+                                                </label>
+                                                {{ form.date_of_birth }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <table>
-                                        <tbody>
-                                            <tr>
-                                                <td style="padding: 0;">
-                                                    <label for="applicant_name">Name: </label>
-                                                </td>
-                                                <td style="padding-left: 2vh;">
-                                                    {{ form.applicant_name }}
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="email_id">
+                                                    <span style="font-weight: bold;">
+                                                        Email:
+                                                    </span>
+                                                </label>
+                                                {{ form.email_id }}
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            &nbsp;
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="contact_number">
+                                                    <span style="font-weight: bold;">
+                                                        Mobile:
+                                                    </span>
+                                                </label>
+                                                {{ form.contact_number }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
+                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="ppo_number">
+                                                    <span style="font-weight: bold;">
+                                                        PPO Number :
+                                                    </span>
+                                                </label>
+                                                {{ form.ppo_number }}
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            &nbsp;
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="is_IT_Literate">
+                                                    <span style="font-weight: bold;">
+                                                        IT Literate:
+                                                    </span>
+                                                </label> &nbsp;
+                                                {{ form.is_IT_Literate }}
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <table>
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <label for="date_of_birth">DoB: </label>
-                                                </td>
-                                                <td style="padding-left: 2vh;">
-                                                    {{ form.date_of_birth }}
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
 
-                            <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="email_id">Email: </label>
-                                                    </td>
-                                                    <td style="padding-left: 2vh;">
-                                                        {{ form.email_id }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="contact_number">Mobile: </label>
-                                                    </td>
-                                                    <td style="padding-left: 0.5vh;">
-                                                        {{ form.contact_number }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="highest_qualification">
+                                                    <span style="font-weight: bold;">
+                                                        Highest Qualification:
+                                                    </span>
+                                                </label>
+                                                {{ form.highest_qualification}}
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            &nbsp;
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="highest_qualification_subject">
+                                                    <span style="font-weight: bold;">
+                                                        Subject:
+                                                    </span>
+                                                </label>
+                                                {{ form.subject }}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="ppo_number">PPO Number: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 2.0vh;">
-                                                        {{ form.ppo_number }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="is_IT_Literate">IT Literate: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.is_IT_Literate }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="gender">
+                                                    <span style="font-weight: bold;">
+                                                        Gender:
+                                                    </span>
+                                                </label>
+                                                {{ form.gender }}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="highest_qualification">Highest Qualification:
-                                                        </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.highest_qualification}}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                <div style="margin: 2vh 0 0.5vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="">
+                                                    <span style="font-weight: bold;">
+                                                        Location Preference:
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="highest_qualification_subject">Subject: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 2.0vh;">
-                                                        {{ form.subject }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="state_choice_1">
+                                                    <span style="font-weight: bold;">
+                                                        State:
+                                                    </span>
+                                                </label>
+                                                {{ form.state_choice_1 }}
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            &nbsp;
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="city_choice_2">
+                                                    <span style="font-weight: bold;">
+                                                        City:
+                                                    </span>
+                                                </label>
+                                                {{ form.city_choice_2 }}
 
-                            <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="gender">Gender: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.gender }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div style="margin: 2vh 0 0.5vh 0; font-weight: normal;">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="">Location Preference: </label>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="state_choice_2">
+                                                    <span style="font-weight: bold;">
+                                                        State:
+                                                    </span>
+                                                </label>
+                                                {{ form.state_choice_2 }}
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            &nbsp;
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="city_choice_2">
+                                                    <span style="font-weight: bold;">
+                                                        City:
+                                                    </span>
+                                                </label>
+                                                {{ form.city_choice_2 }}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="state_choice_1">State: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.state_choice_1 }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="city_choice_2">City: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.city_choice_2 }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="state_choice_2">State: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.state_choice_2 }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="city_choice_2">City: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.city_choice_2 }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="state_choice_3">State: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.state_choice_3 }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <label for="city_choice_3">City: </label>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding-left: 0.95vh;">
-                                                        {{ form.city_choice_3 }}
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="margin: 2vh 0 2vh 0; font-weight: bold;">
-                                <input type="submit" value="Submit">
-                            </div>
 
-                        </form>
+                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="state_choice_3">
+                                                    <span style="font-weight: bold;">
+                                                        State:
+                                                    </span>
+                                                </label>
+                                                {{ form.state_choice_3 }}
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-1">
+                                            &nbsp;
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="text-align: left;">
+                                                <label for="city_choice_3">
+                                                    <span style="font-weight: bold;">
+                                                        City:
+                                                    </span>
+                                                </label>
+                                                {{ form.city_choice_3 }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="font-weight: bold; align-items: center; text-align: center;">
+                                    <input type="submit" value="Submit">
+                                </div>
+                            </form>
+                        </div>
                     </div>
-
                 </div>
             </div>
         </div>
