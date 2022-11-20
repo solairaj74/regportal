@@ -4,6 +4,31 @@ from phonenumber_field.modelfields import PhoneNumberField
 # import uuid
 
 gender_choices = [("Male","Male"),("Female","Female"),("Others","Others")]
+
+qualification_choices = [
+    ('10th/HSC', '10th/HSC'),
+    ('12th/SSC', '12th/SSC'),
+    ('Diploma/ITI', 'Diploma/ITI'),
+    ('B.A.', 'B.A.'),
+    ('B.Sc', 'B.Sc'),
+    ('B.Com', 'B.Sc'),
+    ('B.E.', 'B.E.'),
+    ('B.Tech', 'B.Tech'),
+    ('B.Arch', 'B.Arch'),
+    ('B.C.A', 'B.C.A'),
+    ('B.B.A', 'B.B.A'),
+    ('M.A.', 'M.A.'),
+    ('M.Sc.', 'M.Sc.'),
+    ('M.Com', 'M.Com'),
+    ('M.E.', 'M.E.'),
+    ('M.Tech', 'M.Tech'),
+    ('M.Arch.', 'M.Arch.'),
+    ('M.C.A', 'M.C.A'),
+    ('M.B.A', 'M.B.A'),
+    ('Others', 'Others')
+]
+
+
 # Create your models here.
 
 class State(models.Model):
@@ -48,8 +73,20 @@ class Application(models.Model):
     contact_number = PhoneNumberField(unique=True, null=False, blank=False, region='IN')
     email_id = models.EmailField(verbose_name="Email")
     
-    permanent_address = models.TextField(verbose_name="Permanent Address", blank=False, unique=False, null=False)
-    communication_address = models.TextField(verbose_name="Communication Address", blank=False, unique=False, null=False)
+    ppo_number = models.CharField(
+        unique=True, blank=False, null=False, max_length=15)
+
+    is_IT_Literate = models.BooleanField(
+        default=False, unique=False, null=False, blank=False)
+
+    # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False, unique=False, null=False)
+    # communication_address = models.TextField(verbose_name="Communication Address", blank=False, unique=False, null=False)
+
+    highest_qualification = models.CharField(
+        max_length=15, choices=qualification_choices, verbose_name="Qualification", unique=False, null=False, blank=True)
+
+    subject = models.CharField(
+        max_length=30, null=True, blank=True, unique=False)
 
     state_choice_1 = models.ForeignKey(State, on_delete=models.CASCADE, related_name="State_1")
     city_choice_1 = models.ForeignKey(City, on_delete=models.CASCADE, related_name="City_1")
