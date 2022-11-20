@@ -43,7 +43,6 @@ INSTALLED_APPS = [
     'apps.home',# Enable the inner home (home)
     'phonenumbers',
     'phonenumber_field',
-    'mobiledetect',
     'apply'
 ]
 
@@ -56,7 +55,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'mobiledetect.middleware.DetectMiddleware',
 ]
 
 ROOT_URLCONF = 'core.urls'
