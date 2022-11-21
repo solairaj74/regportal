@@ -8,6 +8,7 @@
 {% block content %}
 
 <!-- [ Main Content ] start -->
+<!--suppress ALL -->
 <div class="pcoded-main-container">
     <div class="pcoded-content">
         <!-- [ Main Content ] start -->
@@ -18,32 +19,34 @@
 
                     <div class="card-header">
                         <h5>Fill Details</h5>
-                        {% comment %} <div class="card-header-right">
+                        {% comment %}
+                        <div class="card-header-right">
                             <div class="btn-group card-option">
-                                <button type="button" class="btn dropdown-toggle btn-icon" data-bs-toggle="dropdown"
-                                    aria-haspopup="true" aria-expanded="false">
+                                <button aria-expanded="false" aria-haspopup="true" class="btn dropdown-toggle btn-icon"
+                                        data-bs-toggle="dropdown" type="button">
                                     <i class="feather icon-more-horizontal"></i>
                                 </button>
                                 <ul class="list-unstyled card-option dropdown-menu dropdown-menu-end">
                                     <li class="dropdown-item full-card"><a href="#"><span><i
-                                                    class="feather icon-maximize"></i> maximize</span><span
-                                                style="display:none"><i class="feather icon-minimize"></i>
+                                            class="feather icon-maximize"></i> maximize</span><span
+                                            style="display:none"><i class="feather icon-minimize"></i>
                                                 Restore</span></a></li>
                                     <li class="dropdown-item minimize-card"><a href="#"><span><i
-                                                    class="feather icon-minus"></i> collapse</span><span
-                                                style="display:none"><i class="feather icon-plus"></i> expand</span></a>
+                                            class="feather icon-minus"></i> collapse</span><span
+                                            style="display:none"><i class="feather icon-plus"></i> expand</span></a>
                                     </li>
                                     <li class="dropdown-item reload-card"><a href="#"><i
-                                                class="feather icon-refresh-cw"></i> reload</a></li>
+                                            class="feather icon-refresh-cw"></i> reload</a></li>
                                     <li class="dropdown-item close-card"><a href="#"><i class="feather icon-trash"></i>
-                                            remove</a></li>
+                                        remove</a></li>
                                 </ul>
                             </div>
-                        </div> {% endcomment %}
+                        </div>
+                        {% endcomment %}
                     </div>
                     <div class="card-body">
                         <div class="container">
-                            <form method="post" enctype="multipart/form-data">
+                            <form enctype="multipart/form-data" method="post">
                                 {% csrf_token %}
                                 {% if form.errors %}
                                 <p>
