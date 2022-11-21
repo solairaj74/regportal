@@ -3,7 +3,7 @@ from phonenumber_field.modelfields import PhoneNumberField
 
 # import uuid
 
-gender_choices = [("Male","Male"),("Female","Female"),("Others","Others")]
+gender_choices = [("Male", "Male"), ("Female", "Female"), ("Others", "Others")]
 
 qualification_choices = [
     ('10th/HSC', '10th/HSC'),
@@ -34,7 +34,7 @@ qualification_choices = [
 class State(models.Model):
     state_name = models.CharField(verbose_name="State Name", unique=True, null=False, blank=False, max_length=100)
     short_code = models.CharField(verbose_name="State Code", unique=True, null=False, blank=False, max_length=10)
-    
+
     created_on = models.DateTimeField(
         null=False, blank=False, editable=False, verbose_name="Created On", auto_now_add=True)
 
@@ -44,10 +44,11 @@ class State(models.Model):
     def __str__(self):
         return str(self.state_name)
 
+
 class City(models.Model):
     city_name = models.CharField(verbose_name="City Name", unique=True, null=False, blank=False, max_length=120)
     short_code = models.CharField(verbose_name="City Code", unique=True, null=False, blank=False, max_length=10)
-    
+
     state_id = models.ForeignKey(State, on_delete=models.CASCADE)
 
     created_on = models.DateTimeField(
@@ -60,7 +61,8 @@ class City(models.Model):
         return str(self.city_name)
 
     class Meta:
-        verbose_name_plural="Cities"
+        verbose_name_plural = "Cities"
+
 
 class Application(models.Model):
     applicant_name = models.CharField(verbose_name="Applicant", unique=True, null=False, blank=False, max_length=100)
@@ -69,10 +71,10 @@ class Application(models.Model):
         verbose_name="DoB", unique=False, null=False, blank=False)
 
     gender = models.CharField(choices=gender_choices, max_length=25, null=True, blank=True)
-    
+
     contact_number = PhoneNumberField(unique=True, null=False, blank=False, region='IN')
     email_id = models.EmailField(verbose_name="Email")
-    
+
     ppo_number = models.CharField(
         unique=True, blank=False, null=False, max_length=15)
 
@@ -83,7 +85,8 @@ class Application(models.Model):
     # communication_address = models.TextField(verbose_name="Communication Address", blank=False, unique=False, null=False)
 
     highest_qualification = models.CharField(
-        max_length=15, choices=qualification_choices, verbose_name="Qualification", unique=False, null=False, blank=True)
+        max_length=15, choices=qualification_choices, verbose_name="Qualification", unique=False, null=False,
+        blank=True)
 
     subject = models.CharField(
         max_length=30, null=True, blank=True, unique=False)

@@ -1,5 +1,4 @@
 from django import forms
-# from phonenumber_field.wid import PhoneNumberField
 
 from . import models
 
@@ -56,7 +55,7 @@ class ApplicationForm(forms.ModelForm):
                     'class': 'form-control',
                 }
             ),
-            'is_IT_Literate': forms.widgets.CheckboxInput(                
+            'is_IT_Literate': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'slider form-check-input',
                 },
