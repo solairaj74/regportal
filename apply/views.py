@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from . import forms, models
 import datetime
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -17,7 +18,7 @@ def fetch_states_list(request):
     if request.method == "GET":
         states_info = models.State.objects.all().values('state_name', 'short_code')
 
-
+@login_required
 def applicationSaveView(request):
     if request.method == "GET":
         context = {}
