@@ -20244,6 +20244,10 @@ textarea.form-control-lg {
     }
 }
 
+.form-group {
+    margin-bottom: 2em;
+}
+
 .custom-controls-stacked .radio input[type=radio] + .cr:after {
     top: 15px;
 }

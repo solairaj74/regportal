@@ -1,11 +1,12 @@
 import datetime
+import json 
 
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 
-from . import forms, models
-import datetime
-from django.contrib.auth.decorators import login_required
+
+from . import forms
+from .models import State, City
 
 # Create your views here.
 
@@ -32,10 +33,53 @@ def index(request):
 
 
 def fetch_states_list(request):
-    if request.method == "GET":
-        states_info = models.State.objects.all().values('state_name', 'short_code')
+    if request.method == "POST":
+        states_info = State.objects.all().values()
 
-@login_required
+def fetch_cities(request):
+    if request.method == "POST":
+        request_body = json.loads(request.body)
+
+        # print(type(request_body))
+        # print(request_body)
+        state_id = request_body['state']
+
+        selected_center_id_list = request_body['cities']
+
+        if state_id != None and selected_center_id_list!=None:
+            center_list_primary = City.objects.filter(state_id = state_id).exclude(id__in=selected_center_id_list).values('id', 'city_name', 'state_id')
+            # center_list = center_list_primary.exclude(id__in)
+
+
+            return JsonResponse(list(center_list_primary), safe=False)
+        else:
+            return JsonResponse([], safe=False)
+    else: 
+        print("empty")
+        return JsonResponse([], safe=False)
+
+def test_method(state_id, selected_center_id_list):
+    if state_id != None and selected_center_id_list!=None:
+        center_list_primary = City.objects.filter(state_id = state_id).exclude(id__in=selected_center_id_list).values('id', 'city_name', 'state_id')
+        # center_list = center_list_primary.exclude(id__in)
+        return center_list_primary
+    else: 
+        return []
+
+def fetch_state_name(state_id):
+    print("filter state ", state_id)
+    state_name = State.objects.filter(id=state_id).values('id', 'state_name')
+    print(state_name)
+
+    return state_name[0]
+
+def fetch_city_name(city_id):
+    print("filter city ", city_id)
+    city_name = City.objects.filter(id=city_id).values('id', 'city_name')
+    print(city_name)
+
+    return city_name[0]
+
 def application_save_view(request):
     print(request.user.email)
     if request.method == "GET":
@@ -45,17 +89,36 @@ def application_save_view(request):
     elif request.method == "POST":
         form = forms.ApplicationForm(request.POST)
 
-        print(form.is_valid())
+        # print()
+
+        print("form is save")
+        # print(form.is_valid())
+
+        context = {}
 
         if form.is_valid():
-            form_data = form.save()
-            context = {'form': form_data}
+            # form_data = form.save(commit=False)
+
+            for field in form:
+                if field.errors != "" and field.errors != None:
+                    # print("name" ,field.name)
+                    if field.name in ['state_choice_1', 'state_choice_2', 'state_choice_3']:
+                        context[field.name] = fetch_state_name(field.value())
+                    elif field.name in ['city_choice_1', 'city_choice_2', 'city_choice_3']:
+                        context[field.name] = fetch_city_name(field.value())
+                    else:
+                        context[field.name] = field.value()
+
+            print(context)
+
 
             # return render(request, 'success.html', context)
-            return render(request, 'application.html', context)
+            return render(request, 'application_preview.html', {"form": context})
 
         else:
             context = {}
-            return render(request, 'application.html', context)
+            # print(context)
+
+            return render(request, 'application.html', {"form": context})
     else:
         return HttpResponse(request, htmlErrorCode)
