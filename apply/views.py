@@ -1,7 +1,9 @@
 import datetime
+import json 
 
 from django.http import HttpResponse
 from django.shortcuts import render
+
 
 from . import forms
 from .models import State, City
@@ -36,18 +38,25 @@ def fetch_states_list(request):
 
 def fetch_cities(request):
     if request.method == "POST":
-        state_id = request.POST['state']
+        request_body = json.loads(request.body)
 
-        selected_center_id_list = request.POST['cities']
+        # print(type(request_body))
+        # print(request_body)
+        state_id = request_body['state']
+
+        selected_center_id_list = request_body['cities']
 
         if state_id != None and selected_center_id_list!=None:
             center_list_primary = City.objects.filter(state_id = state_id).exclude(id__in=selected_center_id_list).values('id', 'city_name', 'state_id')
             # center_list = center_list_primary.exclude(id__in)
-            return center_list_primary
+
+
+            return JsonResponse(list(center_list_primary), safe=False)
         else:
-            return []
+            return JsonResponse([], safe=False)
     else: 
-        return []
+        print("empty")
+        return JsonResponse([], safe=False)
 
 def test_method(state_id, selected_center_id_list):
     if state_id != None and selected_center_id_list!=None:
