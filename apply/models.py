@@ -78,9 +78,6 @@ class Application(models.Model):
     ppo_number = models.CharField(
         unique=True, blank=False, null=False, max_length=15)
 
-    is_IT_Literate = models.BooleanField(
-        default=False, unique=False, null=False, blank=False)
-
     # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False, unique=False, null=False)
     # communication_address = models.TextField(verbose_name="Communication Address", blank=False, unique=False, null=False)
 
@@ -91,6 +88,8 @@ class Application(models.Model):
     subject = models.CharField(
         max_length=30, null=True, blank=True, unique=False)
 
+    known_languages = models.CharField(max_length=120, unique=False, null=False, blank=False, help_text="Separate by comma.")
+
     state_choice_1 = models.ForeignKey(State, on_delete=models.CASCADE, related_name="State_1")
     city_choice_1 = models.ForeignKey(City, on_delete=models.CASCADE, related_name="City_1")
 
@@ -99,6 +98,17 @@ class Application(models.Model):
 
     state_choice_3 = models.ForeignKey(State, on_delete=models.CASCADE, related_name="State_3")
     city_choice_3 = models.ForeignKey(City, on_delete=models.CASCADE, related_name="City_3")
+
+    installed_os = models.BooleanField(default=False)
+    network_config = models.BooleanField(default=False)
+
+    can_use_terminal = models.BooleanField(default=False)
+    basic_web_office = models.BooleanField(default=False)
+
+    managed_cbt = models.BooleanField(default=False)
+    travel_willing = models.BooleanField(default=False)
+    
+
 
     created_on = models.DateTimeField(
         null=False, blank=False, editable=False, verbose_name="Created On", auto_now_add=True)

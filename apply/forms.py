@@ -4,12 +4,13 @@ from . import models
 
 
 class ApplicationForm(forms.ModelForm):
-    
+
     def __init__(self, *args, **kwargs):
         super(ApplicationForm, self).__init__(*args, **kwargs)
         # self.fields['city_choice_1'].choices = []
         # self.fields['city_choice_2'].choices = []
         # self.fields['city_choice_3'].choices = []
+
     class Meta:
         model = models.Application
         fields = (
@@ -19,7 +20,7 @@ class ApplicationForm(forms.ModelForm):
             "contact_number",
             "email_id",
             'ppo_number',
-            'is_IT_Literate',
+            'known_languages',
             "highest_qualification",
             "subject",
             "state_choice_1",
@@ -28,6 +29,12 @@ class ApplicationForm(forms.ModelForm):
             "city_choice_2",
             "state_choice_3",
             "city_choice_3",
+            'installed_os',
+            'network_config',
+            'can_use_terminal',
+            'basic_web_office',
+            'managed_cbt',
+            'travel_willing',
         )
         widgets = {
             'date_of_birth': forms.widgets.DateInput(
@@ -62,11 +69,6 @@ class ApplicationForm(forms.ModelForm):
                     'class': 'form-control',
                 }
             ),
-            'is_IT_Literate': forms.widgets.CheckboxInput(
-                attrs={
-                    'class': 'slider form-check-input',
-                },
-            ),
             'highest_qualification': forms.widgets.Select(
                 attrs={
                     'class': 'form-select'
@@ -77,6 +79,42 @@ class ApplicationForm(forms.ModelForm):
                     'class': 'form-control',
                 }
             ),
+            'known_languages': forms.widgets.TextInput(
+                attrs={
+                    'class': 'form-control'
+                }
+            ),
+            'installed_os': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-control'
+                }
+            ),
+            'network_config': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-control'
+                }
+            ),
+            'can_use_terminal': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-control'
+                }
+            ),
+            'basic_web_office': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-control'
+                }
+            ),
+            'managed_cbt': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-control'
+                }
+            ),
+            'travel_willing': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-control'
+                }
+            ),
+
             'state_choice_1': forms.widgets.Select(
                 attrs={
                     'class': 'form-select'

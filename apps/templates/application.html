@@ -105,13 +105,14 @@
                                                     {% if form.subject.errors %}<div class="invalid-feedback">{{ form.subject.errors|striptags }}</div>{% endif %}
                                                 </div>
                                             </div>
-                                            <div class="col-md-3">
+                                            {% comment %} <div class="col-md-3">
                                                 <div class="form-check mt-4">
                                                     {{ form.is_IT_Literate }}
                                                     <label class="form-label" for="is_IT_Literate">IT Literate</label>
                                                 </div>
-                                            </div>
+                                            </div> {% endcomment %}
                                         </div>
+                                        
                                         <div class="row g-3">
                                             <h5>Location Preference</h5>
                                             {% comment %} <div class="col-md-3">
@@ -232,6 +233,7 @@
                 }),
                 success: function (result) {
                     console.log(result);
+                    
                 }
             });
         })
