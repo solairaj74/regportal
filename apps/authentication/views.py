@@ -9,7 +9,14 @@ from django.utils.encoding import force_bytes, force_str
 from django.core.mail import EmailMessage
 from django.contrib import messages
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
-import six  
+import six
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+
+emailUserName = 'projectmgmt@cdac.in'
+emailPassword = 'Root123456#$'
+subject = 'Email Verification'
 
 class AccountActivationTokenGenerator(PasswordResetTokenGenerator):
     def _make_hash_value(self, user, timestamp):
@@ -56,6 +63,40 @@ def activateEmail(request, user, to_email):
         messages.error(request, f'Problem sending email to {to_email}, check if you typed it correctly.')
 
 
+def send_mail(request, user, to_email):
+    try:
+        server = smtplib.SMTP('smtp.cdac.in', 25)
+        server.starttls()
+        server.login(emailUserName, emailPassword)
+     
+        msg = MIMEMultipart()
+        msg['From'] = emailUserName
+        msg['To'] = to_email
+        msg['Subject'] = subject
+ 
+        # msg.attach(MIMEText(messsageContent, 'plain'))
+        html = render_to_string("accounts/template_activate_account.html", {
+            'user': user.username,
+            'domain': get_current_site(request).domain,
+            'uid': urlsafe_base64_encode(force_bytes(user.pk)),
+            'token': account_activation_token.make_token(user),
+            "protocol": 'https' if request.is_secure() else 'http'
+        })
+        msg.attach(MIMEText(html, 'html'))
+        text = msg.as_string()
+
+
+        server.sendmail(emailUserName, to_email, text)
+
+        print(f'Email sent to {to_email}')
+        if server.send():
+            messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
+                    received activation link to confirm and complete the registration. <b>Note:</b> Check your spam folder.')
+        else:
+            messages.error(request, f'Problem sending email to {to_email}, check if you typed it correctly.')
+
+    except Exception as e:
+        print(f"Error in sending email : {e}")
 
 
 def login_view(request):
@@ -93,7 +134,8 @@ def register_user(request):
             user = form.save(commit=False)
             user.is_active=False
             user.save()
-            activateEmail(request, user, form.cleaned_data.get('email'))
+            # activateEmail(request, user, form.cleaned_data.get('email'))
+            send_mail(request, user, form.cleaned_data.get('email'))
 
             username = form.cleaned_data.get("username")
             raw_password = form.cleaned_data.get("password1")

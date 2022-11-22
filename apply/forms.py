@@ -1,5 +1,4 @@
 from django import forms
-# from phonenumber_field.wid import PhoneNumberField
 
 from . import models
 
@@ -13,8 +12,10 @@ class ApplicationForm(forms.ModelForm):
             "gender",
             "contact_number",
             "email_id",
-            "permanent_address",
-            "communication_address",
+            'ppo_number',
+            'is_IT_Literate',
+            "highest_qualification",
+            "subject",
             "state_choice_1",
             "city_choice_1",
             "state_choice_2",
@@ -23,69 +24,81 @@ class ApplicationForm(forms.ModelForm):
             "city_choice_3",
         )
         widgets = {
-            'applicant_name': forms.widgets.TextInput(
-                attrs={
-                    'class': 'form-control',
-                }
-            ),
             'date_of_birth': forms.widgets.DateInput(
                 attrs={
                     'type': 'date',
                     'class': 'form-control',
                 }
             ),
-            "gender": forms.widgets.Select(
+            'applicant_name': forms.widgets.TextInput(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-control',
+                }
+            ),
+            'gender': forms.widgets.Select(
+                attrs={
+                    'class': 'form-control',
+                }
+            ),
+            'contact_number': forms.widgets.TextInput(
+                attrs={
+                    'class': 'form-control',
+                }
+            ),
+            'email_id': forms.widgets.EmailInput(
+                attrs={
+                    'class': 'form-control',
+                    'readonly': True
+                }
+            ),
+            'ppo_number': forms.widgets.TextInput(
+                attrs={
+                    'class': 'form-control',
+                }
+            ),
+            'is_IT_Literate': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'slider form-check-input',
                 },
             ),
-            "contact_number": forms.TextInput(
+            'highest_qualification': forms.widgets.Select(
                 attrs={
                     'class': 'form-control'
                 }
             ),
-            "email_id": forms.widgets.EmailInput(
+            'subject': forms.widgets.TextInput(
+                attrs={
+                    'class': 'form-control',
+                }
+            ),
+            'state_choice_1': forms.widgets.Select(
                 attrs={
                     'class': 'form-control'
-                },
+                }
             ),
-            "permanent_address": forms.widgets.Textarea(
+            'city_choice_1': forms.widgets.Select(
                 attrs={
                     'class': 'form-control'
-                },
+                }
             ),
-            "communication_address": forms.widgets.Textarea(
+            'state_choice_2': forms.widgets.Select(
                 attrs={
                     'class': 'form-control'
-                },
+                }
             ),
-            "state_choice_1": forms.widgets.Select(
+            'city_choice_2': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
-                },
+                    'class': 'form-control'
+                }
             ),
-            "city_choice_1": forms.widgets.Select(
+            'state_choice_3': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
-                },
+                    'class': 'form-control'
+                }
             ),
-            "state_choice_2": forms.widgets.Select(
+            'city_choice_3': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
-                },
-            ),
-            "city_choice_2": forms.widgets.Select(
-                attrs={
-                    'class': 'form-select'
-                },
-            ),
-            "state_choice_3": forms.widgets.Select(
-                attrs={'class': 'form-select'
-                },
-            ),
-            "city_choice_3": forms.widgets.Select(
-                attrs={
-                    'class': 'form-select'
-                },
+                    'class': 'form-control'
+                }
             ),
         }

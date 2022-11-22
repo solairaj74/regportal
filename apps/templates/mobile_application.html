@@ -1,0 +1,84 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Sample page {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}{% endblock stylesheets %}
+
+{% block content %}
+
+<!-- [ Main Content ] start -->
+<div class="pcoded-main-container">
+    <div class="pcoded-content">
+        <!-- [ Main Content ] start -->
+        <div class="row">
+            <!-- [ sample-page ] start -->
+            <div class="col-sm-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <h5>Fill Details</h5>
+                        {% comment %}
+                        <div class="card-header-right">
+                            <div class="btn-group card-option">
+                                <button aria-expanded="false" aria-haspopup="true" class="btn dropdown-toggle btn-icon"
+                                        data-bs-toggle="dropdown" type="button">
+                                    <i class="feather icon-more-horizontal"></i>
+                                </button>
+                                <ul class="list-unstyled card-option dropdown-menu dropdown-menu-end">
+                                    <li class="dropdown-item full-card"><a href="#"><span><i
+                                            class="feather icon-maximize"></i> maximize</span><span
+                                            style="display:none"><i class="feather icon-minimize"></i>
+                                                Restore</span></a></li>
+                                    <li class="dropdown-item minimize-card"><a href="#"><span><i
+                                            class="feather icon-minus"></i> collapse</span><span
+                                            style="display:none"><i class="feather icon-plus"></i> expand</span></a>
+                                    </li>
+                                    <li class="dropdown-item reload-card"><a href="#"><i
+                                            class="feather icon-refresh-cw"></i> reload</a></li>
+                                    <li class="dropdown-item close-card"><a href="#"><i class="feather icon-trash"></i>
+                                        remove</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        {% endcomment %}
+                    </div>
+                    <div class="card-body">
+                        <form enctype="multipart/form-data" method="post">
+                            {% csrf_token %}
+                            {% if form.errors %}
+                            <p>
+                                There were some errors in the information you entered. Please correct the following:
+                            </p>
+                            <ul>
+                                {% for field in form %}
+                                {% if field.errors %}
+                                <li>{{ field.label }}: {{ field.errors|striptags }}</li>
+                                {% endif %}
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                            <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
+
+                                {{form.as_table}}
+                            </div>
+
+                            <div style="margin: 2vh 0 2vh 0; font-weight: bold; align-items: center; text-align: center;">
+                                <input type="submit" value="Submit">
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- [ sample-page ] end -->
+    </div>
+    <!-- [ Main Content ] end -->
+</div>
+<!-- [ Main Content ] end -->
+<!--</div>-->
+{% endblock content %}
+
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}{% endblock javascripts %}

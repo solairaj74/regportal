@@ -1,10 +1,27 @@
-from django.shortcuts import render
+import datetime
+
 from django.http import HttpResponse
+from django.shortcuts import render
+
 from . import forms, models
 import datetime
 from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+
+
+htmlErrorCode = """
+    <html>
+    <head>
+    <title>
+    Error
+    </title>
+    </head>
+    <body style='text-align: center; vertical-align: center;'>
+    Invalid request Type
+    </body>
+    </html>
+    """
 
 
 def index(request):
@@ -19,28 +36,26 @@ def fetch_states_list(request):
         states_info = models.State.objects.all().values('state_name', 'short_code')
 
 @login_required
-def applicationSaveView(request):
+def application_save_view(request):
+    print(request.user.email)
     if request.method == "GET":
-        context = {}
-        context['form'] = forms.ApplicationForm()
+        context = {'form': forms.ApplicationForm(initial={'email_id': request.user.email})}
 
         return render(request, 'application.html', context)
     elif request.method == "POST":
         form = forms.ApplicationForm(request.POST)
-        
+
         print(form.is_valid())
 
         if form.is_valid():
             form_data = form.save()
-            context = {}
-            context['form'] = form_data
+            context = {'form': form_data}
 
             # return render(request, 'success.html', context)
             return render(request, 'application.html', context)
-            
+
         else:
             context = {}
             return render(request, 'application.html', context)
-
     else:
         return HttpResponse(request, htmlErrorCode)
