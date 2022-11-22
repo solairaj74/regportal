@@ -1,334 +1,204 @@
 {% extends "layouts/base.html" %}
-
-{% block title %} Sample page {% endblock %}
-
+{% block title %} Fill Details {% endblock %}
 <!-- Specific Page CSS goes HERE  -->
-{% block stylesheets %}{% endblock stylesheets %}
-
+{% block stylesheets %}
+{% endblock stylesheets %}
 {% block content %}
-
-<!-- [ Main Content ] start -->
-<!--suppress ALL -->
-<div class="pcoded-main-container">
-    <div class="pcoded-content">
-        <!-- [ Main Content ] start -->
-        <div class="row">
-            <!-- [ sample-page ] start -->
-            <div class="col-sm-12">
-                <div class="card">
-
-                    <div class="card-header">
-                        <h5>Fill Details</h5>
-                        {% comment %}
+    <!-- [ Main Content ] start -->
+    <!--suppress ALL -->
+    <div class="pcoded-main-container">
+        <div class="pcoded-content">
+            <!-- [ Main Content ] start -->
+            <div class="row">
+                <!-- [ sample-page ] start -->
+                <div class="col-sm-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Fill Details</h5>
+                            {% comment %}
                         <div class="card-header-right">
                             <div class="btn-group card-option">
-                                <button aria-expanded="false" aria-haspopup="true" class="btn dropdown-toggle btn-icon"
-                                        data-bs-toggle="dropdown" type="button">
+                                <button aria-expanded="false" aria-haspopup="true" class="btn dropdown-toggle btn-icon" data-bs-toggle="dropdown" type="button">
                                     <i class="feather icon-more-horizontal"></i>
                                 </button>
                                 <ul class="list-unstyled card-option dropdown-menu dropdown-menu-end">
-                                    <li class="dropdown-item full-card"><a href="#"><span><i
-                                            class="feather icon-maximize"></i> maximize</span><span
-                                            style="display:none"><i class="feather icon-minimize"></i>
+                                    <li class="dropdown-item full-card"><a href="#"><span><i class="feather icon-maximize"></i> maximize</span><span style="display:none"><i class="feather icon-minimize"></i>
                                                 Restore</span></a></li>
-                                    <li class="dropdown-item minimize-card"><a href="#"><span><i
-                                            class="feather icon-minus"></i> collapse</span><span
-                                            style="display:none"><i class="feather icon-plus"></i> expand</span></a>
+                                    <li class="dropdown-item minimize-card"><a href="#"><span><i class="feather icon-minus"></i> collapse</span><span style="display:none"><i class="feather icon-plus"></i> expand</span></a>
                                     </li>
-                                    <li class="dropdown-item reload-card"><a href="#"><i
-                                            class="feather icon-refresh-cw"></i> reload</a></li>
+                                    <li class="dropdown-item reload-card"><a href="#"><i class="feather icon-refresh-cw"></i> reload</a></li>
                                     <li class="dropdown-item close-card"><a href="#"><i class="feather icon-trash"></i>
                                         remove</a></li>
                                 </ul>
                             </div>
                         </div>
-                        {% endcomment %}
-                    </div>
-                    <div class="card-body">
-                        <div class="container">
-                            <form enctype="multipart/form-data" method="post">
-                                {% csrf_token %}
-                                {% if form.errors %}
-                                <p>
-                                    There were some errors in the information you entered. Please correct the following:
-                                </p>
-                                <ul>
-                                    {% for field in form %}
-                                    {% if field.errors %}
-                                    <li>
-                                        {{ field.label }}: {{ field.errors|striptags }}
-                                    </li>
+                            {% endcomment %}
+                        </div>
+                        <div class="card-body">
+                            <div class="container">
+                                <form enctype="multipart/form-data" method="post">
+                                    {% csrf_token %}
+                                    {% if form.errors %}
+                                        <p>
+                                            There were some errors in the information you entered. Please correct the following:
+                                        </p>
+                                        <ul>
+                                            {% for field in form %}
+                                                {% if field.errors %}<li>{{ field.label }}: {{ field.errors|striptags }}</li>{% endif %}
+                                            {% endfor %}
+                                        </ul>
                                     {% endif %}
-                                    {% endfor %}
-                                </ul>
-                                {% endif %}
-                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
+                                    <div class="row g-3">
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="applicant_name">
-                                                    <span style="font-weight: bold;">
-                                                        Name:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="applicant_name">
+                                                    Name
                                                 </label>
                                                 {{ form.applicant_name }}
                                             </div>
                                         </div>
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="date_of_birth">
-                                                    <span style="font-weight: bold;">
-                                                        DoB:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="date_of_birth">
+                                                    DoB
                                                 </label>
                                                 {{ form.date_of_birth }}
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="email_id">
-                                                    <span style="font-weight: bold;">
-                                                        Email:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="email_id">
+                                                    Email
                                                 </label>
                                                 {{ form.email_id }}
                                             </div>
                                         </div>
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="contact_number">
-                                                    <span style="font-weight: bold;">
-                                                        Mobile:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="contact_number">
+                                                    Mobile
                                                 </label>
                                                 {{ form.contact_number }}
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="ppo_number">
-                                                    <span style="font-weight: bold;">
-                                                        PPO Number :
-                                                    </span>
-                                                </label>
-                                                {{ form.ppo_number }}
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="is_IT_Literate">
-                                                    <span style="font-weight: bold;">
-                                                        IT Literate:
-                                                    </span>
-                                                </label> &nbsp;
-                                                {{ form.is_IT_Literate }}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="highest_qualification">
-                                                    <span style="font-weight: bold;">
-                                                        Highest Qualification:
-                                                    </span>
-                                                </label>
-                                                {{ form.highest_qualification}}
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="highest_qualification_subject">
-                                                    <span style="font-weight: bold;">
-                                                        Subject:
-                                                    </span>
-                                                </label>
-                                                {{ form.subject }}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="gender">
-                                                    <span style="font-weight: bold;">
-                                                        Gender:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="gender">
+                                                    Gender
                                                 </label>
                                                 {{ form.gender }}
                                             </div>
                                         </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label class="form-label" for="ppo_number">
+                                                    PPO Number 
+                                                </label>
+                                                {{ form.ppo_number }}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-
-                                <div style="margin: 2vh 0 0.5vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
+                                    <div class="row g-3">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label class="form-label" for="highest_qualification">
+                                                    Highest Qualification
+                                                </label>
+                                                {{ form.highest_qualification }}
+                                            </div>
                                         </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="">
-                                                    <span style="font-weight: bold;">
-                                                        Location Preference:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="highest_qualification_subject">
+                                                    Subject
+                                                </label>
+                                                {{ form.subject }}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-check mt-4">
+                                                {{ form.is_IT_Literate }}
+                                                <label class="form-label" for="is_IT_Literate">
+                                                    IT Literate
                                                 </label>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
+                                    <div class="row g-3">
+                                        <h5>Location Preference</h5>
+                                        {% comment %} <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label class="form-label" for="">
+                                                    Location Preference
+                                                </label>
+                                            </div>
+                                        </div> {% endcomment %}
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="state_choice_1">
-                                                    <span style="font-weight: bold;">
-                                                        State:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="state_choice_1">
+                                                    State 1
                                                 </label>
                                                 {{ form.state_choice_1 }}
                                             </div>
                                         </div>
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="city_choice_2">
-                                                    <span style="font-weight: bold;">
-                                                        City:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="city_choice_1">
+                                                    City 1
                                                 </label>
-                                                {{ form.city_choice_2 }}
-
+                                                {{ form.city_choice_1 }}
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="state_choice_2">
-                                                    <span style="font-weight: bold;">
-                                                        State:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="state_choice_2">
+                                                    State 2
                                                 </label>
                                                 {{ form.state_choice_2 }}
                                             </div>
                                         </div>
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="city_choice_2">
-                                                    <span style="font-weight: bold;">
-                                                        City:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="city_choice_2">
+                                                    City 2
                                                 </label>
                                                 {{ form.city_choice_2 }}
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div style="margin: 2vh 0 2vh 0; font-weight: normal;">
-                                    <div class="row">
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="state_choice_3">
-                                                    <span style="font-weight: bold;">
-                                                        State:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="state_choice_3">
+                                                    State 3
                                                 </label>
                                                 {{ form.state_choice_3 }}
                                             </div>
                                         </div>
-                                        <div class="col-sm-1">
-                                            &nbsp;
-                                        </div>
                                         <div class="col-md-3">
-                                            <div class="form-group" style="text-align: left;">
-                                                <label for="city_choice_3">
-                                                    <span style="font-weight: bold;">
-                                                        City:
-                                                    </span>
+                                            <div class="form-group">
+                                                <label class="form-label" for="city_choice_3">
+                                                    City 3
                                                 </label>
                                                 {{ form.city_choice_3 }}
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-
-                                <div style="font-weight: bold; align-items: center; text-align: center;">
-                                    <input type="submit" value="Submit">
-                                </div>
-                            </form>
+                                    <div style="font-weight: bold; align-items: center; text-align: center;">
+                                        <input class="btn btn-primary" type="submit" value="Submit">
+                                        <button class="btn btn-danger" type="reset">Reset</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <!-- [ sample-page ] end -->
         </div>
-        <!-- [ sample-page ] end -->
+        <!-- [ Main Content ] end -->
     </div>
-    <!-- [ Main Content ] end -->
-</div>
 </div>
 <!-- [ Main Content ] end -->
-
 {% endblock content %}
-
 <!-- Specific Page JS goes HERE  -->
-{% block javascripts %}{% endblock javascripts %}
+{% block javascripts %}
+{% endblock javascripts %}

@@ -72,14 +72,9 @@ def fetch_city_name(city_id):
     return city_name[0]
 
 def application_save_view(request):
+    print(request.user.email)
     if request.method == "GET":
-        context = {'form': forms.ApplicationForm()}
-
-        # if request.device.is_mobile:
-        #     return render(request, 'mobile_application.html', context)
-        # else:
-
-        print(request)
+        context = {'form': forms.ApplicationForm(initial={'email_id': request.user.email})}
 
         return render(request, 'application.html', context)
     elif request.method == "POST":

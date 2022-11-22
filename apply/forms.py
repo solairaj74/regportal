@@ -4,6 +4,12 @@ from . import models
 
 
 class ApplicationForm(forms.ModelForm):
+    
+    def __init__(self, *args, **kwargs):
+        super(ApplicationForm, self).__init__(*args, **kwargs)
+        # self.fields['city_choice_1'].choices = []
+        # self.fields['city_choice_2'].choices = []
+        # self.fields['city_choice_3'].choices = []
     class Meta:
         model = models.Application
         fields = (
@@ -37,8 +43,8 @@ class ApplicationForm(forms.ModelForm):
             ),
             'gender': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control',
-                }
+                    'class': 'form-select',
+                },
             ),
             'contact_number': forms.widgets.TextInput(
                 attrs={
@@ -48,6 +54,7 @@ class ApplicationForm(forms.ModelForm):
             'email_id': forms.widgets.EmailInput(
                 attrs={
                     'class': 'form-control',
+                    'readonly': True
                 }
             ),
             'ppo_number': forms.widgets.TextInput(
@@ -62,7 +69,7 @@ class ApplicationForm(forms.ModelForm):
             ),
             'highest_qualification': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-select'
                 }
             ),
             'subject': forms.widgets.TextInput(
@@ -72,32 +79,32 @@ class ApplicationForm(forms.ModelForm):
             ),
             'state_choice_1': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-select'
                 }
             ),
             'city_choice_1': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-select'
                 }
             ),
             'state_choice_2': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-select'
                 }
             ),
             'city_choice_2': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-select'
                 }
             ),
             'state_choice_3': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-select'
                 }
             ),
             'city_choice_3': forms.widgets.Select(
                 attrs={
-                    'class': 'form-control'
+                    'class': 'form-select'
                 }
             ),
         }
