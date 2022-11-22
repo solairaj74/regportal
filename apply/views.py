@@ -48,6 +48,7 @@ def application_save_view(request):
         print(form.is_valid())
 
         if form.is_valid():
+            print(form.is_valid())
             form_data = form.save()
             context = {'form': form_data}
 
@@ -55,7 +56,9 @@ def application_save_view(request):
             return render(request, 'application.html', context)
 
         else:
-            context = {}
+            for field in form.errors:
+                form[field].field.widget.attrs['class'] += ' is-invalid'
+            context = {'form': form}
             return render(request, 'application.html', context)
     else:
         return HttpResponse(request, htmlErrorCode)
