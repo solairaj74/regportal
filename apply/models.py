@@ -70,7 +70,7 @@ class City(models.Model):
 
 class Application(models.Model):
     applicant_name = models.CharField(
-        verbose_name="Applicant", unique=True, null=False, blank=False, max_length=100)
+        verbose_name="Applicant", unique=True, null=False, blank=False, max_length=100, help_text="Name of the Applicant")
 
     date_of_birth = models.DateField(
         verbose_name="DoB", unique=False, null=False, blank=False)
@@ -80,10 +80,10 @@ class Application(models.Model):
 
     contact_number = PhoneNumberField(
         unique=True, null=False, blank=False, region='IN')
-    email_id = models.EmailField(verbose_name="Email")
+    email_id = models.EmailField(verbose_name="Email", help_text="Registered Email ID")
 
     ppo_number = models.CharField(
-        unique=True, blank=False, null=False, max_length=15)
+        unique=True, blank=False, null=False, max_length=15, help_text="Pension Payment Order")
 
     # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False, unique=False, null=False)
     # communication_address = models.TextField(verbose_name="Communication Address", blank=False, unique=False, null=False)

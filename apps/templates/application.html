@@ -33,14 +33,14 @@
                                 <div class="container">
                                     <form enctype="multipart/form-data" method="post">
                                         {% csrf_token %}
-                                        {% if form.errors %}
+                                        {% comment %} {% if form.errors %}
                                             <p>There were some errors in the information you entered. Please correct the following:</p>
                                             <ul>
                                                 {% for field in form %}
                                                     {% if field.errors %}<li>{{ field.label }}: {{ field.errors|striptags }}</li>{% endif %}
                                                 {% endfor %}
                                             </ul>
-                                        {% endif %}
+                                        {% endif %} {% endcomment %}
                                         <div class="row g-3">
                                             <div class="col-md-3">
                                                 <div class="form-group">
@@ -194,6 +194,23 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <ul>
+                                            <li>
+                                                <div class="row g-3">
+                                                    <div class="form-check">
+                                                        <span class="form-label" for="installed_os">
+                                                            {{ form.installed_os.label }}
+                                                        </span>
+                                                        <span>{{ form.installed_os }}</span>
+                                                        {% if form.installed_os.errors %}
+                                                                <div class="invalid-feedback">
+                                                                    {{ form.installed_os.errors|striptags }}
+                                                                </div>
+                                                            {% endif %}
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
                                         <div class="submit-div-application">
                                             <input class="btn btn-primary" type="submit" value="Submit" />
                                             <button class="btn btn-danger" type="reset">

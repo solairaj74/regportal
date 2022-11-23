@@ -86,37 +86,37 @@ class ApplicationForm(forms.ModelForm):
             ),
             'installed_os': forms.widgets.CheckboxInput(
                 attrs={
-                    'class': 'form-control',
+                    'class': 'form-check',
                     'legend': 'Have you installed Windows / Linux operating system yourself?'
                 }
             ),
             'network_config': forms.widgets.CheckboxInput(
                 attrs={
-                    'class': 'form-control',
+                    'class': 'form-check',
                     'legend': 'Have you configured network settings on the OS on your own?'
                 }
             ),
             'can_use_terminal': forms.widgets.CheckboxInput(
                 attrs={
-                    'class': 'form-control',
+                    'class': 'form-check',
                     'legend': 'Are you comfortable using Terminal based commands in both Windows and Linux?'
                 }
             ),
             'basic_web_office': forms.widgets.CheckboxInput(
                 attrs={
-                    'class': 'form-control',
+                    'class': 'form-check',
                     'legend': 'Have you used basic functionalities of  web browsers and office applications?'
                 }
             ),
             'managed_cbt': forms.widgets.CheckboxInput(
                 attrs={
-                    'class': 'form-control',
+                    'class': 'form-check',
                     'legend': 'Have you ever managed any computer based Test before?'
                 }
             ),
             'travel_willing': forms.widgets.CheckboxInput(
                 attrs={
-                    'class': 'form-control',
+                    'class': 'form-check',
                     'legend': 'Are you willing to travel to other cities?'
                 }
             ),
