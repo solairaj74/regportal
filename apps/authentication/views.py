@@ -53,8 +53,9 @@ def activateEmail(request, user, to_email):
         'domain': get_current_site(request).domain,
         'uid': urlsafe_base64_encode(force_bytes(user.pk)),
         'token': account_activation_token.make_token(user),
-        "protocol": 'https' if request.is_secure() else 'http'
+        "protocol": 'https'
     })
+    # "protocol": 'https' if request.is_secure() else 'http'
     email = EmailMessage(mail_subject, message, to=[to_email])
     if email.send():
         messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
@@ -83,17 +84,16 @@ def send_mail(request, user, to_email):
             "protocol": 'https' if request.is_secure() else 'http'
         })
         msg.attach(MIMEText(html, 'html'))
-        text = msg.as_string()
 
 
-        server.sendmail(emailUserName, to_email, text)
+        server.sendmail(emailUserName, to_email, msg.as_string())
 
         print(f'Email sent to {to_email}')
-        if server.send():
-            messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
-                    received activation link to confirm and complete the registration. <b>Note:</b> Check your spam folder.')
-        else:
-            messages.error(request, f'Problem sending email to {to_email}, check if you typed it correctly.')
+        # if server.send():
+        #     messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
+        #             received activation link to confirm and complete the registration. <b>Note:</b> Check your spam folder.')
+        # else:
+        #     messages.error(request, f'Problem sending email to {to_email}, check if you typed it correctly.')
 
     except Exception as e:
         print(f"Error in sending email : {e}")
@@ -134,7 +134,7 @@ def register_user(request):
             user = form.save(commit=False)
             user.is_active=False
             user.save()
-            # activateEmail(request, user, form.cleaned_data.get('email'))
+            activateEmail(request, user, form.cleaned_data.get('email'))
             send_mail(request, user, form.cleaned_data.get('email'))
 
             username = form.cleaned_data.get("username")
