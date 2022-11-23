@@ -2,7 +2,7 @@ import datetime
 import json 
 
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
 
 from . import forms
@@ -99,25 +99,9 @@ def application_save_view(request):
         if form.is_valid():
             form_data = form.save(commit=False)
             form_data.email_id = request.user.email            
-            user_profile = UserProfile.objects.get(email_id=request)
-            
             form_data.save()
-
-            # for field in form:
-            #     if field.errors != "" and field.errors != None:
-            #         # print("name" ,field.name)
-            #         if field.name in ['state_choice_1', 'state_choice_2', 'state_choice_3']:
-            #             context[field.name] = fetch_state_name(field.value())
-            #         elif field.name in ['city_choice_1', 'city_choice_2', 'city_choice_3']:
-            #             context[field.name] = fetch_city_name(field.value())
-            #         else:
-            #             context[field.name] = field.value()
-
-            # print(context)
-
-
-            # # return render(request, 'success.html', context)
-            # return render(request, 'application_preview.html', {"form": context})
+            
+            return redirect('addman')
 
         else:
             for field in form.errors:
@@ -125,5 +109,7 @@ def application_save_view(request):
             # print(context)
 
             return render(request, 'application.html', {"form": form})
+        
+        
     else:
         return HttpResponse(request, htmlErrorCode)

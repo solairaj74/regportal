@@ -1,28 +1,28 @@
 {% extends "layouts/base-fullscreen.html" %}
-
-{% block title %} Sign UP {% endblock %} 
-
+{% block title %}Sign UP{% endblock %}
 <!-- Specific Page CSS goes HERE  -->
-{% block stylesheets %}{% endblock stylesheets %}
-
+{% block stylesheets %}
+{% endblock stylesheets %}
 {% block content %}
-
-	<!-- [ auth-signup ] start -->
-
-	<!-- <div class="container-fluid my-5"> -->
-		<header class="navbar navbar-expand-md navbar-dark fixed-top bg-dark custom_header py-3">
-
-			<div class="container">
-			   <!-- <a class="navbar-brand" href="/">  <img src="/static/assets/images/cdac_logo.png" height="50px"> </a> -->
-			   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-				 <span class="navbar-toggler-icon"></span>
-			   </button>
-			   <div class="collapse navbar-collapse" id="navbarCollapse">
-				 <ul class="navbar-nav me-auto mb-2 mb-md-0 customnavbar">
-					 <h3  style="color: white;">
-						Directorate General Resettlement
-					 </h3>
-				   <!-- <li class="nav-item">
+    <!-- [ auth-signup ] start -->
+    <!-- <div class="container-fluid my-5"> -->
+    <header class="navbar navbar-expand-md navbar-dark fixed-top bg-dark custom_header py-3">
+        <div class="container">
+            <!-- <a class="navbar-brand" href="/">  <img src="/static/assets/images/cdac_logo.png" height="50px"> </a> -->
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse"
+                    aria-controls="navbarCollapse"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0 customnavbar">
+                    <img src="https://dgrindia.gov.in/images/dgrlogo.png" style="width: 3em;"/>
+                    <h3 class="mt-2" style="color: white;">Directorate General Resettlement</h3>
+                    <!-- <li class="nav-item">
 					 <a class="nav-link active" aria-current="page" href="#"><i class="bi bi-info-circle"></i> About</a>
 				   </li>
 				   
@@ -42,121 +42,99 @@
 					<li class="nav-item">
 					 <a class="nav-link" href="#">Indian Navy Website</a>
 				   </li>
-				   -->
-				 </ul>
-				 <div class="d-flex active">
-				 
-				 
-				 <ul class="nav customnavbar active">
-				   <li class="nav-item">
-				 
-				   
-		   
-		   
-									   
-		   <!-- <li	th:if="${session.eMail == null}" class="nav-item"><a  th:href="@{login}" class="nav-link link-light px-2"> 	 Login	</a> </li> -->
-									   
-				 
-				 
-				  </li><li class="nav-item active"><a href="/login" class="nav-link btn btn-warning active">		<i class="bi bi-person-plus"></i> Login	</a> </li> </ul>
-				 </div>
-			   </div>
-			 </div>
-			
-			
-			
-				 </header>
-		   
-		   
-		<main class="flex-shrink-0 ">
-
-
-			<div class="container">
-			  
-			  
-		  
-						  <div class="row g-5 py-5 my-5">
-		  
-						
-							<div class="col-md-6 order-sm-first order-last pt-4 px-0">
-                             
-                     
-								<div class="row  pt-5 pb-3 ">
-					   <div class="col d-flex align-items-start">
-						 <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-							<img src="/static/assets/images/icon2.png" alt="" >						  
-						 </div>
-						 <div>
-						   <h3 class="fs-5">Register yourself</h3>
-							<p class="text-muted">Paragraph of text beneath the heading to explain the heading. We'll add onto.</p>
-							   
-						 </div>
-					   </div>
-					   <div class="col d-flex align-items-start">
-						 <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-							 
-							<img src="/static/assets/images/icon2.png" alt="" >
-						 </div>
-						 <div>
-						   <h3 class="fs-5">Verify yourself</h3>
-						   <p class="text-muted">We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-						   
-						 </div>
-					   </div>
-					
-					 </div>
-								
-											 <div class="row g-4 py-3 ">
-					   <div class="col d-flex align-items-start">
-						 <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-					
-							<img src="/static/assets/images/icon2.png" alt="" >						 </div>
-						 <div>
-						   <h3 class="fs-5">Register your email</h3>
-							<p class="text-muted">Paragraph of text beneath the heading to explain the heading. We'll add onto.</p>
-							   
-						 </div>
-					   </div>
-					   <div class="col d-flex align-items-start">
-						 <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-							<img src="/static/assets/images/icon2.png" alt="" >						 </div>
-						 <div>
-						   <h3 class="fs-5">Verify</h3>
-						   <p class="text-muted">We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-						   
-						 </div>
-					   </div>
-					
-					 </div>
-					 
-								  <div class="row g-4 py-3 ">
-					   <div class="col d-flex align-items-start">
-						 <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-							<img src="/static/assets/images/icon2.png" alt="" >						  
-						 </div>
-						 <div>
-						   <h3 class="fs-5">Register your email</h3>
-							<p class="text-muted">Paragraph of text beneath the heading to explain the heading. We'll add onto.</p>
-							   
-						 </div>
-					   </div>
-					   <div class="col d-flex align-items-start">
-						 <div class="icon-cicle  d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-							<img src="/static/assets/images/icon2.png" alt="" >						 </div>
-						 <div>
-						   <h3 class="fs-5">Verify</h3>
-						   <p class="text-muted">We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-						   
-						 </div>
-					   </div>
-					
-					 </div>
-								
-								 </div>
-
-
-
-<!-- 
+-->
+                </ul>
+                <div class="d-flex active">
+                    <ul class="nav customnavbar active">
+                        <li class="nav-item">
+                            <!-- <li th:if="${session.eMail == null}" class="nav-item"><a th:href="@{login}" class="nav-link link-light px-2">Login</a> </li> -->
+                        </li>
+                        <li class="nav-item active">
+                            <a href="/login" class="nav-link btn btn-warning active">		<i class="bi bi-person-plus"></i> Login	</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-shrink-0 ">
+        <div class="container">
+            <div class="row g-5 py-5 my-5">
+                <div class="col-md-6 order-sm-first order-last pt-4 px-0">
+                    <div class="row g-4 py-3 ">
+                        <div class="col d-flex align-items-start">
+                            <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
+                                <img src="/static/assets/images/cdac_logo.png" style="max-width: 1em" alt="">
+                            </div>
+                            <div>
+                                <h3 class="fs-5">CDAC</h3>
+                                <p class="text-muted">
+                                    CDAC is a central government agency that is looking for veterans for reliable Monitoring / Conduction of computer based examinations.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col d-flex align-items-start">
+                            <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
+                                <img src="/static/assets/images/trainee.png" style="max-width: 1em" alt="">
+                            </div>
+                            <div>
+                                <h3 class="fs-5">Free Training</h3>
+                                <p class="text-muted">
+                                    Training will be provided, Attractive remuneration will be provided for the candidates selected for the role.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 py-3 ">
+                        <div class="col d-flex align-items-start">
+                            <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
+                                <img src="/static/assets/images/timing.png" style="max-width: 1em" alt="">
+                            </div>
+                            <div>
+                                <h3 class="fs-5">Slot Times</h3>
+                                <p class="text-muted">
+									The role will be for 7-10 days at a slot, with expectation of 5-6 slots a year. You can persue other job during other remaining period. 
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col d-flex align-items-start">
+                            <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
+                                <img src="/static/assets/images/advantage.png" style="max-width: 1em" alt="">
+                            </div>
+                            <div>
+                                <h3 class="fs-5">Advantages</h3>
+                                <p class="text-muted">
+                                    In addition, our training will also enable you to apply for similar roles with private agencies conducting online exams.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 py-3 ">
+                        <div class="col d-flex align-items-start">
+                            <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
+                                <img src="/static/assets/images/user.png" style="max-width: 1em" alt="">
+                            </div>
+                            <div>
+                                <h3 class="fs-5">Eligibility</h3>
+                                <p class="text-muted">
+									Age not above 55 years and Basic Computer Literacy.			
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col d-flex align-items-start">
+                            <div class="icon-cicle  d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
+                                <img src="/static/assets/images/register.png" style="max-width: 1em" alt="">
+                            </div>
+                            <div>
+                                <h3 class="fs-5">Easy Registration</h3>
+                                <p class="text-muted">
+                                    The process to register as an observer / examinar is easy and simple. Just sign up for an account and fill the application form and await for confirmation.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 
 
 							
 		<div class="col-md-5">
@@ -166,7 +144,7 @@
 				  <div class="feature-icon d-inline-flex  text-bg-primary bg-gradient fs-2 mb-3">
 					<i class="feather icon-user"></i>
 				  </div>
-				  <h3 class="fs-2"> Attractive Remuneration </h3>
+				  <h3 class="fs-2">Attractive Remuneration</h3>
 				  <p> Good Pay Package </p>
 				  
 				</div>
@@ -174,7 +152,7 @@
 				  <div class="feature-icon d-inline-flex  justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
 					<i class="feather icon-user"></i>
 				  </div>
-				  <h3 class="fs-2"> Prefered Location </h3>
+				  <h3 class="fs-2">Prefered Location</h3>
 				  <p> Job Will Designated at Prefered Location.</p>
 				  
 				</div>
@@ -188,14 +166,14 @@
 					<div class="feature-icon d-inline-flex  justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
 						<i class="feather icon-user"></i>
 					</div>
-					<h3 class="fs-2"> Other Benefits</h3>
+					<h3 class="fs-2">Other Benefits</h3>
 					<p> Job Will Designated at Prefered Location..</p>
 				  </div>
 				  <div class="feature col">
 					<div class="feature-icon d-inline-flex  justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
 						<i class="feather icon-user"></i>
 					</div>
-					<h3 class="fs-2">  Exam Conduction</h3>
+					<h3 class="fs-2">Exam Conduction</h3>
 					<p> Job Profile will be for Exam Conduction.</p>
 					
 				  </div>
@@ -209,7 +187,7 @@
 					<div class="feature-icon d-inline-flex  justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
 						<i class="feather icon-user"></i>
 					</div>
-					<h3 class="fs-2"> Strategic Sector</h3>
+					<h3 class="fs-2">Strategic Sector</h3>
 					<p> Examination are for Defence Organisation.</p>
 					
 				  </div>
@@ -217,7 +195,7 @@
 					<div class="feature-icon d-inline-flex  justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
 						<i class="feather icon-user"></i>
 					</div>
-					<h3 class="fs-2"> More Opportunities</h3>
+					<h3 class="fs-2">More Opportunities</h3>
 					<p> Exposure to more Opportunities</p>
 					
 				  </div>
@@ -225,84 +203,63 @@
 				</div>
 		</div>
 
-		 -->
-		<div class="col-md-6">
-
-		<div class="card">
-			<div class="card-body">
-				<div class="row  ">
-					<div class="col-md-12">
-						<div class="card-body">
-							
-
-							<h4 class=" mb-4"> Account Information </h4>
-
-							<p class="mb-0 text-muted">
-								{% if msg %}
-									<span class="text-danger">
-										{{ msg | safe }}
-									</span>
-								
-								
-								{% endif %} 
-								</p>
-							
-							
-
-							{% if success %}
-								<p class="mb-2">
-									<a class="btn btn-primary btn-block mt-2 mb-4" href="{% url 'login' %}" class="f-w-400">Sign IN</a>
-								</p>
-							{% else %}
-
-								<form role="form" method="post" action="">
-
-									{% csrf_token %}
-
-									<div class="input-group mb-3">
-										<span class="input-group-text"><i class="feather icon-user"></i></span>
-										{{ form.username }}
-									</div>
-
-									<div class="input-group mb-3">
-										<span class="input-group-text"><i class="feather icon-mail"></i></span>
-										{{ form.email }}
-									</div>
-
-									<div class="input-group mb-4">
-										<span class="input-group-text"><i class="feather icon-lock"></i></span>
-										{{ form.password1 }}
-									</div>
-									<span class="text-error">{{ form.password1.errors }}</span>
-
-									<div class="input-group mb-4">
-										<span class="input-group-text"><i class="feather icon-lock"></i></span>
-										{{ form.password2 }}
-									</div>
-									<span class="text-error">{{ form.password2.errors }}</span>									
-
-									<button type="submit" name="register" class="btn btn-primary btn-block mt-2 mb-4">Sign UP</button>
-									<p class="mb-2">
-										Already have an account? <a href="{% url 'login' %}" class="f-w-400">Sign IN</a>
-									</p>
-								
-								</form>
-
-							{% endif %}	
-							
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	
-	</div>
-	</div>
-	<!-- [ auth-signup ] end -->
-</div>
-</div>
+-->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row  ">
+                                <div class="col-md-12">
+                                    <div class="card-body">
+                                        <h4 class=" mb-4">Account Information</h4>
+                                        <p class="mb-0 text-muted">
+                                            {% if msg %}<span class="text-danger">{{ msg | safe }}</span>{% endif %}
+                                        </p>
+                                        {% if success %}
+                                            <p class="mb-2">
+                                                <a class="btn btn-primary btn-block mt-2 mb-4"
+                                                   href="{% url 'login' %}"
+                                                   class="f-w-400">Sign IN</a>
+                                            </p>
+                                        {% else %}
+                                            <form role="form" method="post" action="">
+                                                {% csrf_token %}
+                                                <div class="input-group mb-3">
+                                                    <span class="input-group-text"><i class="feather icon-user"></i></span>
+                                                    {{ form.username }}
+                                                </div>
+                                                <div class="input-group mb-3">
+                                                    <span class="input-group-text"><i class="feather icon-mail"></i></span>
+                                                    {{ form.email }}
+                                                </div>
+                                                <div class="input-group mb-4">
+                                                    <span class="input-group-text"><i class="feather icon-lock"></i></span>
+                                                    {{ form.password1 }}
+                                                </div>
+                                                <span class="text-error">{{ form.password1.errors }}</span>
+                                                <div class="input-group mb-4">
+                                                    <span class="input-group-text"><i class="feather icon-lock"></i></span>
+                                                    {{ form.password2 }}
+                                                </div>
+                                                <span class="text-error">{{ form.password2.errors }}</span>
+                                                <button type="submit"
+                                                        name="register"
+                                                        class="btn btn-primary btn-block mt-2 mb-4">Sign UP</button>
+                                                <p class="mb-2">
+                                                    Already have an account? <a href="{% url 'login' %}" class="f-w-400">Sign IN</a>
+                                                </p>
+                                            </form>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ auth-signup ] end -->
+        </div>
+    </div>
 </main>
-
 <!-- 
 <footer class="footer mt-auto border-top pt-4">
 
@@ -400,6 +357,6 @@
 
 		</footer> -->
 {% endblock content %}
-
 <!-- Specific Page JS goes HERE  -->
-{% block javascripts %}{% endblock javascripts %}
+{% block javascripts %}
+{% endblock javascripts %}
