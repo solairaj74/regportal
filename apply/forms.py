@@ -17,7 +17,7 @@ class ApplicationForm(forms.ModelForm):
         model = models.Application
         fields = (
             "applicant_name",
-            "last_name",
+            # "last_name",
             "date_of_birth",
             "gender",
             "contact_number",
@@ -56,11 +56,11 @@ class ApplicationForm(forms.ModelForm):
                     'class': 'form-control',
                 }
             ),
-            'last_name': forms.widgets.TextInput(
-                attrs={
-                    'class': 'form-control',
-                }
-            ),
+            # 'last_name': forms.widgets.TextInput(
+            #     attrs={
+            #         'class': 'form-control',
+            #     }
+            # ),
             'gender': forms.widgets.RadioSelect(
                 attrs={
                     'class': 'form-radio-input',

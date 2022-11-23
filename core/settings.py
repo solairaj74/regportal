@@ -43,7 +43,6 @@ INSTALLED_APPS = [
     'apps.home',# Enable the inner home (home)
     'phonenumbers',
     'phonenumber_field',
-    'multiselectfield',
     'apply'
 ]
 

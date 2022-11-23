@@ -23539,7 +23539,7 @@ pre[class*=language-]:before {
     opacity: 0;
 }
 
-.pcoded-navbar.navbar-collapsed ~ .pcoded-main-container {
+.pcoded-navbar.navbar-collapsed {
     margin-left: 70px;
 }
 
@@ -24036,16 +24036,16 @@ pre[class*=language-]:before {
 
 .pcoded-main-container {
     position: relative;
-    margin: 0 auto;
+    margin: 0 0 0 0;
     padding-top: 0;
     display: block;
     clear: both;
     float: unset;
     right: 0;
     top: 0;
-    margin-left: 235px;
+    /* margin-left: 235px; */
     min-height: 100vh;
-    transition: all 0.15s ease-in-out;
+    /* transition: all 0.15s ease-in-out; */
 }
 
 /* main content end*/

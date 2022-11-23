@@ -49,26 +49,6 @@
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="form-label" for="applicant_name">First Name</label>
-                                                    {{ form.applicant_name }}
-                                                    {% if form.applicant_name.errors %}
-                                                        <div class="invalid-feedback">{{ form.applicant_name.errors|striptags }}</div>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label class="form-label" for="last_name">Last Name</label>
-                                                    {{ form.last_name }}
-                                                    {% if form.last_name.errors %}
-                                                        <div class="invalid-feedback">{{ form.last_name.errors|striptags }}</div>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group">
                                                     <label class="form-label" for="email_id">Email</label>
                                                     {{ form.email_id }}
                                                     {% if form.email_id.errors %}<div class="invalid-feedback">{{ form.email_id.errors|striptags }}</div>{% endif %}
@@ -76,10 +56,10 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="form-label" for="contact_number">Mobile</label>
-                                                    {{ form.contact_number }}
-                                                    {% if form.contact_number.errors %}
-                                                        <div class="invalid-feedback">{{ form.contact_number.errors|striptags }}</div>
+                                                    <label class="form-label" for="applicant_name">Name</label>
+                                                    {{ form.applicant_name }}
+                                                    {% if form.applicant_name.errors %}
+                                                        <div class="invalid-feedback">{{ form.applicant_name.errors|striptags }}</div>
                                                     {% endif %}
                                                 </div>
                                             </div>
@@ -94,6 +74,17 @@
                                                     {% endif %}
                                                 </div>
                                             </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="contact_number">Mobile</label>
+                                                    {{ form.contact_number }}
+                                                    {% if form.contact_number.errors %}
+                                                        <div class="invalid-feedback">{{ form.contact_number.errors|striptags }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label class="form-label">Gender</label>
