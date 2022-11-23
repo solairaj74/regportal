@@ -7,9 +7,9 @@ class ApplicationForm(forms.ModelForm):
     
     def __init__(self, *args, **kwargs):
         super(ApplicationForm, self).__init__(*args, **kwargs)
-        # self.fields['city_choice_1'].choices = []
-        # self.fields['city_choice_2'].choices = []
-        # self.fields['city_choice_3'].choices = []
+        self.fields['city_choice_1'].choices = []
+        self.fields['city_choice_2'].choices = []
+        self.fields['city_choice_3'].choices = []
     class Meta:
         model = models.Application
         fields = (

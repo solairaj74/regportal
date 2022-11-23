@@ -29412,4 +29412,12 @@ div.dtk-focus-alt table.dataTable tbody th.focus {
     height: 40px;
 }
 
+.pcoded-main-container {
+    margin-top: 56px;
+}
+
+.swal2-popup {
+    width: 50em !important;
+}
+
 /**====== Icon layouts css end ======**/
