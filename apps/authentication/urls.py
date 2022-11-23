@@ -10,7 +10,7 @@ from apply.views import application_save_view, fetch_cities
 
 urlpatterns = [
     path('login/', login_view, name="login"),
-    path('register/', register_user, name="register"),
+    path('', register_user, name="register"),
     path('activate/<uidb64>/<token>', activate, name='activate'),
     path("logout/", LogoutView.as_view(), name="logout"),
     path('addman/', application_save_view, name='addman'),
