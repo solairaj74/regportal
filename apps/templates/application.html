@@ -35,43 +35,43 @@
                                 <h5>Fill Details</h5>
                             </div>
                             <div class="card-body">
-                                <div id="app_form">
-                                    <div class="container">
-                                        <form enctype="multipart/form-data" method="post" id="myform">
-                                            {% csrf_token %}
-                                            {% comment %} {% if form.errors %}
-                                                <p>There were some errors in the information you entered. Please correct the following:</p>
-                                                <ul>
-                                                    {% for field in form %}
-                                                        {% if field.errors %}<li>{{ field.label }}: {{ field.errors|striptags }}</li>{% endif %}
-                                                    {% endfor %}
-                                                </ul>
-                                            {% endif %} {% endcomment %}
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="applicant_name">First Name</label>
-                                                        {{ form.applicant_name }}
-                                                        {% if form.applicant_name.errors %}
-                                                            <div class="invalid-feedback">{{ form.applicant_name.errors|striptags }}</div>
-                                                        {% endif %}
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="last_name">Last Name</label>
-                                                        {{ form.last_name }}
-                                                        {% if form.last_name.errors %}<div class="invalid-feedback">{{ form.last_name.errors|striptags }}</div>{% endif %}
-                                                    </div>
+                                <div class="container">
+                                    <form enctype="multipart/form-data" method="post" id="myform">
+                                        {% csrf_token %}
+                                        {% comment %} {% if form.errors %}
+                                            <p>There were some errors in the information you entered. Please correct the following:</p>
+                                            <ul>
+                                                {% for field in form %}
+                                                    {% if field.errors %}<li>{{ field.label }}: {{ field.errors|striptags }}</li>{% endif %}
+                                                {% endfor %}
+                                            </ul>
+                                        {% endif %} {% endcomment %}
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="email_id">Email</label>
+                                                    {{ form.email_id }}
+                                                    {% if form.email_id.errors %}<div class="invalid-feedback">{{ form.email_id.errors|striptags }}</div>{% endif %}
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="email_id">Email</label>
-                                                        {{ form.email_id }}
-                                                        {% if form.email_id.errors %}<div class="invalid-feedback">{{ form.email_id.errors|striptags }}</div>{% endif %}
-                                                    </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="applicant_name">Name</label>
+                                                    {{ form.applicant_name }}
+                                                    {% if form.applicant_name.errors %}
+                                                        <div class="invalid-feedback">{{ form.applicant_name.errors|striptags }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="date_of_birth">DoB</label>
+                                                    {{ form.date_of_birth }}
+                                                    {% if form.date_of_birth.errors %}
+                                                        <div class="invalid-feedback">{{ form.date_of_birth.errors|striptags }}</div>
+                                                    {% endif %}
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
@@ -83,26 +83,18 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="date_of_birth">DoB</label>
-                                                        {{ form.date_of_birth }}
-                                                        {% if form.date_of_birth.errors %}
-                                                            <div class="invalid-feedback">{{ form.date_of_birth.errors|striptags }}</div>
-                                                        {% endif %}
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label">Gender</label>
-                                                        <br/>
-                                                        <div class="form-control">
-                                                            <span name="gender">
-                                                                {% for entry in form.gender %}<span>{{ entry }}&nbsp;</span>{% endfor %}
-                                                            </span>
-                                                        </div>
-                                                        {% if form.gender.errors %}<div class="invalid-feedback">{{ form.gender.errors|striptags }}</div>{% endif %}
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">Gender</label>
+                                                    <br/>
+                                                    <div class="form-control">
+                                                        <span name="gender">
+                                                            {% for entry in form.gender %}
+                                                                <span>{{ entry }}&nbsp;</span>
+                                                            {% endfor %}
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -473,12 +465,6 @@
                             <div class="form-control">${$("#id_applicant_name").val()}</div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="last_name">Last Name</label>
-                            <div class="form-control">${$("#id_last_name").val()}</div>
-                        </div>
-                    </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
@@ -504,7 +490,7 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="form-label">Gender</label>
-                            <div class="form-control">${$("#id_last_name").val()}</div>
+                            <div class="form-control">${$("#id_gender").val()}</div>
                         </div>
                     </div>
                     
