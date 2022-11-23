@@ -7,7 +7,6 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from .choices import qualification_choices, language_choices
 
 
-
 # Create your models here.
 
 class State(models.Model):
@@ -49,15 +48,15 @@ class City(models.Model):
 
 class Application(models.Model):
     applicant_name = models.CharField(
-        verbose_name="First Name", 
-        unique=True, null=False, blank=False, max_length=100, 
+        verbose_name="First Name",
+        unique=True, null=False, blank=False, max_length=150,
         help_text="First Name"
-        )
-    last_name = models.CharField(
-        verbose_name="Last Name", 
-        unique=True, null=False, blank=False, max_length=20, 
-        help_text="Last Name"
-        )
+    )
+    # last_name = models.CharField(
+    #     verbose_name="Last Name",
+    #     unique=True, null=False, blank=False, max_length=20,
+    #     help_text="Last Name"
+    #     )
 
     date_of_birth = models.DateField(
         verbose_name="DoB", unique=False, null=False, blank=False)
@@ -70,18 +69,18 @@ class Application(models.Model):
         verbose_name="Email", help_text="Registered Email ID")
 
     ppo_number = models.CharField(
-        unique=True, blank=False, null=False, max_length=15, 
+        unique=True, blank=False, null=False, max_length=15,
         verbose_name="Personnel ID",
         help_text="Personnel ID"
-        )
+    )
 
     aadhaar_last = models.CharField(
         max_length=5, unique=False, null=False, blank=False, help_text="last 4 digits of Aadhaar"
     )
 
-    # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False, 
+    # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False,
     # unique=False, null=False)
-    # communication_address = models.TextField(verbose_name="Communication Address", 
+    # communication_address = models.TextField(verbose_name="Communication Address",
     # blank=False, unique=False, null=False)
 
     highest_qualification = models.CharField(
@@ -117,7 +116,7 @@ class Application(models.Model):
     comfortable_windows = models.BooleanField(
         default=False,
         verbose_name="Are you familiar with Windows operating systems ?",
-        help_text = "Are you familiar with Windows operating systems ?"
+        help_text="Are you familiar with Windows operating systems ?"
     )
 
     terminal_linux = models.BooleanField(
@@ -127,46 +126,45 @@ class Application(models.Model):
     )
     cbt_familiar = models.BooleanField(
         default=False,
-        verbose_name = "Are you familiar with the computer based test(CBT) Exam conduction process ?",
+        verbose_name="Are you familiar with the computer based test(CBT) Exam conduction process ?",
         help_text="Are you familiar with the computer based test(CBT) Exam conduction process ?"
     )
 
     network_config = models.BooleanField(
         default=False,
-        verbose_name = "Have you configured network settings on the OS on your own ?",
+        verbose_name="Have you configured network settings on the OS on your own ?",
         help_text="Have you configured network settings on the OS on your own ?"
     )
 
     office_work = models.BooleanField(
         default=False,
-        verbose_name = "Are you comfortable with office work on PC ?",
+        verbose_name="Are you comfortable with office work on PC ?",
         help_text="Are you comfortable with office work on PC ?"
     )
 
     travel_willing = models.BooleanField(
         default=False,
-        verbose_name = "Are you willing to travel to other cities?",
+        verbose_name="Are you willing to travel to other cities?",
         help_text="Are you willing to travel to other cities?"
     )
 
     is_pwd = models.BooleanField(
         default=False,
-        verbose_name = "Are you specialy challenged?",
+        verbose_name="Are you specialy challenged?",
         help_text="Are you specialy challenged?"
     )
 
     has_laptop = models.BooleanField(
         default=False,
-        verbose_name = "Do you own a laptop/have access to one for online training of few hours?",
+        verbose_name="Do you own a laptop/have access to one for online training of few hours?",
         help_text="Do you own a laptop/have access to one for online training of few hours?"
     )
 
     was_examiner = models.BooleanField(
         default=False,
-        verbose_name = "Have you attended or been invigilator/observer in online exams ?",
+        verbose_name="Have you attended or been invigilator/observer in online exams ?",
         help_text="Have you attended or been invigilator/observer in online exams ?"
     )
-    
 
     created_on = models.DateTimeField(
         null=False, blank=False, editable=False, verbose_name="Created On", auto_now_add=True)
@@ -175,4 +173,4 @@ class Application(models.Model):
         null=False, blank=False, editable=True, verbose_name="Updated On", auto_now_add=True)
 
     def __str__(self):
-        return str(self.applicant_name) + " " + str(self.last_name) + "_" + str(self.email_id)
+        return str(self.applicant_name) +  "_" + str(self.email_id)

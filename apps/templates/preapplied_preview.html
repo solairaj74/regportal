@@ -1,0 +1,198 @@
+{% extends "layouts/base.html" %}
+{% block title %}
+    Fill Details
+{% endblock title %}
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+    <style>
+    .top-container-div{
+        margin-top: 5vh;
+    }
+
+    .add-margin-top{
+        margin-top: 2.5vh;
+    } 
+    .row-space{
+        margin: 1vh 0 1vh 0;
+    }
+    </style>
+{% endblock stylesheets %}
+{% block content %}
+    <div class="top-container-div">
+        <!-- [ Main Content ] start -->
+        <!--suppress ALL -->
+        <div class="pcoded-main-container">
+            <div class="pcoded-content">
+                <!-- [ Main Content ] start -->
+                <div class="row">
+                    <!-- [ sample-page ] start -->
+                    <div class="col-sm-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Submitted Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="container">
+                                    <div class="row row-space">
+                                        <div class="col-md-4">
+                                            <b>Name :</b> {{ info.applicant_name }}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <b>DoB :</b> {{ info.date_of_birth }}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <b>Gender :</b> {{ info.gender }}
+                                        </div>
+                                    </div>
+                                    <div class="row row-space">
+                                        <div class="col-md-4">
+                                            <b>Mobile :</b> {{ info.contact_number }}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <b>Email :</b> {{ info.email_id }}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <b>Personnel ID :</b> {{ info.ppo_number }}
+                                        </div>
+                                    </div>
+                                    <div class="row row-space">
+                                        <div class="col-md-4">
+                                            <b>Aadhaar (last 4 digits) :</b> {{ info.aadhaar_last }}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <b>Qualification :</b> {{ info.highest_qualification }}
+                                        </div>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <h6>Location Preference</h6>
+                                        <div class="col-md-4">
+                                            <div>
+                                                <b>State :</b> {{ info.state_choice_1 }}
+                                            </div>
+                                            <div>
+                                                <b>City:</b> {{ info.city_choice_1 }}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div>
+                                                <b>State :</b> {{ info.state_choice_2 }}
+                                            </div>
+                                            <div>
+                                                <b>City:</b> {{ info.city_choice_2 }}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div>
+                                                <b>State :</b> {{ info.state_choice_3 }}
+                                            </div>
+                                            <div>
+                                                <b>City:</b> {{ info.city_choice_3 }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Have you worked in a Signals/EME (ARMY)/Communications/Electrical(NAVY)/IT(IAF) ?&nbsp;</b>
+                                            {% if info.signal_regiment %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Are you familiar with Windows operating systems ?&nbsp;</b>
+                                            {% if info.comfortable_windows %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Are you comfortable using Terminal commands in Linux ?&nbsp;</b>
+                                            {% if info.terminal_linux %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Are you familiar with the computer based test(CBT) Exam conduction process ?&nbsp;</b>
+                                            {% if info.cbt_familiar %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Have you configured network settings on the OS on your own ?&nbsp;</b>
+                                            {% if info.network_config %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Are you comfortable with office work on PC ?&nbsp;</b>
+                                            {% if info.office_work %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Are you willing to travel to other cities ?&nbsp;</b>
+                                            {% if info.travel_willing %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Are you specialy challenged?&nbsp;</b>
+                                            {% if info.is_pwd %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Do you own a laptop/have access to one for online training of few hours ?&nbsp;</b>
+                                            {% if info.has_laptop %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top">
+                                        <span><b>Have you attended or been invigilator/observer in online exams ?&nbsp;</b>
+                                            {% if info.was_examiner %}
+                                                Yes
+                                            {% else %}
+                                                No
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="row add-margin-top"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- [ sample-page ] end -->
+            </div>
+            <!-- [ Main Content ] end -->
+        </div>
+    </div>
+    <!-- [ Main Content ] end -->
+{% endblock content %}
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+{% endblock javascripts %}
