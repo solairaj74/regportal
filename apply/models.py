@@ -4,7 +4,7 @@ from phonenumber_field.modelfields import PhoneNumberField
 from django.core.validators import MinValueValidator, MaxValueValidator
 
 
-from .choices import gender_choices, qualification_choices, language_choices
+from .choices import qualification_choices, language_choices
 
 
 
@@ -62,8 +62,7 @@ class Application(models.Model):
     date_of_birth = models.DateField(
         verbose_name="DoB", unique=False, null=False, blank=False)
 
-    gender = models.CharField(choices=gender_choices,
-                              max_length=25, null=True, blank=True)
+    gender = models.CharField(max_length=25, null=True, blank=True)
 
     contact_number = PhoneNumberField(
         unique=True, null=False, blank=False, region='IN')
@@ -110,55 +109,64 @@ class Application(models.Model):
     city_choice_3 = models.ForeignKey(
         City, on_delete=models.CASCADE, related_name="City_3")
 
-    installed_os = models.BooleanField(
-        default=False,
-        verbose_name="Have you installed Windows / Linux operating system yourself?"
-    )
-    network_config = models.BooleanField(
-        default=False,
-        verbose_name="Have you configured network settings on the OS on your own?"
-    )
-
-    can_use_terminal = models.BooleanField(
-        default=False,
-        verbose_name="Are you comfortable using Terminal based commands in both Windows and Linux?"
-    )
-    basic_web_office = models.BooleanField(
-        default=False,
-        verbose_name="Have you used basic functionalities of  web browsers and office applications?"
-    )
-
-    managed_cbt = models.BooleanField(
-        default=False,
-        verbose_name="Have you ever managed any computer based Test before?"
-    )
-    travel_willing = models.BooleanField(
-        default=False,
-        verbose_name="Are you willing to travel to other cities?"
-    )
-
     signal_regiment = models.BooleanField(
         default=False, null=False,
-        verbose_name="Have you worked in a signal regiment?",
-        help_text="Have you worked in a signal regiment?"
+        verbose_name="Have you worked in a Signals/EME (ARMY)/Communications/Electrical(NAVY)/IT(IAF) ?",
+        help_text="Have you worked in a Signals/EME (ARMY)/Communications/Electrical(NAVY)/IT(IAF) ?"
+    )
+    comfortable_windows = models.BooleanField(
+        default=False,
+        verbose_name="Are you familiar with Windows operating systems ?",
+        help_text = "Are you familiar with Windows operating systems ?"
     )
 
-    be_observer = models.BooleanField(
-        default=False, null=False,
-        verbose_name="Are you willing to play the role of Exam observer?",
-        help_text="Are you willing to play the role of Exam observer?"
+    terminal_linux = models.BooleanField(
+        default=False,
+        verbose_name="Are you comfortable using Terminal commands in Linux ?",
+        help_text="Are you comfortable using Terminal commands in Linux ?"
+    )
+    cbt_familiar = models.BooleanField(
+        default=False,
+        verbose_name = "Are you familiar with the computer based test(CBT) Exam conduction process ?",
+        help_text="Are you familiar with the computer based test(CBT) Exam conduction process ?"
+    )
+
+    network_config = models.BooleanField(
+        default=False,
+        verbose_name = "Have you configured network settings on the OS on your own ?",
+        help_text="Have you configured network settings on the OS on your own ?"
+    )
+
+    office_work = models.BooleanField(
+        default=False,
+        verbose_name = "Are you comfortable with office work on PC ?",
+        help_text="Are you comfortable with office work on PC ?"
+    )
+
+    travel_willing = models.BooleanField(
+        default=False,
+        verbose_name = "Are you willing to travel to other cities?",
+        help_text="Are you willing to travel to other cities?"
     )
 
     is_pwd = models.BooleanField(
-        default=False, null=False, 
-        verbose_name="Are you specially challenged?", 
-        help_text="Are you specially challenged?"
+        default=False,
+        verbose_name = "Are you specialy challenged?",
+        help_text="Are you specialy challenged?"
     )
-    willing_training = models.BooleanField(
-        default=False, null=False, 
-        verbose_name="Are you comfortable for a day training programme through video conference?", 
-        help_text="Are you comfortable for a day training programme through video conference?"
+
+    has_laptop = models.BooleanField(
+        default=False,
+        verbose_name = "Do you own a laptop/have access to one for online training of few hours?",
+        help_text="Do you own a laptop/have access to one for online training of few hours?"
     )
+
+    was_examiner = models.BooleanField(
+        default=False,
+        verbose_name = "Have you attended or been invigilator/observer in online exams ?",
+        help_text="Have you attended or been invigilator/observer in online exams ?"
+    )
+    
 
     created_on = models.DateTimeField(
         null=False, blank=False, editable=False, verbose_name="Created On", auto_now_add=True)

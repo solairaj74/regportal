@@ -95,9 +95,14 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
-                                                <div class="form-radio">
+                                                <div class="form-control">
                                                     <label class="form-label" for="gender">Gender</label>
-                                                    {{ form.gender }}
+                                                    <br/>
+                                                    <span name="gender">
+                                                        {% for entry in form.gender %}
+                                                            <span>{{ entry }}&nbsp;</span>
+                                                        {% endfor %}
+                                                    </span>
                                                     {% if form.gender.errors %}<div class="invalid-feedback">{{ form.gender.errors|striptags }}</div>{% endif %}
                                                 </div>
                                             </div>
@@ -145,6 +150,7 @@
                                                 </div>
                                             </div> {% endcomment %}
                                         </div>
+
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-check">
@@ -161,18 +167,48 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-check">
-                                                    <label class="form-label" for="installed_os">
-                                                        {{ form.installed_os.label }}
+                                                    <label class="form-label" for="comfortable_windows">
+                                                        {{ form.comfortable_windows.label }}
                                                     </label>
-                                                    {{ form.installed_os }}
-                                                    {% if form.installed_os.errors %}
+                                                    {{ form.comfortable_windows }}
+                                                    {% if form.comfortable_windows.errors %}
                                                         <div class="invalid-feedback">
-                                                            {{ form.installed_os.errors|striptags }}
+                                                            {{ form.comfortable_windows.errors|striptags }}
                                                         </div>
                                                     {% endif %}
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-label" for="terminal_linux">
+                                                        {{ form.terminal_linux.label }}
+                                                    </label>
+                                                    {{ form.terminal_linux }}
+                                                    {% if form.terminal_linux.errors %}
+                                                        <div class="invalid-feedback">
+                                                            {{ form.terminal_linux.errors|striptags }}
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-label" for="cbt_familiar">
+                                                        {{ form.cbt_familiar.label }}
+                                                    </label>
+                                                    {{ form.cbt_familiar }}
+                                                    {% if form.cbt_familiar.errors %}
+                                                        <div class="invalid-feedback">
+                                                            {{ form.cbt_familiar.errors|striptags }}
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-check">
@@ -189,47 +225,17 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-check">
-                                                    <label class="form-label" for="can_use_terminal">
-                                                        {{ form.can_use_terminal.label }}
+                                                    <label class="form-label" for="office_work">
+                                                        {{ form.office_work.label }}
                                                     </label>
-                                                    {{ form.can_use_terminal }}
-                                                    {% if form.can_use_terminal.errors %}
+                                                    {{ form.office_work }}
+                                                    {% if form.office_work.errors %}
                                                         <div class="invalid-feedback">
-                                                            {{ form.can_use_terminal.errors|striptags }}
+                                                            {{ form.office_work.errors|striptags }}
                                                         </div>
                                                     {% endif %}
                                                 </div>
                                             </div>
-                                            
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-check">
-                                                    <label class="form-label" for="basic_web_office">
-                                                        {{ form.basic_web_office.label }}
-                                                    </label>
-                                                    {{ form.basic_web_office }}
-                                                    {% if form.basic_web_office.errors %}
-                                                        <div class="invalid-feedback">
-                                                            {{ form.basic_web_office.errors|striptags }}
-                                                        </div>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-check">
-                                                    <label class="form-label" for="managed_cbt">
-                                                        {{ form.managed_cbt.label }}
-                                                    </label>
-                                                    {{ form.managed_cbt }}
-                                                    {% if form.managed_cbt.errors %}
-                                                        <div class="invalid-feedback">
-                                                            {{ form.managed_cbt.errors|striptags }}
-                                                        </div>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                            
                                         </div>
 
                                         <div class="row">
@@ -248,22 +254,6 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-check">
-                                                    <label class="form-label" for="be_observer">
-                                                        {{ form.be_observer.label }}
-                                                    </label>
-                                                    {{ form.be_observer }}
-                                                    {% if form.be_observer.errors %}
-                                                        <div class="invalid-feedback">
-                                                            {{ form.be_observer.errors|striptags }}
-                                                        </div>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-check">
                                                     <label class="form-label" for="is_pwd">
                                                         {{ form.is_pwd.label }}
                                                     </label>
@@ -275,20 +265,37 @@
                                                     {% endif %}
                                                 </div>
                                             </div>
+                                        </div>
+
+                                        <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-check">
-                                                    <label class="form-label" for="willing_training">
-                                                        {{ form.willing_training.label }}
+                                                    <label class="form-label" for="has_laptop">
+                                                        {{ form.has_laptop.label }}
                                                     </label>
-                                                    {{ form.willing_training }}
-                                                    {% if form.willing_training.errors %}
+                                                    {{ form.has_laptop }}
+                                                    {% if form.has_laptop.errors %}
                                                         <div class="invalid-feedback">
-                                                            {{ form.willing_training.errors|striptags }}
+                                                            {{ form.has_laptop.errors|striptags }}
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check">
+                                                    <label class="form-label" for="was_examiner">
+                                                        {{ form.was_examiner.label }}
+                                                    </label>
+                                                    {{ form.was_examiner }}
+                                                    {% if form.was_examiner.errors %}
+                                                        <div class="invalid-feedback">
+                                                            {{ form.was_examiner.errors|striptags }}
                                                         </div>
                                                     {% endif %}
                                                 </div>
                                             </div>
                                         </div>
+                                        
                                         
                                         <div class="row add-margin-top">
                                             <label class="form-label">Location Preference</label>

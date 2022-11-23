@@ -2,6 +2,8 @@ from django import forms
 
 from . import models
 
+from .choices import gender_choices
+
 
 class ApplicationForm(forms.ModelForm):
 
@@ -32,19 +34,16 @@ class ApplicationForm(forms.ModelForm):
             "state_choice_3",
             "city_choice_3",
             'signal_regiment',
-            'installed_os',
+            'comfortable_windows',
+            'terminal_linux',
+            'cbt_familiar',
             'network_config',
-            'can_use_terminal',
-            'basic_web_office',
-            'managed_cbt',
+            'office_work',
             'travel_willing',
-            'be_observer',
             'is_pwd',
-            'willing_training',
+            'has_laptop',
+            'was_examiner',
         )
-        help_texts= {
-            'aadhaar_last': "Last 4 digits",
-        }
         widgets = {
             'date_of_birth': forms.widgets.DateInput(
                 attrs={
@@ -62,10 +61,11 @@ class ApplicationForm(forms.ModelForm):
                     'class': 'form-control',
                 }
             ),
-            'gender': forms.widgets.Select(
+            'gender': forms.widgets.RadioSelect(
                 attrs={
-                    'class': 'form-select',
+                    'class': 'form-radio-input',
                 },
+                choices=gender_choices,
             ),
             'contact_number': forms.widgets.TextInput(
                 attrs={
@@ -107,61 +107,65 @@ class ApplicationForm(forms.ModelForm):
             'signal_regiment': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
-                    'legend': 'Have you worked in a signal regiment?'
+                    'legend': 'Have you worked in a Signals/EME (ARMY)/Communications/Electrical(NAVY)/IT(IAF) ?'
                 }
             ),
-            'installed_os': forms.widgets.CheckboxInput(
+            'comfortable_windows': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
-                    'legend': 'Have you installed Windows / Linux operating system yourself?'
+                    'legend': 'Are you familiar with Windows operating systems ?'
                 }
             ),
+
+            'cbt_familiar': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-check-input',
+                    'legend': 'Are you familiar with the computer based test(CBT) Exam conduction process ?'
+                }
+            ),
+            'terminal_linux': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-check-input',
+                    'legend': 'Are you comfortable using Terminal commands in Linux ?',
+                }
+            ),
+
             'network_config': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
-                    'legend': 'Have you configured network settings on the OS on your own?'
+                    'legend': 'Have you configured network settings on the OS on your own ?'
                 }
             ),
-            'can_use_terminal': forms.widgets.CheckboxInput(
+            'office_work': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
-                    'legend': 'Are you comfortable using Terminal based commands in both Windows and Linux?'
+                    'legend': 'Are you comfortable with office work on PC ?'
                 }
             ),
-            'basic_web_office': forms.widgets.CheckboxInput(
-                attrs={
-                    'class': 'form-check-input',
-                    'legend': 'Have you used basic functionalities of  web browsers and office applications?'
-                }
-            ),
-            'managed_cbt': forms.widgets.CheckboxInput(
-                attrs={
-                    'class': 'form-check-input',
-                    'legend': 'Have you ever managed any computer based Test before?'
-                }
-            ),
+
             'travel_willing': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
                     'legend': 'Are you willing to travel to other cities?'
                 }
             ),
-            'be_observer': forms.widgets.CheckboxInput(
-                attrs={
-                    'class': 'form-check-input',
-                    'legend': 'Are you willing to play the role of Exam observer?'
-                }
-            ),
             'is_pwd': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
-                    'legend': "Are you specially challenged?"
+                    'legend': 'Are you specialy challenged?'
                 }
             ),
-            'willing_training': forms.widgets.CheckboxInput(
+
+            'has_laptop': forms.widgets.CheckboxInput(
                 attrs={
                     'class': 'form-check-input',
-                    'legend': "Are you comfortable for a day training programme through video conference?"
+                    'legend': 'Do you own a laptop/have access to one for online training of few hours?'
+                }
+            ),
+            'was_examiner': forms.widgets.CheckboxInput(
+                attrs={
+                    'class': 'form-check-input',
+                    'legend': 'Have you attended or been invigilator/observer in online exams ?'
                 }
             ),
 
