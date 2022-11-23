@@ -1,32 +1,11 @@
 from django.db import models
 from phonenumber_field.modelfields import PhoneNumberField
 
-# import uuid
+from django.core.validators import MinValueValidator, MaxValueValidator
 
-gender_choices = [("Male", "Male"), ("Female", "Female"), ("Others", "Others")]
 
-qualification_choices = [
-    ('10th/HSC', '10th/HSC'),
-    ('12th/SSC', '12th/SSC'),
-    ('Diploma/ITI', 'Diploma/ITI'),
-    ('B.A.', 'B.A.'),
-    ('B.Sc', 'B.Sc'),
-    ('B.Com', 'B.Sc'),
-    ('B.E.', 'B.E.'),
-    ('B.Tech', 'B.Tech'),
-    ('B.Arch', 'B.Arch'),
-    ('B.C.A', 'B.C.A'),
-    ('B.B.A', 'B.B.A'),
-    ('M.A.', 'M.A.'),
-    ('M.Sc.', 'M.Sc.'),
-    ('M.Com', 'M.Com'),
-    ('M.E.', 'M.E.'),
-    ('M.Tech', 'M.Tech'),
-    ('M.Arch.', 'M.Arch.'),
-    ('M.C.A', 'M.C.A'),
-    ('M.B.A', 'M.B.A'),
-    ('Others', 'Others')
-]
+from .choices import gender_choices, qualification_choices, language_choices
+
 
 
 # Create your models here.
@@ -70,7 +49,15 @@ class City(models.Model):
 
 class Application(models.Model):
     applicant_name = models.CharField(
-        verbose_name="Applicant", unique=True, null=False, blank=False, max_length=100)
+        verbose_name="First Name", 
+        unique=True, null=False, blank=False, max_length=100, 
+        help_text="First Name"
+        )
+    last_name = models.CharField(
+        verbose_name="Last Name", 
+        unique=True, null=False, blank=False, max_length=20, 
+        help_text="Last Name"
+        )
 
     date_of_birth = models.DateField(
         verbose_name="DoB", unique=False, null=False, blank=False)
@@ -80,23 +67,33 @@ class Application(models.Model):
 
     contact_number = PhoneNumberField(
         unique=True, null=False, blank=False, region='IN')
-    email_id = models.EmailField(verbose_name="Email")
+    email_id = models.EmailField(
+        verbose_name="Email", help_text="Registered Email ID")
 
     ppo_number = models.CharField(
-        unique=True, blank=False, null=False, max_length=15)
+        unique=True, blank=False, null=False, max_length=15, 
+        verbose_name="Personnel ID",
+        help_text="Personnel ID"
+        )
 
-    # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False, unique=False, null=False)
-    # communication_address = models.TextField(verbose_name="Communication Address", blank=False, unique=False, null=False)
+    aadhaar_last = models.CharField(
+        max_length=5, unique=False, null=False, blank=False, help_text="last 4 digits of Aadhaar"
+    )
+
+    # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False, 
+    # unique=False, null=False)
+    # communication_address = models.TextField(verbose_name="Communication Address", 
+    # blank=False, unique=False, null=False)
 
     highest_qualification = models.CharField(
         max_length=15, choices=qualification_choices, verbose_name="Qualification", unique=False, null=False,
         blank=True)
 
-    subject = models.CharField(
-        max_length=30, null=True, blank=True, unique=False)
+    # subject = models.CharField(
+    #     max_length=30, null=True, blank=True, unique=False, help_text="Optional")
 
-    known_languages = models.CharField(
-        max_length=120, unique=False, null=False, blank=False, help_text="Separate by comma.")
+    # known_languages = models.CharField(
+    #     max_length=120, unique=False, null=False, blank=False, help_text="Separate by comma.")
 
     state_choice_1 = models.ForeignKey(
         State, on_delete=models.CASCADE, related_name="State_1")
@@ -114,17 +111,54 @@ class Application(models.Model):
         City, on_delete=models.CASCADE, related_name="City_3")
 
     installed_os = models.BooleanField(
-        default=False, verbose_name="Have you installed Windows / Linux operating system yourself?")
+        default=False,
+        verbose_name="Have you installed Windows / Linux operating system yourself?"
+    )
     network_config = models.BooleanField(
-        default=False, verbose_name="Have you configured network settings on the OS on your own?")
+        default=False,
+        verbose_name="Have you configured network settings on the OS on your own?"
+    )
 
     can_use_terminal = models.BooleanField(
-        default=False, verbose_name="Are you comfortable using Terminal based commands in both Windows and Linux?")
+        default=False,
+        verbose_name="Are you comfortable using Terminal based commands in both Windows and Linux?"
+    )
     basic_web_office = models.BooleanField(
-        default=False, verbose_name="Have you used basic functionalities of  web browsers and office applications?")
+        default=False,
+        verbose_name="Have you used basic functionalities of  web browsers and office applications?"
+    )
 
-    managed_cbt = models.BooleanField(default=False, verbose_name="Have you ever managed any computer based Test before?")
-    travel_willing = models.BooleanField(default=False, verbose_name="Are you willing to travel to other cities?")
+    managed_cbt = models.BooleanField(
+        default=False,
+        verbose_name="Have you ever managed any computer based Test before?"
+    )
+    travel_willing = models.BooleanField(
+        default=False,
+        verbose_name="Are you willing to travel to other cities?"
+    )
+
+    signal_regiment = models.BooleanField(
+        default=False, null=False,
+        verbose_name="Have you worked in a signal regiment?",
+        help_text="Have you worked in a signal regiment?"
+    )
+
+    be_observer = models.BooleanField(
+        default=False, null=False,
+        verbose_name="Are you willing to play the role of Exam observer?",
+        help_text="Are you willing to play the role of Exam observer?"
+    )
+
+    is_pwd = models.BooleanField(
+        default=False, null=False, 
+        verbose_name="Are you specially challenged?", 
+        help_text="Are you specially challenged?"
+    )
+    willing_training = models.BooleanField(
+        default=False, null=False, 
+        verbose_name="Are you comfortable for a day training programme through video conference?", 
+        help_text="Are you comfortable for a day training programme through video conference?"
+    )
 
     created_on = models.DateTimeField(
         null=False, blank=False, editable=False, verbose_name="Created On", auto_now_add=True)
@@ -133,4 +167,4 @@ class Application(models.Model):
         null=False, blank=False, editable=True, verbose_name="Updated On", auto_now_add=True)
 
     def __str__(self):
-        return str(self.applicant_name) + "_" + str(self.email_id)
+        return str(self.applicant_name) + " " + str(self.last_name) + "_" + str(self.email_id)
