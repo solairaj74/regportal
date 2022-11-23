@@ -95,14 +95,16 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
-                                                <div class="form-control">
-                                                    <label class="form-label" for="gender">Gender</label>
+                                                <div class="form-group">
+                                                    <label class="form-label">Gender</label>
                                                     <br/>
-                                                    <span name="gender">
-                                                        {% for entry in form.gender %}
-                                                            <span>{{ entry }}&nbsp;</span>
-                                                        {% endfor %}
-                                                    </span>
+                                                    <div class="form-control">
+                                                        <span name="gender">
+                                                            {% for entry in form.gender %}
+                                                                <span>{{ entry }}&nbsp;</span>
+                                                            {% endfor %}
+                                                        </span>
+                                                    </div>
                                                     {% if form.gender.errors %}<div class="invalid-feedback">{{ form.gender.errors|striptags }}</div>{% endif %}
                                                 </div>
                                             </div>
