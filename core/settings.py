@@ -28,7 +28,7 @@ DEBUG = False
 ASSETS_ROOT = os.getenv('ASSETS_ROOT', '/static/assets') 
 
 # load production server from .env
-ALLOWED_HOSTS        = ["*" ]
+ALLOWED_HOSTS        = ["10.184.49.29", "register-dgr.bosschn.in" ]
 CSRF_TRUSTED_ORIGINS = ["*" ]
 
 # Application definition
