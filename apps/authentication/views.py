@@ -57,11 +57,11 @@ def activateEmail(request, user, to_email):
     })
     # "protocol": 'https' if request.is_secure() else 'http'
     email = EmailMessage(mail_subject, message, to=[to_email])
-    if email.send():
-        messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
-                received activation link to confirm and complete the registration. <b>Note:</b> Check your spam folder.')
-    else:
-        messages.error(request, f'Problem sending email to {to_email}, check if you typed it correctly.')
+    # if email.send():
+    #     messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
+    #             received activation link to confirm and complete the registration. <b>Note:</b> Check your spam folder.')
+    # else:
+    #     messages.error(request, f'Problem sending email to {to_email}, check if you typed it correctly.')
 
 
 def send_mail(request, user, to_email):
@@ -131,18 +131,34 @@ def register_user(request):
         form = SignUpForm(request.POST)
 
         if form.is_valid():
-            user = form.save(commit=False)
-            user.is_active=False
-            user.save()
-            activateEmail(request, user, form.cleaned_data.get('email'))
-            send_mail(request, user, form.cleaned_data.get('email'))
+            try:
+                user = form.save(commit=False)
+                user.is_active=False
+                print("1")
+                user.save()
+                print("2")
 
-            username = form.cleaned_data.get("username")
-            raw_password = form.cleaned_data.get("password1")
-            user = authenticate(username=username, password=raw_password)
+                activateEmail(request, user, form.cleaned_data.get('email'))
+                print("3")
 
-            msg = 'Please verify mail and <a href="/login">Login</a>.'
-            success = True
+                send_mail(request, user, form.cleaned_data.get('email'))
+                print("4")
+
+
+                username = form.cleaned_data.get("username")
+                raw_password = form.cleaned_data.get("password1")
+                print("5")
+
+                user = authenticate(username=username, password=raw_password)
+                print("6")
+
+
+                msg = '<h3>Please verify mail and <a href="/login">Login</a>.</h3><br><h4>If the mail does not appear in the Inbox, please check the spam folder</h4><br>'
+                success = True
+            except Exception as e:
+                print("Exception occurred")
+                print(e)
+                success=False
 
             # return redirect("/login/")
 

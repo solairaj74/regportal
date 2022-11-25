@@ -137,3 +137,4 @@ GitHub.sublime-settings
 .history
 .idea/*
 */migrations/0*
+env/*

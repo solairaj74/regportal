@@ -66,7 +66,7 @@ class Application(models.Model):
     contact_number = PhoneNumberField(
         unique=True, null=False, blank=False, region='IN')
     email_id = models.EmailField(
-        verbose_name="Email", help_text="Registered Email ID")
+        verbose_name="Email", help_text="Registered Email ID", unique=True)
 
     ppo_number = models.CharField(
         unique=True, blank=False, null=False, max_length=15,
