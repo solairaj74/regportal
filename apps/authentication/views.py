@@ -131,34 +131,26 @@ def register_user(request):
         form = SignUpForm(request.POST)
 
         if form.is_valid():
-            try:
-                user = form.save(commit=False)
-                user.is_active=False
-                print("1")
-                user.save()
-                print("2")
+            # try:
+            user = form.save(commit=False)
+            user.is_active=False
+            
+            user.save()
+            
+            activateEmail(request, user, form.cleaned_data.get('email'))
+            
+            send_mail(request, user, form.cleaned_data.get('email'))
 
-                activateEmail(request, user, form.cleaned_data.get('email'))
-                print("3")
-
-                send_mail(request, user, form.cleaned_data.get('email'))
-                print("4")
-
-
-                username = form.cleaned_data.get("username")
-                raw_password = form.cleaned_data.get("password1")
-                print("5")
-
-                user = authenticate(username=username, password=raw_password)
-                print("6")
-
-
-                msg = '<h3>Please verify mail and <a href="/login">Login</a>.</h3><br><h4>If the mail does not appear in the Inbox, please check the spam folder</h4><br>'
-                success = True
-            except Exception as e:
-                print("Exception occurred")
-                print(e)
-                success=False
+            username = form.cleaned_data.get("username")
+            raw_password = form.cleaned_data.get("password1")
+            user = authenticate(username=username, password=raw_password)
+            
+            msg = '<h3>Please verify mail and <a href="/login">Login</a>.</h3><br><h4>If the mail does not appear in the Inbox, please check the spam folder</h4><br>'
+            success = True    
+            # except Exception as e:
+            #     print("Exception occurred")
+            #     print(e)
+            #     success=False
 
             # return redirect("/login/")
 
