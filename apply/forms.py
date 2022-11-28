@@ -15,24 +15,34 @@ class ApplicationForm(forms.ModelForm):
         self.fields['city_choice_2'].choices = []
         self.fields['city_choice_3'].choices = []
     
-    # def clean(self):
-    #     # super(ApplicationForm, self).clean()
-    #     date_of_birth = self.cleaned_data.get("date_of_birth")
+    def clean(self):
+        super(ApplicationForm, self).clean()
+        date_of_birth = self.cleaned_data.get("date_of_birth")
+        aadhaar_last = self.cleaned_data.get('aadhaar_last')
 
-    #     date_55_years_ago = datetime.datetime.now() - datetime.timedelta(days=55*365)
-    #     date_21_years_ago = datetime.datetime.now() - datetime.timedelta(days=21*365)
+        date_55_years_ago = datetime.datetime.now() - datetime.timedelta(days=55*365)
+        date_21_years_ago = datetime.datetime.now() - datetime.timedelta(days=21*365)
 
-    #     print('here')
+        # print('here')
+        # print(type(datetime.datetime.strptime(date_of_birth, '%Y-%m-%d')))
+        # print(type(date_21_years_ago))
+        print(date_55_years_ago.date() <= date_of_birth <= date_21_years_ago.date())
 
-    #     if date_of_birth < date_21_years_ago.date():
-    #         print('here21')
-
-    #         raise forms.ValidationError("The applicant must be at least 21 years old")
-    #     elif date_of_birth > date_55_years_ago.date():
-    #         print('here')
-    #         raise forms.ValidationError('The applicant must be less than 55 years of age')        
+        if (date_55_years_ago.date() <= date_of_birth <= date_21_years_ago.date())==False:
+            self._errors['date_of_birth'] = self.error_class(
+                [
+                     "The age should be between 21 years old and 55 years old"
+                ]
+            )
+            
+        if str(aadhaar_last).isnumeric() == False:
+            self._errors['aadhaar_last'] = self.error_class(
+                [
+                    'Last 4 digits of aadhaar should only be numbers'
+                ]
+            )
         
-    #     return self.cleaned_data
+        return self.cleaned_data
 
 
 

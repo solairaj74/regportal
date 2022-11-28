@@ -166,33 +166,6 @@ def application_save_view(request):
             form_data = form.save(commit=False)
             form_data.email_id = request.user.email      
 
-            date_of_birth = form["date_of_birth"].value()
-
-            date_55_years_ago = datetime.datetime.now() - datetime.timedelta(days=55*365)
-            date_21_years_ago = datetime.datetime.now() - datetime.timedelta(days=21*365)
-
-            print('here')
-            print(type(datetime.datetime.strptime(date_of_birth, '%Y-%m-%d')))
-            print(type(date_21_years_ago))
-
-            if datetime.datetime.strptime(date_of_birth, '%Y-%m-%d') > date_21_years_ago:
-                # print('here21')
-                form["date_of_birth"].field.widget.attrs['class'] += ' is-invalid'
-                form.add_error('date_of_birth', "The minimum age is 21 years old")
-
-                return render(request, 'application.html', {"form": form})
-            elif  datetime.datetime.strptime(date_of_birth, '%Y-%m-%d') < date_55_years_ago:
-                # print('here55')
-                form["date_of_birth"].field.widget.attrs['class'] += ' is-invalid'
-                form.add_error('date_of_birth', "The maximum age is 55 years old")
-
-                return render(request, 'application.html', {"form": form})  
-                
-            elif str(form['aadhaar_number']).isnumeric() == False:
-                form['aadhaar_number'].field.widget.attrs['class'] += 'is-invalid'
-                form.add_error('aadhaar_number', 'Last 4 digits of aadhaar should only be numbers')
-                return render(request, 'application.html', {"form": form})  
-
             form_data.save()
             
             return redirect('addman')
