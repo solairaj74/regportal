@@ -1,3 +1,5 @@
+import datetime
+
 from django import forms
 
 from . import models
@@ -12,6 +14,27 @@ class ApplicationForm(forms.ModelForm):
         self.fields['city_choice_1'].choices = []
         self.fields['city_choice_2'].choices = []
         self.fields['city_choice_3'].choices = []
+    
+    # def clean(self):
+    #     # super(ApplicationForm, self).clean()
+    #     date_of_birth = self.cleaned_data.get("date_of_birth")
+
+    #     date_55_years_ago = datetime.datetime.now() - datetime.timedelta(days=55*365)
+    #     date_21_years_ago = datetime.datetime.now() - datetime.timedelta(days=21*365)
+
+    #     print('here')
+
+    #     if date_of_birth < date_21_years_ago.date():
+    #         print('here21')
+
+    #         raise forms.ValidationError("The applicant must be at least 21 years old")
+    #     elif date_of_birth > date_55_years_ago.date():
+    #         print('here')
+    #         raise forms.ValidationError('The applicant must be less than 55 years of age')        
+        
+    #     return self.cleaned_data
+
+
 
     class Meta:
         model = models.Application

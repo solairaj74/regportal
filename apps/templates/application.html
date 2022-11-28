@@ -49,14 +49,14 @@
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="form-label" for="email_id">Email</label>
+                                                    <label class="form-label" for="email_id">Email*</label>
                                                     {{ form.email_id }}
                                                     {% if form.email_id.errors %}<div class="invalid-feedback">{{ form.email_id.errors|striptags }}</div>{% endif %}
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="form-label" for="applicant_name">Name</label>
+                                                    <label class="form-label" for="applicant_name">Name*</label>
                                                     {{ form.applicant_name }}
                                                     {% if form.applicant_name.errors %}
                                                         <div class="invalid-feedback">{{ form.applicant_name.errors|striptags }}</div>
@@ -67,7 +67,7 @@
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="form-label" for="date_of_birth">DoB</label>
+                                                    <label class="form-label" for="date_of_birth">DoB*</label>
                                                     {{ form.date_of_birth }}
                                                     {% if form.date_of_birth.errors %}
                                                         <div class="invalid-feedback">{{ form.date_of_birth.errors|striptags }}</div>
@@ -75,7 +75,7 @@
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="contact_number">Mobile</label>
+                                                        <label class="form-label" for="contact_number">Mobile*</label>
                                                         {{ form.contact_number }}
                                                         {% if form.contact_number.errors %}
                                                             <div class="invalid-feedback">{{ form.contact_number.errors|striptags }}</div>
@@ -101,14 +101,14 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="ppo_number">Personnel ID</label>
+                                                        <label class="form-label" for="ppo_number">Personnel ID*</label>
                                                         {{ form.ppo_number }}
                                                         {% if form.ppo_number.errors %}<div class="invalid-feedback">{{ form.ppo_number.errors|striptags }}</div>{% endif %}
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-radio">
-                                                        <label class="form-label" for="aadhaar_last">Last 4 digits of Aadhaar</label>
+                                                        <label class="form-label" for="aadhaar_last">Last 4 digits of Aadhaar*</label>
                                                         {{ form.aadhaar_last }}
                                                         {% if form.aadhaar_last.errors %}
                                                             <div class="invalid-feedback">{{ form.aadhaar_last.errors|striptags }}</div>
@@ -126,7 +126,7 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="highest_qualification">Highest Qualification</label>
+                                                        <label class="form-label" for="highest_qualification">Highest Qualification*</label>
                                                         {{ form.highest_qualification }}
                                                         {% if form.highest_qualification.errors %}
                                                             <div class="invalid-feedback">{{ form.highest_qualification.errors|striptags }}</div>
@@ -144,7 +144,9 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-check">
-                                                        <label class="form-label" for="signal_regiment">{{ form.signal_regiment.label }}</label>
+                                                        <label class="form-label" for="signal_regiment">
+                                                            {{ form.signal_regiment.label }}
+                                                        </label>
                                                         {{ form.signal_regiment }}
                                                         {% if form.signal_regiment.errors %}
                                                             <div class="invalid-feedback">
@@ -286,7 +288,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="form-label" for="state_choice_1">
-                                                            State 1
+                                                            State*
                                                         </label>
                                                         {{ form.state_choice_1 }}
                                                         {% if form.state_choice_1.errors %}
@@ -299,7 +301,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="form-label" for="city_choice_1">
-                                                            City 1
+                                                            City*
                                                         </label>
                                                         {{ form.city_choice_1 }}
                                                         {% if form.city_choice_1.errors %}
@@ -312,7 +314,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="form-label" for="state_choice_2">
-                                                            State 2
+                                                            State*
                                                         </label>
                                                         {{ form.state_choice_2 }}
                                                         {% if form.state_choice_2.errors %}
@@ -325,7 +327,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="form-label" for="city_choice_2">
-                                                            City 2
+                                                            City*
                                                         </label>
                                                         {{ form.city_choice_2 }}
                                                         {% if form.city_choice_2.errors %}
@@ -338,7 +340,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="form-label" for="state_choice_3">
-                                                            State 3
+                                                            State*
                                                         </label>
                                                         {{ form.state_choice_3 }}
                                                         {% if form.state_choice_3.errors %}
@@ -351,7 +353,7 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="form-label" for="city_choice_3">
-                                                            City 3
+                                                            City*
                                                         </label>
                                                         {{ form.city_choice_3 }}
                                                         {% if form.city_choice_3.errors %}
