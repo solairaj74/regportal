@@ -212,7 +212,23 @@
                                     <div class="card-body">
                                         <h4 class=" mb-4">Account Information</h4>
                                         <p class="mb-0 text-muted">
-                                            {% if msg %}<span class="text-danger">{{ msg | safe }}</span>{% endif %}
+                                            {% if msg %}
+                                                <span class="text-danger">{{ msg | safe }}</span>
+                                            {% else %}
+                                            <div>
+                                                {% if form.errors %}
+                                                    {% for field in form %}
+                                                    {% for error in field.errors %}
+                                                        {% if field.label == 'Password2'%}
+                                                            <li class="text-danger">{{ field.errors|striptags }}</li>
+                                                        {% else %}
+                                                            <li class="text-danger">{{ field.label }}: {{ field.errors|striptags }}</li>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                    {% endfor %}
+                                                {% endif %}
+                                            </div>
+                                            {% endif %}
                                         </p>
                                         {% if success %}
                                             <p class="mb-2">
@@ -240,7 +256,7 @@
                                                     <span class="input-group-text"><i class="feather icon-lock"></i></span>
                                                     {{ form.password2 }}
                                                 </div>
-                                                <span class="text-error">{{ form.password2.errors }}</span>
+                                                {% comment %} <span class="text-error">{{ form.password2.errors }}</span> {% endcomment %}
                                                 <button type="submit"
                                                         name="register"
                                                         class="btn btn-primary btn-block mt-2 mb-4">Sign UP</button>
