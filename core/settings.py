@@ -4,11 +4,11 @@ Copyright (c) 2019 - present AppSeed.us
 """
 
 import os, environ
-
 env = environ.Env(
-    # set casting, default value
+ #set casting, default value
     DEBUG=(bool, True)
 )
+
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
