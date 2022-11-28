@@ -22,13 +22,13 @@ SECRET_KEY = env('SECRET_KEY', default='S#perS3crEt_007')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = env('DEBUG')
-DEBUG = False
+DEBUG = True
 
 # Assets Management
 ASSETS_ROOT = os.getenv('ASSETS_ROOT', '/static/assets') 
 
 # load production server from .env
-ALLOWED_HOSTS        = ["10.184.49.29", "register-dgr.bosschn.in" ]
+ALLOWED_HOSTS        = ['*'] #["10.184.49.29", "register-dgr.bosschn.in" ]
 CSRF_TRUSTED_ORIGINS = ["*" ]
 
 # Application definition
@@ -165,13 +165,24 @@ STATICFILES_DIRS = (
 #############################################################
 #############################################################
 
-# Emailing settings
+# GMAIL Emailing settings
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = 'smtp.gmail.com'
+# EMAIL_FROM = 'solairaj19051999@gmail.com'
+# EMAIL_HOST_USER = 'solairaj19051999@gmail.com'
+# EMAIL_HOST_PASSWORD = 'konxmekbgmpcgniu'
+# EMAIL_PORT = 587
+
+# EMAIL_USE_TLS = True
+
+
+# GMAIL Emailing settings
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_FROM = 'solairaj19051999@gmail.com'
-EMAIL_HOST_USER = 'solairaj19051999@gmail.com'
-EMAIL_HOST_PASSWORD = 'konxmekbgmpcgniu'
-EMAIL_PORT = 587
+EMAIL_HOST = 'smtp.cdac.in'
+EMAIL_FROM = 'projectmgmt@cdac.in'
+EMAIL_HOST_USER = 'projectmgmt@cdac.in'
+EMAIL_HOST_PASSWORD = 'Root123456#$'
+EMAIL_PORT = 25
 
 EMAIL_USE_TLS = True
 

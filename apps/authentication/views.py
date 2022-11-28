@@ -9,6 +9,11 @@ from django.utils.encoding import force_bytes, force_str
 from django.core.mail import EmailMessage
 from django.contrib import messages
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
+
+from django.core.mail import send_mail
+
+from django.conf import settings
+
 import six
 import smtplib
 from email.mime.text import MIMEText
@@ -56,7 +61,15 @@ def activateEmail(request, user, to_email):
         "protocol": 'https'
     })
     # "protocol": 'https' if request.is_secure() else 'http'
-    email = EmailMessage(mail_subject, message, to=[to_email])
+    #email = EmailMessage(mail_subject, message, to=[to_email])
+
+    send_mail(
+    mail_subject,
+    message,
+    settings.EMAIL_HOST_USER,
+    [to_email],
+    fail_silently=False,
+)
     # if email.send():
     #     messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
     #             received activation link to confirm and complete the registration. <b>Note:</b> Check your spam folder.')
@@ -64,7 +77,7 @@ def activateEmail(request, user, to_email):
     #     messages.error(request, f'Problem sending email to {to_email}, check if you typed it correctly.')
 
 
-def send_mail(request, user, to_email):
+def cus_send_mail(request, user, to_email):
     try:
         server = smtplib.SMTP('smtp.cdac.in', 25)
         server.starttls()
@@ -139,7 +152,7 @@ def register_user(request):
             
             activateEmail(request, user, form.cleaned_data.get('email'))
             
-            send_mail(request, user, form.cleaned_data.get('email'))
+            #cus_send_mail(request, user, form.cleaned_data.get('email'))
 
             username = form.cleaned_data.get("username")
             raw_password = form.cleaned_data.get("password1")
