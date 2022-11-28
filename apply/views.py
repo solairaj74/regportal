@@ -187,7 +187,8 @@ def application_save_view(request):
                 form.add_error('date_of_birth', "The maximum age is 55 years old")
 
                 return render(request, 'application.html', {"form": form})  
-            elif str(form_data['aadhaar_number']).isnumeric() == False:
+                
+            elif str(form['aadhaar_number']).isnumeric() == False:
                 form['aadhaar_number'].field.widget.attrs['class'] += 'is-invalid'
                 form.add_error('aadhaar_number', 'Last 4 digits of aadhaar should only be numbers')
                 return render(request, 'application.html', {"form": form})  
