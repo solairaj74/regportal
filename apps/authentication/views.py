@@ -11,7 +11,7 @@ from django.contrib import messages
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
 
 from django.core.mail import send_mail
-from django.template import loader
+from django.utils.html import strip_tags
 
 from django.conf import settings
 
@@ -54,23 +54,26 @@ def activate(request, uidb64, token):
 
 def activateEmail(request, user, to_email):
     mail_subject = "Activate your user account."
-    message = render_to_string("accounts/template_activate_account.html", {
+    html_message = render_to_string("accounts/template_activate_account.html", {
         'user': user.username,
         'domain': get_current_site(request).domain,
         'uid': urlsafe_base64_encode(force_bytes(user.pk)),
         'token': account_activation_token.make_token(user),
         "protocol": 'https' if request.is_secure() else 'http'
     })
+    
+    plain_message = strip_tags(html_message)
     # "protocol": 'https' if request.is_secure() else 'http'
     #email = EmailMessage(mail_subject, message, to=[to_email])
 
     send_mail(
     mail_subject,
-    message,
+    plain_message,
     settings.EMAIL_HOST_USER,
     [to_email],
     fail_silently=False,
-)
+    html_message=html_message
+    )
     # if email.send():
     #     messages.success(request, f'Dear <b>{user}</b>, please go to you email <b>{to_email}</b> inbox and click on \
     #             received activation link to confirm and complete the registration. <b>Note:</b> Check your spam folder.')
