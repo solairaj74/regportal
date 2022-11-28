@@ -4,7 +4,7 @@ qualification_choices = [
     ('10th / HSC', '10th/HSC'),
     ('12th / SSC', '12th/SSC'),
     ('Diploma / ITI', 'Diploma/ITI'),
-    ('Bachelors.', 'Bachelors'),
+    ('Bachelors', 'Bachelors'),
     ('Masters', 'Masters'),
     ('Others', 'Others')
 ]

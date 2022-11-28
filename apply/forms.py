@@ -28,7 +28,7 @@ class ApplicationForm(forms.ModelForm):
         # print(type(date_21_years_ago))
         print(date_55_years_ago.date() <= date_of_birth <= date_21_years_ago.date())
 
-        if (date_55_years_ago.date() <= date_of_birth <= date_21_years_ago.date())==False:
+        if date_55_years_ago.date() >= date_of_birth ==False or date_of_birth <= date_21_years_ago.date()==False:
             self._errors['date_of_birth'] = self.error_class(
                 [
                      "The age should be between 21 years old and 55 years old"

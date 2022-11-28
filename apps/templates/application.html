@@ -406,6 +406,9 @@
 
             $("#app_form").hide();
 
+            $("#myform").hide();
+            
+
             var currentForm = this;
             e.preventDefault();
 
@@ -492,7 +495,7 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="form-label">Gender</label>
-                            <div class="form-control">${$("#id_gender").val()}</div>
+                            <div class="form-control">${$('input[type=radio]:checked', '#myform').val()}</div>
                         </div>
                     </div>
                     
