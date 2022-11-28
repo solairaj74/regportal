@@ -11,6 +11,7 @@ from django.contrib import messages
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
 
 from django.core.mail import send_mail
+from django.template import loader
 
 from django.conf import settings
 
@@ -49,7 +50,7 @@ def activate(request, uidb64, token):
     else:
         messages.error(request, "Activation link is invalid!")
 
-    return redirect('homepage')
+    return redirect('login')
 
 def activateEmail(request, user, to_email):
     mail_subject = "Activate your user account."
@@ -58,7 +59,7 @@ def activateEmail(request, user, to_email):
         'domain': get_current_site(request).domain,
         'uid': urlsafe_base64_encode(force_bytes(user.pk)),
         'token': account_activation_token.make_token(user),
-        "protocol": 'https'
+        "protocol": 'https' if request.is_secure() else 'http'
     })
     # "protocol": 'https' if request.is_secure() else 'http'
     #email = EmailMessage(mail_subject, message, to=[to_email])
@@ -168,7 +169,7 @@ def register_user(request):
             # return redirect("/login/")
 
         else:
-            msg = 'Form is not valid'
+            msg = ''
             print(form.errors)
     else:
         form = SignUpForm()

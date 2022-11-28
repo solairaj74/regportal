@@ -14,6 +14,21 @@
 							<img src="/static/assets/images/cdac_logo.png" alt="" class="img-fluid mb-4" style="width: 6em">
 
 							<h4 class="mb-3 f-w-400">Sign IN</h4>
+							{%for message in messages %}
+								{% if 'info' in message.tags %}
+								<div class="alert alert-info alert-dismissible fade show" role="alert-info">
+								<strong>Info!</strong> {{ message }}
+								</div>
+								{% endif %}
+								{% if 'success' in message.tags %}
+								<div class="alert alert-success alert-dismissible fade show" role="alert-success">
+								<strong>Success!</strong> {{ message }}</div>
+								{% endif %}
+								{% if 'error' in message.tags %}
+								<div class="alert alert-danger alert-dismissible fade show" role="alert-danger">
+								<strong>Error!</strong> {{ message }}</div>
+								{% endif %}
+							{% endfor %}
 							<span class="mb-2 text-muted">
 								{% if msg %}
 									<span class="text-danger">
