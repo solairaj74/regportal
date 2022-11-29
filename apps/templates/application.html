@@ -378,9 +378,9 @@
                                             
                                             <div class="submit-div-application">
                                                 <input class="btn btn-primary" type="submit" value="Submit" id="submit_btn"/>
-                                                <button class="btn btn-danger" type="reset">
+                                                {% comment %} <button class="btn btn-danger" onclick="window.location.reload()">
                                                     Reset
-                                                </button>
+                                                </button> {% endcomment %}
                                             </div>
                                         </form>
                                     </div>
@@ -407,6 +407,10 @@
     <script src="/static/assets/js/sweetalert2.js"></script>
     <script type="text/javascript">
     $(document).ready(function() {
+
+        $('#id_state_choice_1').val('');
+        $('#id_state_choice_2').val('');
+        $('#id_state_choice_3').val('');
 
         $("#previewForm").hide();
 

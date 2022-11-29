@@ -6,6 +6,12 @@ from . import models
 
 from .choices import gender_choices
 
+from datetime import date
+
+def calculate_age(born):
+    today = date.today()
+    return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+
 
 class ApplicationForm(forms.ModelForm):
 
@@ -14,6 +20,9 @@ class ApplicationForm(forms.ModelForm):
         self.fields['city_choice_1'].choices = []
         self.fields['city_choice_2'].choices = []
         self.fields['city_choice_3'].choices = []
+        self.fields['city_choice_1'].required = True
+        self.fields['city_choice_2'].required = True
+        self.fields['city_choice_3'].required = True
     
     def clean(self):
         super(ApplicationForm, self).clean()
@@ -26,9 +35,11 @@ class ApplicationForm(forms.ModelForm):
         # print('here')
         # print(type(datetime.datetime.strptime(date_of_birth, '%Y-%m-%d')))
         # print(type(date_21_years_ago))
-        print(date_55_years_ago.date() <= date_of_birth <= date_21_years_ago.date())
+        
+        age = calculate_age(date_of_birth)
 
-        if date_55_years_ago.date() >= date_of_birth ==False or date_of_birth <= date_21_years_ago.date()==False:
+        # if (date_55_years_ago.date() <= date_of_birth)==False or (date_of_birth >= date_21_years_ago.date())==False:
+        if not 21 <= age <= 55:
             self._errors['date_of_birth'] = self.error_class(
                 [
                      "The age should be between 21 years old and 55 years old"
@@ -82,11 +93,13 @@ class ApplicationForm(forms.ModelForm):
                 attrs={
                     'type': 'date',
                     'class': 'form-control',
+                    'required': True
                 },
             ),
             'applicant_name': forms.widgets.TextInput(
                 attrs={
                     'class': 'form-control',
+                    'required': True
                 }
             ),
             # 'last_name': forms.widgets.TextInput(
@@ -97,12 +110,14 @@ class ApplicationForm(forms.ModelForm):
             'gender': forms.widgets.RadioSelect(
                 attrs={
                     'class': 'form-radio-input',
+                    'required': True
                 },
                 choices=gender_choices,
             ),
             'contact_number': forms.widgets.TextInput(
                 attrs={
                     'class': 'form-control',
+                    'required': True
                 }
             ),
             'email_id': forms.widgets.EmailInput(
@@ -120,11 +135,13 @@ class ApplicationForm(forms.ModelForm):
             'ppo_number': forms.widgets.TextInput(
                 attrs={
                     'class': 'form-control',
+                    'required': True
                 }
             ),
             'highest_qualification': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
+                    'class': 'form-select',
+                    'required': True
                 }
             ),
             # 'subject': forms.widgets.TextInput(
@@ -204,32 +221,38 @@ class ApplicationForm(forms.ModelForm):
 
             'state_choice_1': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
+                    'class': 'form-select',
+                    'required': True
                 }
             ),
             'city_choice_1': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
+                    'class': 'form-select',
+                    'required': True
                 }
             ),
             'state_choice_2': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
+                    'class': 'form-select',
+                    'required': True
                 }
             ),
             'city_choice_2': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
+                    'class': 'form-select',
+                    'required': True
                 }
             ),
             'state_choice_3': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
+                    'class': 'form-select',
+                    'required': True
                 }
             ),
             'city_choice_3': forms.widgets.Select(
                 attrs={
-                    'class': 'form-select'
+                    'class': 'form-select',
+                    'required': True
                 }
             ),
         }
