@@ -192,6 +192,26 @@ def register_user(request):
     return render(request, "accounts/register.html", {"form": form, "msg": msg, "success": success})
 
 
+def send_registration_success_email(mail_subject, to_email, username, protocol):
+    
+    html_message = render_to_string('registration_success.html', {
+        "username": username,
+        "protocol": protocol
+    })
+
+    plain_message = strip_tags(html_message)
+
+    send_mail(
+        mail_subject, 
+        plain_message, 
+        settings.EMAIL_HOST_USER, 
+        [to_email],
+        fail_silently=False,
+        html_message=html_message
+    )
+    
+
+
 # Create your views here.
 """
 from django.shortcuts import render, redirect

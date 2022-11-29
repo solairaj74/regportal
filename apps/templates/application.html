@@ -1,6 +1,6 @@
 {% extends "layouts/base.html" %}
 {% block title %}
-    Fill Details
+    Registration
 {% endblock title %}
 <!-- Specific Page CSS goes HERE  -->
 {% block stylesheets %}
@@ -18,6 +18,15 @@
     .add-margin-top{
         margin-top: 1.5vh;
     }
+    .center{
+        text-align: center;
+    }
+    .spanner{
+        color: white;
+    }
+    #username{
+        font-weight: bolder;
+    }
     </style>
 {% endblock stylesheets %}
 {% block content %}
@@ -32,7 +41,9 @@
                     <div class="col-sm-12">
                         <div class="card">
                             <div class="card-header">
-                                <h5>Fill Details</h5>
+                                <div class="container center">
+                                    <h4>Register</h4>
+                                </div>
                             </div>
                             <div class="card-body">
                                 <div class="container">
@@ -407,66 +418,28 @@
             $("#app_form").hide();
 
             $("#myform").hide();
+
+            $('.card-header>div').text("");
             
 
             var currentForm = this;
             e.preventDefault();
 
-            let previewForm1 = `
-            <table class="table table-striped table-bordered">
-                <tr>
-                    <td>Name</td>
-                    <td>${$("#id_applicant_name").val()}</td>
-                </tr>
-                <tr>
-                    <td>DOB</td>
-                    <td>${$("#id_date_of_birth").val()}</td>
-                </tr>
-                <tr>
-                    <td>Mobile</td>
-                    <td>${$("#id_contact_number").val()}</td>
-                </tr>
-                <tr>
-                    <td>Gender</td>
-                    <td>${$('#id_gender').find(":selected").text()}</td>
-                </tr>
-                <tr>
-                    <td>PPO Number</td>
-                    <td>${$("#id_ppo_number").val()}</td>
-                </tr>
-                <tr>
-                    <td>Highest Qualification</td>
-                    <td>${$('#id_highest_qualification').find(":selected").text()}</td>
-                </tr>
-                <tr>
-                    <td>Subject</td>
-                    <td>${$("#id_subject").val()}</td>
-                </tr>
-                <tr>
-                    <td>IT Literate</td>
-                    <td>${$("#id_is_IT_Literate").prop('checked') == true ? 'Yes' : 'No'}</td>
-                </tr>
-                <tr>
-                    <td>Location Preference 1</td>
-                    <td>${$('#id_state_choice_1').find(":selected").text()+', '+$('#id_city_choice_1').find(":selected").text()}</td>
-                </tr>
-                <tr>
-                    <td>Location Preference 2</td>
-                    <td>${$('#id_state_choice_2').find(":selected").text()+', '+$('#id_city_choice_2').find(":selected").text()}</td>
-                </tr>
-                <tr>
-                    <td>Location Preference 2</td>
-                    <td>${$('#id_state_choice_3').find(":selected").text()+', '+$('#id_city_choice_3').find(":selected").text()}</td>
-                </tr>
-            </table>
-            ` 
             let previewForm = `
+            <div class="container center">
+                <h4>Check the details and click confirm</h4>
+            </div>
             <div class="container">
-                <h5>Check the details and click confirm</h5>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="form-label" for="applicant_name">First Name</label>
+                            <label class="form-label" for="email_id">Email</label>
+                            <div class="form-control">${$("#id_email_id").val()}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="applicant_name">Name</label>
                             <div class="form-control">${$("#id_applicant_name").val()}</div>
                         </div>
                     </div>
@@ -474,8 +447,8 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="form-label" for="email_id">Email</label>
-                            <div class="form-control">${$("#id_email_id").val()}</div>
+                            <label class="form-label" for="date_of_birth">Date of Birth</label>
+                            <div class="form-control">${$("#id_date_of_birth").val()}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -488,34 +461,24 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="form-label" for="date_of_birth">DoB</label>
-                            <div class="form-control">${$("#id_date_of_birth").val()}</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label">Gender</label>
-                            <div class="form-control">${$('input[type=radio]:checked', '#myform').val()}</div>
-                        </div>
-                    </div>
-                    
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
                             <label class="form-label" for="ppo_number">Personnel ID</label>
                             <div class="form-control">${$("#id_ppo_number").val()}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="form-radio">
-                            <label class="form-label" for="aadhaar_last">Last 4 digits of Aadhaar</label>
+                        <div class="form-group">
+                            <label class="form-label" for="aadhaar_last">Last $ digits of Aadhaar</label>
                             <div class="form-control">${$("#id_aadhaar_last").val()}</div>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="gender">Gender*</label>
+                            <div class="form-control">${$('input[type=radio]:checked', '#myform').val()}</div>
+                        </div>
+                    </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="form-label" for="highest_qualification">Highest Qualification</label>
@@ -716,7 +679,9 @@
                 }
             })
             
-        })       
+        })
+        
+        
 
         $("#id_state_choice_1").on('change', function() {
             let list_city = getListCity();
@@ -742,6 +707,8 @@
         });
 
         $('#id_state_choice_1').on('click', function(){
+            $('#id_city_choice_1').val([])
+
             $('#id_state_choice_2').val([]);
             $('#id_city_choice_2').val([])
 
@@ -779,6 +746,9 @@
         });
 
         $('#id_state_choice_2').on('click', function(){
+
+            $('#id_city_choice_2').val([]);
+
             $('#id_state_choice_3').val([]);
             $('#id_city_choice_3').val([]);
         })
@@ -808,6 +778,9 @@
                 }
             });
         });
+        $('#id_state_choice_3').on('click', function(){
+            $("#id_city_choice_3").val([]);
+        });
 
         function getListCity() {
             let list_city = [];
@@ -831,9 +804,7 @@
             }
 
             return list_city;
-        }
-
-        
+        }        
     });
     </script>
 {% endblock javascripts %}
