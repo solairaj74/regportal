@@ -375,6 +375,7 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            
                                             <div class="submit-div-application">
                                                 <input class="btn btn-primary" type="submit" value="Submit" id="submit_btn"/>
                                                 <button class="btn btn-danger" type="reset">
@@ -580,9 +581,7 @@
                             
                         </div>
                     </div>
-                </div>
-                
-                
+                </div>            
                 <div class="row add-margin-top">
                     <label class="form-label">Location Preference</label>
                     <div class="col-md-6">
@@ -630,8 +629,18 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="row add-margin-top">
+                    <div class="form-check">
+                        <label class="form-label" for="confirm">
+                            <h5>I hereby declare that the information furnished above is true, complete and correct to the best of my knowledge and belief.</h5>
+                        </label>
+                        <input type="checkbox" id="id_confirm" name="confirm" class="form-check-input" />
+                    </div>
+                </div>
                 
                 <div class="submit-div-application">
+                    
                     <button class="btn btn-success" id="confirm_btn">
                         Confirm
                     </button>
@@ -641,8 +650,7 @@
                 </div>
             </form>
         </div>
-            `
-            
+            `           
 
             let timerInterval
             Swal.fire({
@@ -667,6 +675,23 @@
                     $("#previewForm").html(previewForm);
 
                     $("#previewForm").show();
+
+                    $("#confim_btn").prop("disabled", true);
+                    $("#confirm_btn").hide();
+
+                    $('#id_confirm').change(
+                        function(){
+                            if($(this).is(":checked")){
+                                {% comment %} console.log("enable confirm"); {% endcomment %}
+                                $("#confim_btn").prop("disabled", false);
+                                $("#confirm_btn").show();
+                            }else{
+                                {% comment %} console.log("disabled confirm"); {% endcomment %}
+                                $("#confim_btn").prop("disabled", true);
+                                $("#confirm_btn").hide();
+                            }
+                        }
+                    );
 
                     $("#confirm_btn").click(function() {
                         currentForm.submit();
