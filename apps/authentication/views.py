@@ -174,7 +174,7 @@ def register_user(request):
             raw_password = form.cleaned_data.get("password1")
             user = authenticate(username=username, password=raw_password)
             
-            msg = '<h3>Please verify mail and <a href="/login">Login</a>.</h3><br><h4>If the mail does not appear in the Inbox, please check the spam folder</h4><br>'
+            msg = '<h5>Please check your email inbox for account activation email and then login.</h5><br><h5>If the mail does not appear in the Inbox, please check the spam folder</h5><br>'
             success = True    
             # except Exception as e:
             #     print("Exception occurred")
