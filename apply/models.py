@@ -48,9 +48,9 @@ class City(models.Model):
 
 class Application(models.Model):
     applicant_name = models.CharField(
-        verbose_name="First Name",
-        unique=True, null=False, blank=False, max_length=150,
-        help_text="First Name"
+        verbose_name="Name",
+        null=False, blank=False, max_length=150,
+        help_text="Name"
     )
     # last_name = models.CharField(
     #     verbose_name="Last Name",

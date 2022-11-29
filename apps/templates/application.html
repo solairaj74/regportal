@@ -67,28 +67,51 @@
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label class="form-label" for="date_of_birth">DoB*</label>
+                                                    <label class="form-label" for="date_of_birth">Date of Birth*</label>
                                                     {{ form.date_of_birth }}
-                                                    {% if form.date_of_birth.errors %}
-                                                        <div class="invalid-feedback">{{ form.date_of_birth.errors|striptags }}</div>
-                                                    {% endif %}
+                                                    {% if form.date_of_birth.errors %}<div class="invalid-feedback">{{ form.date_of_birth.errors|striptags }}</div>{% endif %}
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="contact_number">Mobile*</label>
-                                                        {{ form.contact_number }}
-                                                        {% if form.contact_number.errors %}
-                                                            <div class="invalid-feedback">{{ form.contact_number.errors|striptags }}</div>
-                                                        {% endif %}
-                                                    </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="contact_number">Mobile Number*</label>
+                                                    {{ form.contact_number }}
+                                                    {% if form.contact_number.errors %}
+                                                        <div class="invalid-feedback">{{ form.contact_number.errors|striptags }}</div>
+                                                    {% endif %}
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
+                                                    <label class="form-label" for="ppo_number">Personnel ID*</label>
+                                                    {{ form.ppo_number }}
+                                                    {% if form.ppo_number.errors %}<div class="invalid-feedback">{{ form.ppo_number.errors|striptags }}</div>{% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-radio">
+                                                    <label class="form-label" for="aadhaar_last">Last 4 digits of Aadhaar*</label>
+                                                    {{ form.aadhaar_last }}
+                                                    {% if form.aadhaar_last.errors %}
+                                                        <div class="invalid-feedback">{{ form.aadhaar_last.errors|striptags }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            {% comment %} <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="known_languages">Known Languages</label>
+                                                    {{ form.known_languages }}
+                                                    {% if form.known_languages.errors %}<div class="invalid-feedback">{{ form.known_languages.errors|striptags }}</div>{% endif %}
+                                                </div>
+                                            </div> {% endcomment %}
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
                                                     <label class="form-label">Gender</label>
-                                                    <br/>
+                                                    {% comment %} <br/> {% endcomment %}
                                                     <div class="form-control">
                                                         <span name="gender">
                                                             {% for entry in form.gender %}
@@ -98,41 +121,18 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="ppo_number">Personnel ID*</label>
-                                                        {{ form.ppo_number }}
-                                                        {% if form.ppo_number.errors %}<div class="invalid-feedback">{{ form.ppo_number.errors|striptags }}</div>{% endif %}
-                                                    </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="highest_qualification">Highest Qualification*</label>
+                                                    {{ form.highest_qualification }}
+                                                    {% if form.highest_qualification.errors %}
+                                                        <div class="invalid-feedback">{{ form.highest_qualification.errors|striptags }}</div>
+                                                    {% endif %}
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-radio">
-                                                        <label class="form-label" for="aadhaar_last">Last 4 digits of Aadhaar*</label>
-                                                        {{ form.aadhaar_last }}
-                                                        {% if form.aadhaar_last.errors %}
-                                                            <div class="invalid-feedback">{{ form.aadhaar_last.errors|striptags }}</div>
-                                                        {% endif %}
-                                                    </div>
-                                                </div>
-                                                {% comment %} <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="known_languages">Known Languages</label>
-                                                        {{ form.known_languages }}
-                                                        {% if form.known_languages.errors %}<div class="invalid-feedback">{{ form.known_languages.errors|striptags }}</div>{% endif %}
-                                                    </div>
-                                                </div> {% endcomment %}
                                             </div>
+                                            
                                             <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="highest_qualification">Highest Qualification*</label>
-                                                        {{ form.highest_qualification }}
-                                                        {% if form.highest_qualification.errors %}
-                                                            <div class="invalid-feedback">{{ form.highest_qualification.errors|striptags }}</div>
-                                                        {% endif %}
-                                                    </div>
-                                                </div>
+                                                
                                                 {% comment %} <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label class="form-label" for="highest_qualification_subject">Subject</label>
@@ -715,13 +715,13 @@
                     })
                 }
             })
-
             
-        })
+        })       
 
         $("#id_state_choice_1").on('change', function() {
             let list_city = getListCity();
-            console.log(list_city);
+            
+            {% comment %} console.log(list_city); {% endcomment %}
             $.ajax({
                 headers: { "X-CSRFToken": csrf_token },
                 type: "POST",
@@ -731,7 +731,7 @@
                     cities: list_city,
                 }),
                 success: function (result) {
-                    console.log(result);
+                    {% comment %} console.log(result); {% endcomment %}
                     let option = '<option value="">--Select--</option>'
                     result.forEach((item)=>{
                         option += `<option value="${item.id}">${item.city_name}</option>`
@@ -740,6 +740,22 @@
                 }
             });
         });
+
+        $('#id_state_choice_1').on('click', function(){
+            $('#id_state_choice_2').val([]);
+            $('#id_city_choice_2').val([])
+
+            $('#id_state_choice_3').val([]);
+            $('#id_city_choice_3').val([]);
+        })
+
+        $('#id_city_choice_1').on('click', function(){
+            $('#id_state_choice_2').val([]);
+            $('#id_city_choice_2').val([])
+
+            $('#id_state_choice_3').val([]);
+            $('#id_city_choice_3').val([]);
+        })
 
         $("#id_state_choice_2").on('change', function() {
             let list_city = getListCity();
@@ -752,7 +768,7 @@
                     cities: list_city,
                 }),
                 success: function (result) {
-                    console.log(result);
+                    {% comment %} console.log(result); {% endcomment %}
                     let option = '<option value="">--Select--</option>'
                     result.forEach((item)=>{
                         option += `<option value="${item.id}">${item.city_name}</option>`
@@ -761,6 +777,16 @@
                 }
             });
         });
+
+        $('#id_state_choice_2').on('click', function(){
+            $('#id_state_choice_3').val([]);
+            $('#id_city_choice_3').val([]);
+        })
+
+        $('#id_city_choice_2').on('click', function(){
+            $('#id_state_choice_3').val([]);
+            $('#id_city_choice_3').val([]);
+        })
 
         $("#id_state_choice_3").on('change', function() {
             let list_city = getListCity();
@@ -773,7 +799,7 @@
                     cities: list_city,
                 }),
                 success: function (result) {
-                    console.log(result);
+                    {% comment %} console.log(result); {% endcomment %}
                     let option = '<option value="">--Select--</option>'
                     result.forEach((item)=>{
                         option += `<option value="${item.id}">${item.city_name}</option>`
