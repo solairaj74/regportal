@@ -120,22 +120,24 @@ def application_save_view(request):
                 'was_examiner',
             )[0]
 
-            print(request.user.email)
-            print("here")
+            # print(request.user.email)
+            # print("here")
             # print(submitted_info)
 
             data = {}
 
-            for key,val in submitted_info.items():
+            for key, val in submitted_info.items():
                 if key in ["state_choice_1", "state_choice_2", "state_choice_3"]:
-                    state_name = State.objects.filter(id=val).values("state_name")[0]
+                    state_name = State.objects.filter(
+                        id=val).values("state_name")[0]
                     data[key] = state_name['state_name']
 
                 elif key in ["city_choice_1", "city_choice_2", "city_choice_3"]:
-                    city_name = City.objects.filter(id=val).values('city_name')[0]
+                    city_name = City.objects.filter(
+                        id=val).values('city_name')[0]
                     # print(city_name)
                     data[key] = city_name['city_name']
-                
+
                 elif key == "date_of_birth":
                     data[key] = val.strftime("%b %d, %Y")
 
@@ -143,7 +145,8 @@ def application_save_view(request):
                     data[key] = val
 
             context = {
-                "info": data
+                "info": data,
+                'username': request.user.username
             }
 
             # print(data)
@@ -166,17 +169,18 @@ def application_save_view(request):
 
         if form.is_valid():
             form_data = form.save(commit=False)
-            form_data.email_id = request.user.email      
+            form_data.email_id = request.user.email
 
             form_data.save()
 
-            #send mail about successful save
+            # send mail about successful save
             username = request.user.username
             mail_subject = 'DGR Registration Successful'
             to_email = request.user.email
             protocol = 'https' if request.is_secure() else 'http'
 
-            send_registration_success_email(mail_subject, to_email, username, protocol)
+            send_registration_success_email(
+                mail_subject, to_email, username, protocol)
 
             return redirect('addman')
 
@@ -186,7 +190,6 @@ def application_save_view(request):
             # print(context)
 
             return render(request, 'application.html', {"form": form})
-        
-        
+
     else:
         return HttpResponse(request, htmlErrorCode)
