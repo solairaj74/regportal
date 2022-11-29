@@ -64,7 +64,9 @@
                     <div class="row g-4 py-3 ">
                         <div class="col d-flex align-items-start">
                             <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-                                <img src="/static/assets/images/cdac_logo.png" style="max-width: 1em" alt="">
+                                <img src="/static/assets/images/cdac_logo.png"
+                                     style="max-width: 1em"
+                                     alt="">
                             </div>
                             <div>
                                 <h3 class="fs-5">CDAC</h3>
@@ -93,13 +95,15 @@
                             <div>
                                 <h3 class="fs-5">Slot Times</h3>
                                 <p class="text-muted">
-									The role will be for 7-10 days at a slot, with expectation of 5-6 slots a year. You can persue other job during other remaining period. 
+                                    The role will be for 7-10 days at a slot, with expectation of 5-6 slots a year. You can persue other job during other remaining period.
                                 </p>
                             </div>
                         </div>
                         <div class="col d-flex align-items-start">
                             <div class="d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-                                <img src="/static/assets/images/advantage.png" style="max-width: 1em" alt="">
+                                <img src="/static/assets/images/advantage.png"
+                                     style="max-width: 1em"
+                                     alt="">
                             </div>
                             <div>
                                 <h3 class="fs-5">Advantages</h3>
@@ -116,14 +120,14 @@
                             </div>
                             <div>
                                 <h3 class="fs-5">Eligibility</h3>
-                                <p class="text-muted">
-									Age not above 55 years and Basic Computer Literacy.			
-                                </p>
+                                <p class="text-muted">Age not above 55 years and Basic Computer Literacy.</p>
                             </div>
                         </div>
                         <div class="col d-flex align-items-start">
                             <div class="icon-cicle  d-inline-flex align-items-center justify-content-center p-3 fs-1 rounded flex-shrink-0 me-3">
-                                <img src="/static/assets/images/register.png" style="max-width: 1em" alt="">
+                                <img src="/static/assets/images/register.png"
+                                     style="max-width: 1em"
+                                     alt="">
                             </div>
                             <div>
                                 <h3 class="fs-5">Easy Registration</h3>
@@ -134,9 +138,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- 
-
-							
+                <!--
 		<div class="col-md-5">
 			<div class="row ">
 
@@ -145,7 +147,7 @@
 					<i class="feather icon-user"></i>
 				  </div>
 				  <h3 class="fs-2">Attractive Remuneration</h3>
-				  <p> Good Pay Package </p>
+				  <p>Good Pay Package</p>
 				  
 				</div>
 				<div class="feature col">
@@ -153,7 +155,7 @@
 					<i class="feather icon-user"></i>
 				  </div>
 				  <h3 class="fs-2">Prefered Location</h3>
-				  <p> Job Will Designated at Prefered Location.</p>
+				  <p>Job Will Designated at Prefered Location.</p>
 				  
 				</div>
 		  
@@ -167,14 +169,14 @@
 						<i class="feather icon-user"></i>
 					</div>
 					<h3 class="fs-2">Other Benefits</h3>
-					<p> Job Will Designated at Prefered Location..</p>
+					<p>Job Will Designated at Prefered Location..</p>
 				  </div>
 				  <div class="feature col">
 					<div class="feature-icon d-inline-flex  justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
 						<i class="feather icon-user"></i>
 					</div>
 					<h3 class="fs-2">Exam Conduction</h3>
-					<p> Job Profile will be for Exam Conduction.</p>
+					<p>Job Profile will be for Exam Conduction.</p>
 					
 				  </div>
 			
@@ -188,7 +190,7 @@
 						<i class="feather icon-user"></i>
 					</div>
 					<h3 class="fs-2">Strategic Sector</h3>
-					<p> Examination are for Defence Organisation.</p>
+					<p>Examination are for Defence Organisation.</p>
 					
 				  </div>
 				  <div class="feature col">
@@ -210,24 +212,33 @@
                             <div class="row  ">
                                 <div class="col-md-12">
                                     <div class="card-body">
-                                        <h4 class=" mb-4">Account Information</h4>
+                                        {% if msg %}
+                                        {% else %}
+                                            <h4 class=" mb-4">
+                                                Account Information
+                                            </h4>
+                                        {% endif %}
                                         <p class="mb-0 text-muted">
                                             {% if msg %}
                                                 <span class="text-danger">{{ msg | safe }}</span>
                                             {% else %}
-                                            <div>
-                                                {% if form.errors %}
-                                                    {% for field in form %}
-                                                    {% for error in field.errors %}
-                                                        {% if field.label == 'Password2'%}
-                                                            <li class="text-danger">{{ field.errors|striptags }}</li>
-                                                        {% else %}
-                                                            <li class="text-danger">{{ field.label }}: {{ field.errors|striptags }}</li>
-                                                        {% endif %}
-                                                    {% endfor %}
-                                                    {% endfor %}
-                                                {% endif %}
-                                            </div>
+                                                <div>
+                                                    {% if form.errors %}
+                                                        {% for field in form %}
+                                                            {% for error in field.errors %}
+                                                                {% if field.label == 'Password2' %}
+                                                                    <li class="text-danger">
+                                                                        {{ field.errors|striptags }}
+                                                                    </li>
+                                                                {% else %}
+                                                                    <li class="text-danger">
+                                                                        {{ field.label }}: {{ field.errors|striptags }}
+                                                                    </li>
+                                                                {% endif %}
+                                                            {% endfor %}
+                                                        {% endfor %}
+                                                    {% endif %}
+                                                </div>
                                             {% endif %}
                                         </p>
                                         {% if success %}
@@ -259,7 +270,9 @@
                                                 {% comment %} <span class="text-error">{{ form.password2.errors }}</span> {% endcomment %}
                                                 <button type="submit"
                                                         name="register"
-                                                        class="btn btn-primary btn-block mt-2 mb-4">Sign UP</button>
+                                                        class="btn btn-primary btn-block mt-2 mb-4">
+                                                    Sign UP
+                                                </button>
                                                 <p class="mb-2">
                                                     Already have an account? <a href="{% url 'login' %}" class="f-w-400">Sign IN</a>
                                                 </p>
