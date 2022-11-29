@@ -11,7 +11,7 @@
 				<div class="row align-items-center text-center">
 					<div class="col-md-12">
 						<div class="card-body">
-							<img src="https://dgrindia.gov.in/images/dgrlogo.png" alt="" class="img-fluid mb-4" style="width: 6em">
+							<img src="/static/assets/images/dgrlogo.png" alt="" class="img-fluid mb-4" style="width: 6em">
 
 							<h4 class="mb-3 f-w-400">Sign IN</h4>
 							{%for message in messages %}
@@ -41,7 +41,7 @@
 
 							<br /><br />
 
-							<form role="form" method="post" action="">
+							<form id="loginform" role="form" method="post" action="">
 
 								{% csrf_token %}
 
@@ -52,6 +52,9 @@
 								<div class="input-group mb-4">
 									<span class="input-group-text"><i class="feather icon-lock"></i></span>
 									{{ form.password }}
+								</div>
+								<div class="input-group mb-4">
+									{{ form.captcha }}
 								</div>
 
 								<button type="submit" name="login" class="btn btn-block btn-primary mt-2 mb-4">Sign In</button>
@@ -70,4 +73,29 @@
 {% endblock content %}
 
 <!-- Specific Page JS goes HERE  -->
-{% block javascripts %}{% endblock javascripts %} 
+{% block javascripts %}
+<script>
+	$(document).ready(function () {
+		// Add refresh button after field (this can be done in the template as well)
+		//$('#mainContent').remove();
+		$('#id_captcha_1').addClass('form-control');
+		$("#id_captcha_1").attr("placeholder", "Enter Captcha");
+		$('#id_captcha_1').after(
+			$('<span class="btn btn-primary text-center captcha-refresh" role="button">&#x21bb;</span>')
+		);
+		// Click-handler for the refresh-link
+		$('.captcha-refresh').click(function () {
+			var $form = $('#loginform');
+			var url = "{% url 'refreshcaptcha' %}";
+
+			// Make the AJAX-call
+			$.getJSON(url, {}, function (json) {
+				console.log(json)
+				$form.find('input[name="captcha_0"]').val(json.key);
+				$form.find('img.captcha').attr('src', json.image_url);
+			});
+			return false;
+		});
+	});
+</script>
+{% endblock javascripts %} 

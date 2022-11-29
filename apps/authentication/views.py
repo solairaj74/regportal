@@ -15,6 +15,10 @@ from django.utils.html import strip_tags
 
 from django.conf import settings
 
+from captcha.models import CaptchaStore
+from captcha.helpers import captcha_image_url
+from django.http import JsonResponse
+
 import six
 import smtplib
 from email.mime.text import MIMEText
@@ -147,7 +151,7 @@ def login_view(request):
             else:
                 msg = 'Invalid credentials'
         else:
-            msg = 'Error validating the form'
+            msg = 'Wrong captcha'
 
     return render(request, "accounts/login.html", {"form": form, "msg": msg})
 
@@ -210,7 +214,13 @@ def send_registration_success_email(mail_subject, to_email, username, protocol):
         html_message=html_message
     )
     
-
+    
+def returnCaptcha(request):
+    to_json_response = dict()
+    to_json_response['key'] = CaptchaStore.generate_key()
+    to_json_response['image_url'] = captcha_image_url(to_json_response['key'])
+    return JsonResponse(to_json_response)
+    
 
 # Create your views here.
 """

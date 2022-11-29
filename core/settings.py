@@ -43,7 +43,8 @@ INSTALLED_APPS = [
     'apps.home',# Enable the inner home (home)
     'phonenumbers',
     'phonenumber_field',
-    'apply'
+    'apply',
+    'captcha'
 ]
 
 MIDDLEWARE = [
@@ -161,6 +162,14 @@ STATICFILES_DIRS = (
     os.path.join(CORE_DIR, 'apps/static'),
 )
 
+
+# Captcha
+
+CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.math_challenge'
+CAPTCHA_LETTER_ROTATION = 0
+CAPTCHA_NOISE_FUNCTIONS = []
+CAPTCHA_FONT_SIZE = 22
+CAPTCHA_IMAGE_SIZE = (70, 40)
 
 #############################################################
 #############################################################
