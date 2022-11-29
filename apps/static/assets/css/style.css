@@ -29458,3 +29458,6 @@ div.dtk-focus-alt table.dataTable tbody th.focus {
     height: 3rem;
   }
   
+.summary-details table td {
+    padding: 0.65rem !important;
+}

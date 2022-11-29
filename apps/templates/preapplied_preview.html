@@ -29,11 +29,204 @@
                     <div class="col-sm-12">
                         <div class="card">
                             <div class="card-header">
-                                <h5>Submitted Details</h5>
+                                <div class="container text-center">
+                                    <h4>Submitted Details</h4>
+                                </div>
                             </div>
                             <div class="card-body">
-                                <div class="container">
-                                    <div class="row row-space">
+                                <div class="container summary-details">
+                                    <h6>Basic Details</h6>
+                                    <table class="table table-striped table-bordered">
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    Name
+                                                </td>
+                                                <td>
+                                                    {{ info.applicant_name }}
+                                                </td>
+                                                <td>
+                                                    DOB
+                                                </td>
+                                                <td>
+                                                    {{ info.date_of_birth}}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Gender
+                                                </td>
+                                                <td>
+                                                    {{ info.gender }}
+                                                </td>
+                                                <td>
+                                                    Mobile
+                                                </td>
+                                                <td>
+                                                    {{ info.contact_number }}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Email
+                                                </td>
+                                                <td>
+                                                    {{ info.email_id }}
+                                                </td>
+                                                <td>
+                                                    Personnel ID
+                                                </td>
+                                                <td>
+                                                    {{ info.ppo_number }}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Aadhaar (last 4 digits)
+                                                </td>
+                                                <td>
+                                                    {{ info.aadhaar_last }}
+                                                </td>
+                                                <td>
+                                                    Qualification
+                                                </td>
+                                                <td>
+                                                    {{ info.highest_qualification }}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <h6>Location Preferences</h6>
+                                    <table class="table table-striped table-bordered">
+                                        <tbody>
+                                            <tr>
+                                                <td>State1</td>
+                                                <td>{{ info.state_choice_1 }}</td>
+                                                <td>City1</td>
+                                                <td>{{ info.city_choice_1 }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>State2</td>
+                                                <td>{{ info.state_choice_2 }}</td>
+                                                <td>City2</td>
+                                                <td>{{ info.city_choice_2 }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>State3</td>
+                                                <td>{{ info.state_choice_3 }}</td>
+                                                <td>City3</td>
+                                                <td>{{ info.city_choice_3 }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <h6>Technical Details</h6>
+                                    <table class="table table-striped table-bordered">
+                                        <tbody>
+                                            <tr>
+                                                <td>Have you worked in a Signals/EME (ARMY)/Communications/Electrical(NAVY)/IT(IAF) ?</td>
+                                                <td>
+                                                    {% if info.signal_regiment %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Are you familiar with Windows operating systems ?</td>
+                                                <td>
+                                                    {% if info.comfortable_windows %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Are you comfortable using Terminal commands in Linux ?</td>
+                                                <td>
+                                                    {% if info.terminal_linux %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Are you familiar with the computer based test(CBT) Exam conduction process ?</td>
+                                                <td>
+                                                    {% if info.cbt_familiar %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Have you configured network settings on the OS on your own ?</td>
+                                                <td>
+                                                    {% if info.network_config %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Are you comfortable with office work on PC ?</td>
+                                                <td>
+                                                    {% if info.office_work %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Are you willing to travel to other cities ?</td>
+                                                <td>
+                                                    {% if info.travel_willing %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Are you specialy challenged ?</td>
+                                                <td>
+                                                    {% if info.is_pwd %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Do you own a laptop/have access to one for online training of few hours ?</td>
+                                                <td>
+                                                    {% if info.has_laptop %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Have you attended or been invigilator/observer in online exams ?</td>
+                                                <td>
+                                                    {% if info.was_examiner %}
+                                                        Yes
+                                                    {% else %}
+                                                        No
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    {% comment %} <div class="row row-space">
                                         <div class="col-md-4">
                                             <b>Name :</b> {{ info.applicant_name }}
                                         </div>
@@ -180,7 +373,7 @@
                                             {% endif %}
                                         </span>
                                     </div>
-                                    <div class="row add-margin-top"></div>
+                                    <div class="row add-margin-top"></div> {% endcomment %}
                                 </div>
                             </div>
                         </div>

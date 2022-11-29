@@ -19,6 +19,7 @@ import six
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+import datetime
 
 emailUserName = 'projectmgmt@cdac.in'
 emailPassword = 'Root123456#$'
@@ -41,11 +42,22 @@ def activate(request, uidb64, token):
     except:
         user = None
 
-    if user is not None and account_activation_token.check_token(user, token):
-        user.is_active = True
-        user.save()
+    # if user is not None and account_activation_token.check_token(user, token):
+    if user is not None:
+        
+        check_expiry = (datetime.datetime.now() - user.date_joined).total_seconds() / 3600 # get hours
+        print(check_expiry)    
+        if user.is_active:
+            messages.info(request, "An active account already exists for this email.")
+        elif check_expiry <= 24:
+            user.is_active = True
+            print(user.date_joined)
+            user.save()
+            messages.success(request, "Thank you for your email confirmation. Now you can login.")
+        else:
+            user.delete()
+            messages.info(request, "The link has expired, Register again")
 
-        messages.success(request, "Thank you for your email confirmation. Now you can login your account.")
         return redirect('login')
     else:
         messages.error(request, "Activation link is invalid!")
