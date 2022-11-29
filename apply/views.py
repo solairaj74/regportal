@@ -146,7 +146,7 @@ def application_save_view(request):
 
             context = {
                 "info": data,
-                'username': request.user.username
+                # 'username': request.user.username
             }
 
             # print(data)
