@@ -8,6 +8,8 @@ from django.shortcuts import redirect, render
 from . import forms
 from .models import State, City, Application
 
+from apps.authentication.views import send_registration_success_email
+
 # Create your views here.
 
 
@@ -87,7 +89,7 @@ def fetch_city_name(city_id):
 
 
 def application_save_view(request):
-    print(request.user.email)
+    # print(request.user.email)
     if request.method == "GET":
 
         if request.user.email != None and Application.objects.filter(email_id=request.user.email).exists():
@@ -167,7 +169,15 @@ def application_save_view(request):
             form_data.email_id = request.user.email      
 
             form_data.save()
-            
+
+            #send mail about successful save
+            username = request.user.username
+            mail_subject = 'DGR Registration Successful'
+            to_email = request.user.email
+            protocol = 'https' if request.is_secure() else 'http'
+
+            send_registration_success_email(mail_subject, to_email, username, protocol)
+
             return redirect('addman')
 
         else:

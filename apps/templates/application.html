@@ -42,7 +42,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="container center">
-                                    <h5>Register</h5>
+                                    <h4>Register</h4>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -419,15 +419,17 @@
 
             $("#myform").hide();
 
-            $('.card-header>div').text("Confirm Details");
+            $('.card-header>div').text("");
             
 
             var currentForm = this;
             e.preventDefault();
 
             let previewForm = `
+            <div class="container center">
+                <h4>Check the details and click confirm</h4>
+            </div>
             <div class="container">
-                <h5>Check the details and click confirm</h5>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">

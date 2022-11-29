@@ -184,5 +184,5 @@ EMAIL_HOST_USER = 'projectmgmt@cdac.in'
 EMAIL_HOST_PASSWORD = 'Root123456#$'
 EMAIL_PORT = 25
 
-EMAIL_USE_TLS = True
+EMAIL_USE_TLS = False
 
