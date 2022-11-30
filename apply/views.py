@@ -171,7 +171,7 @@ def application_save_view(request):
         if form.is_valid():
             form_data = form.save(commit=False)
             form_data.email_id = request.user.email
-
+            form_data.user = request.user
             form_data.save()
 
             # send mail about successful save
