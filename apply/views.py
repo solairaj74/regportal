@@ -9,6 +9,7 @@ from . import forms
 from .models import State, City, Application
 
 from apps.authentication.views import send_registration_success_email
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -87,7 +88,7 @@ def fetch_city_name(city_id):
 
     return city_name[0]
 
-
+@login_required(login_url="/login/")
 def application_save_view(request):
     # print(request.user.email)
     if request.method == "GET":
