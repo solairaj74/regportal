@@ -5,6 +5,7 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 from .choices import qualification_choices, language_choices
+from django.contrib.auth.models import User
 
 
 # Create your models here.
@@ -47,6 +48,7 @@ class City(models.Model):
 
 
 class Application(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
     applicant_name = models.CharField(
         verbose_name="Name",
         null=False, blank=False, max_length=150,
