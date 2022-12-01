@@ -1,5 +1,5 @@
 import datetime
-
+import re
 from django import forms
 
 from . import models
@@ -8,9 +8,24 @@ from .choices import gender_choices
 
 from datetime import date
 
+
 def calculate_age(born):
     today = date.today()
     return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+
+
+def isValidName(string):
+    regex = "^[\w'\-,.][^0-9_!¡?÷?¿/\\+=@#$%ˆ&*(){}|~<>;:[\]]{2,}$"
+
+    p = re.compile(regex)
+
+    if (string == None):
+        return False
+    else:
+        if (re.search(p, string)):
+            return True
+        else:
+            return False
 
 
 class ApplicationForm(forms.ModelForm):
@@ -23,39 +38,37 @@ class ApplicationForm(forms.ModelForm):
         self.fields['city_choice_1'].required = True
         self.fields['city_choice_2'].required = True
         self.fields['city_choice_3'].required = True
-    
+
     def clean(self):
         super(ApplicationForm, self).clean()
         date_of_birth = self.cleaned_data.get("date_of_birth")
         aadhaar_last = self.cleaned_data.get('aadhaar_last')
 
-        date_55_years_ago = datetime.datetime.now() - datetime.timedelta(days=55*365)
-        date_21_years_ago = datetime.datetime.now() - datetime.timedelta(days=21*365)
+        applicant_name = self.cleaned_data.get('applicant_name')
 
-        # print('here')
-        # print(type(datetime.datetime.strptime(date_of_birth, '%Y-%m-%d')))
-        # print(type(date_21_years_ago))
-        
-        age = calculate_age(date_of_birth)
+        if isValidName(applicant_name):
+            self._errors['applicant_name'] = self.error_class(
+                [
+                    "The applicant name is invalid."
+                ]
+            )
 
         # if (date_55_years_ago.date() <= date_of_birth)==False or (date_of_birth >= date_21_years_ago.date())==False:
         if not 21 <= age <= 55:
             self._errors['date_of_birth'] = self.error_class(
                 [
-                     "The age should be between 21 years old and 55 years old"
+                    "The age should be between 21 years old and 55 years old"
                 ]
             )
-            
+
         if str(aadhaar_last).isnumeric() == False or len(str(aadhaar_last)) != 4:
             self._errors['aadhaar_last'] = self.error_class(
                 [
                     'Last 4 digits of aadhaar should only be numbers'
                 ]
             )
-        
+
         return self.cleaned_data
-
-
 
     class Meta:
         model = models.Application

@@ -27,6 +27,9 @@
     #username{
         font-weight: bolder;
     }
+    .invalid-feedback{
+        display: block;
+    }
     </style>
 {% endblock stylesheets %}
 {% block content %}
@@ -378,7 +381,7 @@
                                                 </div>
                                                 
                                                 <div class="submit-div-application">
-                                                    <input class="btn btn-primary" type="submit" value="Submit" id="submit_btn"/>
+                                                    <input class="btn btn-primary" type="submit" value="Preview" id="submit_btn"/>
                                                     {% comment %} <button class="btn btn-danger" onclick="window.location.reload()">
                                                         Reset
                                                     </button> {% endcomment %}
