@@ -77,7 +77,7 @@ class Application(models.Model):
     )
 
     aadhaar_last = models.CharField(
-        max_length=5, unique=False, null=False, blank=False, help_text="last 4 digits of Aadhaar"
+        max_length=4, unique=False, null=False, blank=False, help_text="last 4 digits of Aadhaar"
     )
 
     # permanent_address = models.TextField(verbose_name="Permanent Address", blank=False,
