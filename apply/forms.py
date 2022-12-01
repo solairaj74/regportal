@@ -46,7 +46,7 @@ class ApplicationForm(forms.ModelForm):
                 ]
             )
             
-        if str(aadhaar_last).isnumeric() == False:
+        if str(aadhaar_last).isnumeric() == False or len(str(aadhaar_last)) != 4:
             self._errors['aadhaar_last'] = self.error_class(
                 [
                     'Last 4 digits of aadhaar should only be numbers'
