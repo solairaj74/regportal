@@ -194,10 +194,10 @@ def application_save_view(request):
 
     else:
         return HttpResponse(request, htmlErrorCode)
-
+        
 @login_required(login_url="/login/")
 def downloadman(request):
     # print("Downloading")
-    application = Application.objects.all()
+    application = Application.objects.all()[0:20]
     print(application)
     return render(request, 'home/download_det.html',{'application':application})
