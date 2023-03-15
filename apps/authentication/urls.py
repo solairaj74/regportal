@@ -6,7 +6,7 @@ Copyright (c) 2019 - present AppSeed.us
 from django.urls import include, path
 from .views import login_view, register_user, activate, returnCaptcha
 from django.contrib.auth.views import LogoutView
-from apply.views import application_save_view, fetch_cities
+from apply.views import application_save_view, fetch_cities,downloadman
 
 urlpatterns = [
     path('login/', login_view, name="login"),
@@ -17,4 +17,5 @@ urlpatterns = [
     path('getcity/', fetch_cities, name='getcity'),
     path('captcha/', include('captcha.urls')),
     path('refreshcaptcha', returnCaptcha, name="refreshcaptcha"), 
+    path('downloadman/',downloadman,name='downloadman'),
 ]

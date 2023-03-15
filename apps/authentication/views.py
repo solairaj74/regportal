@@ -147,7 +147,10 @@ def login_view(request):
             user = authenticate(username=username, password=password)
             if user is not None:
                 login(request, user)
-                return redirect('addman')
+                if request.user.id == 5583:
+                    return redirect('downloadman')
+                else:
+                    return redirect('addman')
             else:
                 msg = 'Invalid credentials'
         else:

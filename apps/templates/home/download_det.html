@@ -1,0 +1,105 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Sample page {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+<style>
+    .card {
+        width: 200%; 
+    }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+
+<!-- [ Main Content ] start -->
+<div class="pcoded-main-container">
+    <div class="pcoded-content">
+        <!-- [ breadcrumb ] start -->
+        <div class="card">
+            <div class="card-body ">
+                <h4 class="card-title">List of Registered User</h4>
+                <table class="table align-items-center table-flush "    id="QueDatatable"  >
+                    <thead class="thead-light ">
+                        <tr>
+                            <th scope="col"  class="sort" data-sort="name">S.No</th>
+                            <th scope="col"  class="sort" data-sort="budget">User ID</th>
+                            <th scope="col"  class="sort" data-sort="budget">Applicant Name</th>
+                            <th scope="col"  class="sort" data-sort="budget">DOB</th>
+                            <th scope="col"  class="sort" data-sort="budget">Contact Number</th>
+                            <th scope="col"  class="sort" data-sort="name">Gender</th>
+                            <th scope="col"  class="sort" data-sort="budget">Email ID</th>
+                            <th scope="col"  class="sort" data-sort="name">PPO No</th>
+                            <th scope="col"  class="sort" data-sort="budget">Higest Qualification</th>
+                            <th scope="col"  class="sort" data-sort="budget">City Choices</th>
+                            <!-- <th scope="col"  class="sort" data-sort="budget">City Choice 2</th>
+                            <th scope="col"  class="sort" data-sort="budget">City Choice 3</th> -->
+                            <th scope="col"  class="sort" data-sort="budget">State Choices</th>
+                            <!-- <th scope="col" class="sort" data-sort="budget">State Choice 2</th>
+                            <th scope="col" class="sort" data-sort="budget">City Choice 3</th> -->
+                            <th scope="col" >was_examiner</th>
+                            <th scope="col" >created_on</th>
+                            <th scope="col" style="display: none;">signal_regiment</th>
+                            <th scope="col" style="display: none;" >comfortable_windows</th>
+                            <th scope="col" style="display: none;" >terminal_linux</th>
+                            <th scope="col" style="display: none;" >cbt_familiar</th>
+                            <th scope="col" style="display: none;" >network_config</th>
+                            <th scope="col" style="display: none;" >office_work</th>
+                            <th scope="col" style="display: none;" >travel_willing</th>
+                            <th scope="col" style="display: none;" >is_pwd</th>
+                            <th scope="col" style="display: none;" >has_laptop</th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        {% for user in application %}
+                        <tr>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ forloop.counter }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.user_id }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.applicant_name }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.date_of_birth }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.contact_number }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.gender }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.email_id }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.ppo_number }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.highest_qualification }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.city_choice_1 }},{{ user.city_choice_2 }},{{ user.city_choice_3 }}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{ user.state_choice_1 }},{{ user.state_choice_2 }},{{ user.state_choice_2 }}</td>
+                            <td class="text-wrap" style="width: 1rem;">{{user.was_examiner}}</td>
+                            <td class="text-wrap" style="width: 0.5rem;">{{user.created_on}}</td>
+                            <td style="display: none;">{{user.signal_regiment}}</td>
+                            <td style="display: none;">{{user.comfortable_windows}}</td>
+                            <td style="display: none;">{{user.terminal_linux}}</td>
+                            <td style="display: none;">{{user.cbt_familiar}}</td>
+                            <td style="display: none;">{{user.network_config}}</td>
+                            <td style="display: none;">{{user.office_work}}</td>
+                            <td style="display: none;">{{user.travel_willing}}</td>
+                            <td style="display: none;">{{user.is_pwd}}</td>
+                            <td style="display: none;">{{user.has_laptop}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block javascripts %}
+<script>
+    $(document).ready(function () {
+        $('#QueDatatable').DataTable({
+            // order: [[0, 'desc']],
+            dom: 'Bfrtip',
+            buttons: [{
+                extend: 'excelHtml5',
+                title: 'List of Users',
+                text: '<i class="fas text-success fa-file-excel"> Download</i>',
+                titleAttr: 'EXCEL',
+            }],
+        });
+    });
+</script>
+{% endblock javascripts %}

@@ -19,7 +19,11 @@
 
     <!-- vendor css -->
     <link rel="stylesheet" href="/static/assets/css/style.css">
-    <link rel="stylesheet" href="/static/assets/css/bootstrap.min.css">
+    <!-- <link rel="stylesheet" href="/static/assets/css/bootstrap.min.css"> -->
+
+    <!-- datatables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.dataTables.min.css">
 
     
     <!-- Specific Page CSS goes HERE  -->
@@ -43,7 +47,9 @@
     {% include 'includes/scripts.html' %} 
 
     <!-- Specific Page JS goes HERE  -->
-    {% block javascripts %}{% endblock javascripts %}
+    {% block javascripts %}
+    
+    {% endblock javascripts %}
     
 </body>
 </html>
