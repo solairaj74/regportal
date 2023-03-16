@@ -198,6 +198,10 @@ def application_save_view(request):
 @login_required(login_url="/login/")
 def downloadman(request):
     # print("Downloading")
-    application = Application.objects.all()[0:20]
-    print(application)
-    return render(request, 'home/download_det.html',{'application':application})
+    try:
+        application = Application.objects.all()
+        print(application)
+        return render(request, 'home/download_det.html',{'application':application})
+    except Exception as e:
+        print("Error in downlaod the excel sheet report",e)
+        return('/')
