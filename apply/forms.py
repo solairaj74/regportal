@@ -15,7 +15,7 @@ def calculate_age(born):
 
 
 def isValidName(string):
-    regex = "^[\w'\-,.][^0-9_!¡?÷?¿/\\+=@#$%ˆ&*(){}|~<>;:[\]]{2,}$"
+    regex = "^[A-Za-z][A-Za-z0-9_]{7,29}$";
 
     p = re.compile(regex)
 
@@ -54,6 +54,7 @@ class ApplicationForm(forms.ModelForm):
             )
 
         # if (date_55_years_ago.date() <= date_of_birth)==False or (date_of_birth >= date_21_years_ago.date())==False:
+        age = calculate_age(date_of_birth)
         if not 21 <= age <= 55:
             self._errors['date_of_birth'] = self.error_class(
                 [
