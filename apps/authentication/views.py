@@ -9,6 +9,11 @@ from django.utils.encoding import force_bytes, force_str
 from django.core.mail import EmailMessage
 from django.contrib import messages
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
+from django.contrib.auth.models import User
+from django.db import transaction
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views import View
+
 
 from django.core.mail import send_mail
 from django.utils.html import strip_tags
@@ -147,7 +152,9 @@ def login_view(request):
             user = authenticate(username=username, password=password)
             if user is not None:
                 login(request, user)
-                if request.user.id == 5583:
+                if request.user.is_staff:
+                    return redirect('adminmenu')
+                elif request.user.id == 5583:
                     return redirect('downloadman')
                 else:
                     return redirect('addman')
@@ -223,7 +230,39 @@ def returnCaptcha(request):
     to_json_response['key'] = CaptchaStore.generate_key()
     to_json_response['image_url'] = captcha_image_url(to_json_response['key'])
     return JsonResponse(to_json_response)
-    
+
+class PasswordReset(LoginRequiredMixin, View):
+    login_url = '/login/'
+    context = {}
+
+    # def get(self,request):
+    #     try:
+    #         profiles = User.objects.all().values()
+    #         return render(request, "accounts/resetPassword.html", {'profile':profiles})
+
+    #     except Exception as e:
+    #         print("Exception in password reset get",e)
+
+    def post(self,request):
+        try:
+            with transaction.atomic():
+                if request.user.is_superuser:
+                    user_id = request.POST.get('userid')
+                    password = request.POST.get('password1')
+
+                    user_pwd = User.objects.get(id=user_id)
+                    user_pwd.set_password(password)
+                    user_pwd.save()
+                    messages.success(request,"Password reset successfully")
+                    # return redirect('adminmenu')
+                    return JsonResponse({'success':1,'message':'Password reset successfully'})
+                else:
+                    messages.error(request,"Password reset failed")
+                    return redirect('adminmenu')
+
+        except Exception as e:
+            print("Exception in Password Reset Post",str(e))
+            return JsonResponse({'success':0,'message':"Unable to Reset Password"})
 
 # Create your views here.
 """

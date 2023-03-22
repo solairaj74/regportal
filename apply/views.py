@@ -3,10 +3,10 @@ import json
 
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
-
+from django.contrib import messages
 
 from . import forms
-from .models import State, City, Application
+from .models import State, City, Application,User
 
 from apps.authentication.views import send_registration_success_email
 from django.contrib.auth.decorators import login_required
@@ -202,6 +202,30 @@ def downloadman(request):
         application = Application.objects.all()
         print(application)
         return render(request, 'home/download_det.html',{'application':application})
+    except Exception as e:
+        print("Error in downlaod the excel sheet report",e)
+        return('/')
+
+@login_required(login_url="/login/")
+def adminmenu(request):
+    try:
+        all_users = User.objects.filter(is_active=False)
+        profiles = User.objects.all()
+
+        return render(request, 'home/usermanagement.html',{'all_users':all_users,'profiles':profiles})
+    except Exception as e:
+        print("Error in downlaod the excel sheet report",e)
+        return('/')
+
+@login_required(login_url="/login/")
+def ac_activate(request,id):
+    try:
+        acc = User.objects.get(id=id)
+        acc.is_active = True
+        acc.save()
+
+        messages.success(request,"Account activated successfully")
+        return redirect('adminmenu')
     except Exception as e:
         print("Error in downlaod the excel sheet report",e)
         return('/')

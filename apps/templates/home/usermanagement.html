@@ -1,0 +1,161 @@
+{% extends "layouts/base.html" %}
+
+{% block title %} Sample page {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+
+{% endblock stylesheets %}
+
+{% block content %}
+{% csrf_token %}
+<!-- [ Main Content ] start -->
+<div class="pcoded-main-container">
+    <div class="pcoded-content">
+        {%for message in messages %}
+        {% if 'info' in message.tags %}
+        <div class="alert alert-info alert-dismissible fade show" role="alert-info">
+            <strong>Info!</strong> {{ message }}
+        </div>
+        {% endif %}
+        {% if 'success' in message.tags %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert-success">
+            <strong>Success!</strong> {{ message }}
+        </div>
+        {% endif %}
+        {% if 'error' in message.tags %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert-danger">
+            <strong>Error!</strong> {{ message }}
+        </div>
+        {% endif %}
+        {% endfor %}
+        <!-- [ breadcrumb ] start -->
+        <div class="card">
+            <div class="card-body ">
+                <!-- Nav tabs -->
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
+                            type="button" role="tab" aria-controls="home" aria-selected="true">Profile
+                            Activation</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile"
+                            type="button" role="tab" aria-controls="profile" aria-selected="false">Reset
+                            Password</button>
+                    </li>
+
+                </ul>
+
+                <!-- Tab panes -->
+                <div class="tab-content">
+                    <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                        <div class="row mt-3">
+                            <div class="col-3 mb-3">
+                                <label for="" class="form-label">Select User</label>
+                                <select class="form-select form-select-sm" name="user" id="user">
+                                    <option value="" selected>Select one</option>
+                                    {% for user in all_users %}
+                                    <option value="{{user.id}}">{{user.email}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-2 mt-4">
+                                <button class="btn btn-success" name="activate" id="activate">
+                                    Activate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                        <form id="pwdresetForm">
+                            {% csrf_token %}
+
+                            <div class="form-group row mt-3">
+                                <label for="inputPassword3" class="col-sm-1 col-form-label">User ID</label>
+                                <div class="col-sm-3">
+                                    <select id="userid" class="form-control" name="userid" required>
+                                        <option value="">--Select Userid--</option>
+                                        {% for roles in profiles %}
+                                        <option value="{{roles.id}}">{{roles.email}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="inputPassword3" class="col-sm-1 col-form-label">New Password</label>
+                                <div class="col-sm-3">
+                                    <input type="password" class="form-control" name='password1' id="password1"
+                                        placeholder="Password" required>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="inputPassword3" class="col-sm-1 col-form-label">Confrim Password</label>
+                                <div class="col-sm-3">
+                                    <input type="password" class="form-control" name='password2' id="password2"
+                                        placeholder="Password" required>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-10">
+                                    <button type="submit" class="btn  btn-primary">Change Password</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block javascripts %}
+<script>
+    $(document).ready(function () {
+        $("#activate").click(function () {
+            let user = $("#user").val()
+            if (user != "") {
+                window.location.href = "/ac_activate/" + user
+            }
+            else {
+                alert("Please select a user to activate")
+            }
+
+        })
+        // Password Reset Form
+        $('#pwdresetForm').submit(function (e) {
+            e.preventDefault();
+            if ($("#password1").val()==$("#password2").val()){
+            
+            let fdata = new FormData($("#pwdresetForm")[0]);
+            $.ajax({
+                url: "/PasswordReset/",
+                type: 'POST',
+                processData: false,
+                contentType: false,
+                data: fdata,
+                beforeSend: function () {
+                    $('.loading').show();
+                },
+                success: function (data) {
+                    console.log(data)
+                    window.location.reload();
+                },
+                error: function (error) {
+                    console.log('error; ' + eval(error))
+                },
+                complete: function () {
+                    $(".loading").hide();
+                }
+            });
+        }
+        else{
+            alert("Two Passwords fields should be same")
+        }
+
+        });
+    })
+</script>
+{% endblock javascripts %}
