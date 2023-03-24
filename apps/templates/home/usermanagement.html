@@ -56,7 +56,7 @@
                                 <select class="form-select form-select-sm" name="user" id="user">
                                     <option value="" selected>Select one</option>
                                     {% for user in all_users %}
-                                    <option value="{{user.id}}">{{user.email}}</option>
+                                    <option value="{{user.id}}">{{user.email}}-{{user.username}}</option>
                                     {% endfor %}
                                 </select>
                             </div>
