@@ -77,7 +77,7 @@
                                     <select id="userid" class="form-control" name="userid" required>
                                         <option value="">--Select Userid--</option>
                                         {% for roles in profiles %}
-                                        <option value="{{roles.id}}">{{roles.email}}-{{user.username}}</option>
+                                        <option value="{{roles.id}}">{{roles.email}}-{{roles.username}}</option>
                                         {% endfor %}
                                     </select>
                                 </div>
