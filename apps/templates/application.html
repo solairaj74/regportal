@@ -133,17 +133,14 @@
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label">Current Job Status</label>
-                                                            {% comment %} <br/> {% endcomment %}
-                                                            <div class="form-control" for="jobstatus">
-                                                                <span >
-                                                                    {% for entry in form.jobstatus %}
-                                                                        <span>{{ entry }}&nbsp;</span>
-                                                                    {% endfor %}
-                                                                </span>
-                                                            </div>
+                                                            <label class="form-label" for="college_address">College/Institution Address*</label>
+                                                            {{ form.college_address }}
+                                                            <!-- {% if form.college_address.errors %}
+                                                                <div class="invalid-feedback">{{ form.college_address.errors|striptags }}</div>
+                                                            {% endif %} -->
                                                         </div>
-                                                    </div>    
+                                                    </div>
+                                                       
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-6">
@@ -166,13 +163,17 @@
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="college_address">College/Institution Address*</label>
-                                                            {{ form.college_address }}
-                                                            <!-- {% if form.college_address.errors %}
-                                                                <div class="invalid-feedback">{{ form.college_address.errors|striptags }}</div>
-                                                            {% endif %} -->
+                                                            <label class="form-label">Current Job Status</label>
+                                                            {% comment %} <br/> {% endcomment %}
+                                                            <div class="form-control" for="jobstatus">
+                                                                <span >
+                                                                    {% for entry in form.jobstatus %}
+                                                                        <span>{{ entry }}&nbsp;</span>
+                                                                    {% endfor %}
+                                                                </span>
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                    </div> 
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label class="form-label" for="residence_address">Residential Address*</label>
@@ -187,10 +188,13 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group">
                                                             <label class="form-label" for="domain_experience">Domain Experience*</label>
-                                                            {{ form.highest_qualification }}
-                                                            {% if form.highest_qualification.errors %}
-                                                                <div class="invalid-feedback">{{ form.highest_qualification.errors|striptags }}</div>
-                                                            {% endif %}
+                                                           
+                                                            <select class="form-control" name="domain_experience" id="domain_experience"required>
+                                                                <option value="">----</option>                   
+                                                                {% for xy in subjects %}
+                                                                <option value="{{xy.id}}">{{xy.subject}}</option>
+                                                                {% endfor %}
+                                                              </select>
                                                         </div>
                                                     </div>
 

@@ -6,7 +6,7 @@ from django.shortcuts import redirect, render
 from django.contrib import messages
 
 from . import forms
-from .models import Application,User
+from .models import Application,User,Subjects
 
 from apps.authentication.views import send_registration_success_email
 from django.contrib.auth.decorators import login_required
@@ -143,11 +143,14 @@ def application_save_view(request):
 
             return render(request, 'preapplied_preview.html', context)
         else:
+            subjects = Subjects.objects.all()
             context = {'form': forms.ApplicationForm(
-                initial={'email_id': request.user.email})}
+                initial={'email_id': request.user.email}),
+                'subjects':subjects}
             return render(request, 'application.html', context)
 
     elif request.method == "POST":
+        
         form = forms.ApplicationForm(request.POST)
 
         # print()
