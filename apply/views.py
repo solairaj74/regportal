@@ -108,6 +108,9 @@ def application_save_view(request):
                 "teach_experience",
                 "college_address",
                 "residence_address",
+                "domain_expert",
+                "other_expert",
+               
             )[0]
 
             # print(request.user.email)
@@ -117,7 +120,7 @@ def application_save_view(request):
             data = {}
 
             for key, val in submitted_info.items():
-                # if key in ["state_choice_1", "state_choice_2", "state_choice_3"]:
+                if key in ["domain_expert", "date_of_birth"]:
                 #     state_name = State.objects.filter(
                 #         id=val).values("state_name")[0]
                 #     data[key] = state_name['state_name']
@@ -127,12 +130,17 @@ def application_save_view(request):
                 #         id=val).values('city_name')[0]
                 #     # print(city_name)
                 #     data[key] = city_name['city_name']
-
-                if key == "date_of_birth":
-                    data[key] = val.strftime("%b %d, %Y")
+                    if key == "domain_expert":
+                        data[key] = Subjects.objects.filter(id__in=eval(val)).values_list('subject',flat=True)
+                        print(data[key])
+                        
+                    if key == "date_of_birth":
+                        data[key] = val.strftime("%b %d, %Y")
 
                 else:
                     data[key] = val
+
+               
 
             context = {
                 "info": data,
@@ -143,10 +151,9 @@ def application_save_view(request):
 
             return render(request, 'preapplied_preview.html', context)
         else:
-            subjects = Subjects.objects.all()
             context = {'form': forms.ApplicationForm(
                 initial={'email_id': request.user.email}),
-                'subjects':subjects}
+                }
             return render(request, 'application.html', context)
 
     elif request.method == "POST":

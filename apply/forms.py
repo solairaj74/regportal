@@ -7,6 +7,7 @@ from . import models
 from .choices import gender_choices
 
 from datetime import date
+from .models import Subjects
 
 
 def calculate_age(born):
@@ -103,6 +104,8 @@ class ApplicationForm(forms.ModelForm):
             "teach_experience",
             "college_address",
             "residence_address",
+            "domain_expert",
+            "other_expert"
             
 
 
@@ -215,6 +218,22 @@ class ApplicationForm(forms.ModelForm):
                 attrs={
                     'class': 'form-select',
                     'required': True
+                }
+            ),
+            'domain_expert': forms.SelectMultiple(
+                choices=Subjects.objects.all().values_list('id','subject').distinct('subject'),attrs={
+                    'class': 'form-control',
+                    'required': True
+                }
+                #  choices=[],attrs={
+                #     'class': 'form-control'
+                # }
+            ),
+             'other_expert': forms.widgets.TextInput(
+                attrs={
+                    'class': 'form-control',
+                     'required': False
+
                 }
             ),
             # 'subject': forms.widgets.TextInput(

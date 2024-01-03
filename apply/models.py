@@ -51,7 +51,8 @@ class Subjects(models.Model):
     subject = models.CharField(max_length=100, blank=True, null=True)
     created_date = models.DateTimeField(blank=True, null=True,auto_now_add=True)
     updated_date = models.DateTimeField(auto_now_add=True)
-    
+    isactive = models.BooleanField(default=1)
+
     def __str__(self):
         return self.subject
 
@@ -114,6 +115,16 @@ class Application(models.Model):
         verbose_name="residence_address",
         null=False, blank=False, max_length=350,
         help_text="residence_address"
+    )
+    domain_expert = models.CharField(
+        verbose_name="domain_expert",
+        null=False, blank=False, max_length=500,unique=True,
+        help_text="domain_expert"
+    )
+    other_expert = models.CharField(
+        verbose_name="domain_expert",
+        null=True, blank=True, max_length=500,
+        help_text="domain_expert"
     )
     # subject = models.CharField(
     #     max_length=30, null=True, blank=True, unique=False, help_text="Optional")

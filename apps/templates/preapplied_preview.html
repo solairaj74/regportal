@@ -124,6 +124,29 @@
                                                     {{ info.residence_address }}
                                                 </td>
                                             </tr>
+                                            <tr>
+                                                <td>
+                                                    Domain Experience*
+                                                </td>
+                                                <td>
+                                                    <ul>
+                                                        {% for expert in info.domain_expert %}
+                                                            <li>
+                                                                {{ expert }}
+                                                            </li>
+                                                            <br/>
+                                                        {% endfor %}
+                                                    </ul>
+                                                </td>
+                                                {% if  info.other_expert %}
+                                                <td>
+                                                    Other Expertise Area
+                                                </td>
+                                                <td>
+                                                    {{ info.other_expert }}
+                                                </td>
+                                                {% endif %}
+                                            </tr>
                                         </tbody>
                                     </table>
 
