@@ -97,31 +97,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="ppo_number">Personnel ID*</label>
-                                                        {{ form.ppo_number }}
-                                                        {% if form.ppo_number.errors %}<div class="invalid-feedback">{{ form.ppo_number.errors|striptags }}</div>{% endif %}
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-radio">
-                                                        <label class="form-label" for="aadhaar_last">Last 4 digits of Aadhaar*</label>
-                                                        {{ form.aadhaar_last }}
-                                                        {% if form.aadhaar_last.errors %}
-                                                            <div class="invalid-feedback">{{ form.aadhaar_last.errors|striptags }}</div>
-                                                        {% endif %}
-                                                    </div>
-                                                </div>
-                                                {% comment %} <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label class="form-label" for="known_languages">Known Languages</label>
-                                                        {{ form.known_languages }}
-                                                        {% if form.known_languages.errors %}<div class="invalid-feedback">{{ form.known_languages.errors|striptags }}</div>{% endif %}
-                                                    </div>
-                                                </div> {% endcomment %}
-                                            </div>
+                                           
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
@@ -145,240 +121,81 @@
                                                         {% endif %}
                                                     </div>
                                                 </div>
-                                                
                                                 <div class="row">
-                                                    
-                                                    {% comment %} <div class="col-md-6">
+                                                    <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="highest_qualification_subject">Subject</label>
-                                                            {{ form.subject }}
-                                                            {% if form.subject.errors %}<div class="invalid-feedback">{{ form.subject.errors|striptags }}</div>{% endif %}
+                                                            <label class="form-label" for="college_institution">College/Institution Name*</label>
+                                                            {{ form.college_institution }}
+                                                            {% if form.college_institution.errors %}
+                                                                <div class="invalid-feedback">{{ form.college_institution.errors|striptags }}</div>
+                                                            {% endif %}
                                                         </div>
-                                                    </div> {% endcomment %}
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label">Current Job Status</label>
+                                                            {% comment %} <br/> {% endcomment %}
+                                                            <div class="form-control" for="jobstatus">
+                                                                <span >
+                                                                    {% for entry in form.jobstatus %}
+                                                                        <span>{{ entry }}&nbsp;</span>
+                                                                    {% endfor %}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>    
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="signal_regiment">
-                                                                {{ form.signal_regiment.label }}
-                                                            </label>
-                                                            {{ form.signal_regiment }}
-                                                            {% if form.signal_regiment.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.signal_regiment.errors|striptags }}
-                                                                </div>
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="work_experience">Total Work Experience*</label>
+                                                            {{ form.work_experience }}
+                                                            {% if form.work_experience.errors %}
+                                                                <div class="invalid-feedback">{{ form.work_experience.errors|striptags }}</div>
                                                             {% endif %}
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="comfortable_windows">
-                                                                {{ form.comfortable_windows.label }}
-                                                            </label>
-                                                            {{ form.comfortable_windows }}
-                                                            {% if form.comfortable_windows.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.comfortable_windows.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="terminal_linux">
-                                                                {{ form.terminal_linux.label }}
-                                                            </label>
-                                                            {{ form.terminal_linux }}
-                                                            {% if form.terminal_linux.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.terminal_linux.errors|striptags }}
-                                                                </div>
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="teach_experience">Total Teaching Experience*</label>
+                                                            {{ form.teach_experience }}
+                                                            {% if form.teach_experience.errors %}
+                                                                <div class="invalid-feedback">{{ form.teach_experience.errors|striptags }}</div>
                                                             {% endif %}
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="cbt_familiar">
-                                                                {{ form.cbt_familiar.label }}
-                                                            </label>
-                                                            {{ form.cbt_familiar }}
-                                                            {% if form.cbt_familiar.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.cbt_familiar.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="college_address">College/Institution Address*</label>
+                                                            {{ form.college_address }}
+                                                            <!-- {% if form.college_address.errors %}
+                                                                <div class="invalid-feedback">{{ form.college_address.errors|striptags }}</div>
+                                                            {% endif %} -->
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="residence_address">Residential Address*</label>
+                                                            {{ form.residence_address }}
+                                                            <!-- {% if form.college_address.errors %}
+                                                                <div class="invalid-feedback">{{ form.college_address.errors|striptags }}</div>
+                                                            {% endif %} -->
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="network_config">
-                                                                {{ form.network_config.label }}
-                                                            </label>
-                                                            {{ form.network_config }}
-                                                            {% if form.network_config.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.network_config.errors|striptags }}
-                                                                </div>
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="domain_experience">Domain Experience*</label>
+                                                            {{ form.highest_qualification }}
+                                                            {% if form.highest_qualification.errors %}
+                                                                <div class="invalid-feedback">{{ form.highest_qualification.errors|striptags }}</div>
                                                             {% endif %}
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="office_work">
-                                                                {{ form.office_work.label }}
-                                                            </label>
-                                                            {{ form.office_work }}
-                                                            {% if form.office_work.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.office_work.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
+
                                                 </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="travel_willing">
-                                                                {{ form.travel_willing.label }}
-                                                            </label>
-                                                            {{ form.travel_willing }}
-                                                            {% if form.travel_willing.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.travel_willing.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="is_pwd">
-                                                                {{ form.is_pwd.label }}
-                                                            </label>
-                                                            {{ form.is_pwd }}
-                                                            {% if form.is_pwd.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.is_pwd.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="has_laptop">
-                                                                {{ form.has_laptop.label }}
-                                                            </label>
-                                                            {{ form.has_laptop }}
-                                                            {% if form.has_laptop.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.has_laptop.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-check">
-                                                            <label class="form-label" for="was_examiner">
-                                                                {{ form.was_examiner.label }}
-                                                            </label>
-                                                            {{ form.was_examiner }}
-                                                            {% if form.was_examiner.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.was_examiner.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row add-margin-top">
-                                                    <label class="form-label">
-                                                        Location Preference
-                                                    </label>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="form-label" for="state_choice_1">
-                                                                State*
-                                                            </label>
-                                                            {{ form.state_choice_1 }}
-                                                            {% if form.state_choice_1.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.state_choice_1.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="form-label" for="city_choice_1">
-                                                                City*
-                                                            </label>
-                                                            {{ form.city_choice_1 }}
-                                                            {% if form.city_choice_1.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.city_choice_1.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="form-label" for="state_choice_2">
-                                                                State*
-                                                            </label>
-                                                            {{ form.state_choice_2 }}
-                                                            {% if form.state_choice_2.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.state_choice_2.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="form-label" for="city_choice_2">
-                                                                City*
-                                                            </label>
-                                                            {{ form.city_choice_2 }}
-                                                            {% if form.city_choice_2.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.city_choice_2.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="form-label" for="state_choice_3">
-                                                                State*
-                                                            </label>
-                                                            {{ form.state_choice_3 }}
-                                                            {% if form.state_choice_3.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.state_choice_3.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="form-label" for="city_choice_3">
-                                                                City*
-                                                            </label>
-                                                            {{ form.city_choice_3 }}
-                                                            {% if form.city_choice_3.errors %}
-                                                                <div class="invalid-feedback">
-                                                                    {{ form.city_choice_3.errors|striptags }}
-                                                                </div>
-                                                            {% endif %}
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                               
                                                 
                                                 <div class="submit-div-application">
                                                     <input class="btn btn-primary" type="submit" value="Preview" id="submit_btn"/>
@@ -465,20 +282,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="ppo_number">Personnel ID</label>
-                            <div class="form-control">${$("#id_ppo_number").val()}</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="aadhaar_last">Last $ digits of Aadhaar</label>
-                            <div class="form-control">${$("#id_aadhaar_last").val()}</div>
-                        </div>
-                    </div>
-                </div>
+                
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
@@ -496,145 +300,50 @@
 
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="signal_regiment">
-                                Have you worked in a Signals/EME (ARMY)/Communications/Electrical(NAVY)/IT(IAF) ?: ${$("#id_signal_regiment").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
-                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="jobstatus">Current Job Status*</label>
+                        <div class="form-control">${$('input[name="jobstatus"]:checked').val()}</div>
+                    </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="comfortable_windows">
-                                Are you familiar with Windows operating systems ?: ${$("#id_comfortable_windows").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
+                        <div class="form-group">
+                            <label class="form-label" for="college_institutions">College/Institution Name</label>
+                            <div class="form-control">${$("#id_college_institution").val()}</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="terminal_linux">
-                                Are you comfortable using Terminal commands in Linux ?: ${$("#id_terminal_linux").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
+                        <div class="form-group">
+                            <label class="form-label" for="work_experiences">Total Work Experience*</label>
+                            <div class="form-control">${$("#id_work_experience").val()}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="cbt_familiar">
-                                Are you familiar with the computer based test(CBT) Exam conduction process ?: ${$("#id_cbt_familiar").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
+                        <div class="form-group">
+                            <label class="form-label" for="teach_experience">Total Teaching Experience*</label>
+                            <div class="form-control">${$("#id_teach_experience").val()}</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="network_config">
-                                Have you configured network settings on the OS on your own ?: ${$("#id_network_config").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
+                        <div class="form-group">
+                            <label class="form-label" for="college_address">College/Institution Address*</label>
+                            <div class="form-control">${$("#id_college_address").val()}</div>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="office_work">
-                                Are you comfortable with office work on PC ?: ${$("#id_office_work").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
+                        <div class="form-group">
+                            <label class="form-label" for="residence_address">Residential Address*</label>
+                            <div class="form-control">${$("#id_residence_address").val()}</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="travel_willing">
-                                Are you willing to travel to other cities?: ${$("#id_travel_willing").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="is_pwd">
-                                Are you specialy challenged?: ${$("#id_is_pwd").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="has_laptop">
-                                Do you own a laptop/have access to one for online training of few hours?: ${$("#id_has_laptop").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-check">
-                            <label class="form-label" for="was_examiner">
-                                Have you attended or been invigilator/observer in online exams ?: ${$("#id_was_examiner").prop('checked') == true ? 'Yes' : 'No'}
-                            </label>
-                            
-                        </div>
-                    </div>
-                </div>            
-                <div class="row add-margin-top">
-                    <label class="form-label">Location Preference</label>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="state_choice_1">State 1</label>
-                            <div class="form-control">${$('#id_state_choice_1').find(":selected").text()}</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="city_choice_1">City 1</label>
-                            <div class="form-control">${$('#id_city_choice_1').find(":selected").text()}</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="state_choice_2">
-                                State 2
-                            </label>
-                            <div class="form-control">${$('#id_state_choice_2').find(":selected").text()}</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="city_choice_2">
-                                City 2
-                            </label>
-                            <div class="form-control">${$('#id_city_choice_2').find(":selected").text()}</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="state_choice_3">
-                                State 3
-                            </label>
-                            <div class="form-control">${$('#id_state_choice_3').find(":selected").text()}</div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="city_choice_3">
-                                City 3
-                            </label>
-                            <div class="form-control">${$('#id_city_choice_3').find(":selected").text()}</div>
-                        </div>
-                    </div>
-                </div>
+                
 
                 <div class="row add-margin-top">
                     <div class="form-check">
@@ -714,128 +423,128 @@
         
         
 
-        $("#id_state_choice_1").on('change', function() {
-            let list_city = getListCity();
+        // $("#id_state_choice_1").on('change', function() {
+        //     let list_city = getListCity();
             
-            {% comment %} console.log(list_city); {% endcomment %}
-            $.ajax({
-                headers: { "X-CSRFToken": csrf_token },
-                type: "POST",
-                url: "{% url 'getcity' %}",
-                data: JSON.stringify({ 
-                    state: $("#id_state_choice_1").val(),
-                    cities: list_city,
-                }),
-                success: function (result) {
-                    {% comment %} console.log(result); {% endcomment %}
-                    let option = '<option value="">--Select--</option>'
-                    result.forEach((item)=>{
-                        option += `<option value="${item.id}">${item.city_name}</option>`
-                    })
-                    $("#id_city_choice_1").html(option);
-                }
-            });
-        });
+        //     {% comment %} console.log(list_city); {% endcomment %}
+        //     $.ajax({
+        //         headers: { "X-CSRFToken": csrf_token },
+        //         type: "POST",
+        //         url: "{% url 'getcity' %}",
+        //         data: JSON.stringify({ 
+        //             state: $("#id_state_choice_1").val(),
+        //             cities: list_city,
+        //         }),
+        //         success: function (result) {
+        //             {% comment %} console.log(result); {% endcomment %}
+        //             let option = '<option value="">--Select--</option>'
+        //             result.forEach((item)=>{
+        //                 option += `<option value="${item.id}">${item.city_name}</option>`
+        //             })
+        //             $("#id_city_choice_1").html(option);
+        //         }
+        //     });
+        // });
 
-        $('#id_state_choice_1').on('click', function(){
-            $('#id_city_choice_1').val([])
+        // $('#id_state_choice_1').on('click', function(){
+        //     $('#id_city_choice_1').val([])
 
-            $('#id_state_choice_2').val([]);
-            $('#id_city_choice_2').val([])
+        //     $('#id_state_choice_2').val([]);
+        //     $('#id_city_choice_2').val([])
 
-            $('#id_state_choice_3').val([]);
-            $('#id_city_choice_3').val([]);
-        })
+        //     $('#id_state_choice_3').val([]);
+        //     $('#id_city_choice_3').val([]);
+        // })
 
-        $('#id_city_choice_1').on('click', function(){
-            $('#id_state_choice_2').val([]);
-            $('#id_city_choice_2').val([])
+        // $('#id_city_choice_1').on('click', function(){
+        //     $('#id_state_choice_2').val([]);
+        //     $('#id_city_choice_2').val([])
 
-            $('#id_state_choice_3').val([]);
-            $('#id_city_choice_3').val([]);
-        })
+        //     $('#id_state_choice_3').val([]);
+        //     $('#id_city_choice_3').val([]);
+        // })
 
-        $("#id_state_choice_2").on('change', function() {
-            let list_city = getListCity();
-            $.ajax({
-                headers: { "X-CSRFToken": csrf_token },
-                type: "POST",
-                url: "{% url 'getcity' %}",
-                data: JSON.stringify({ 
-                    state: $("#id_state_choice_2").val(),
-                    cities: list_city,
-                }),
-                success: function (result) {
-                    {% comment %} console.log(result); {% endcomment %}
-                    let option = '<option value="">--Select--</option>'
-                    result.forEach((item)=>{
-                        option += `<option value="${item.id}">${item.city_name}</option>`
-                    })
-                    $("#id_city_choice_2").html(option);
-                }
-            });
-        });
+        // $("#id_state_choice_2").on('change', function() {
+        //     let list_city = getListCity();
+        //     $.ajax({
+        //         headers: { "X-CSRFToken": csrf_token },
+        //         type: "POST",
+        //         url: "{% url 'getcity' %}",
+        //         data: JSON.stringify({ 
+        //             state: $("#id_state_choice_2").val(),
+        //             cities: list_city,
+        //         }),
+        //         success: function (result) {
+        //             {% comment %} console.log(result); {% endcomment %}
+        //             let option = '<option value="">--Select--</option>'
+        //             result.forEach((item)=>{
+        //                 option += `<option value="${item.id}">${item.city_name}</option>`
+        //             })
+        //             $("#id_city_choice_2").html(option);
+        //         }
+        //     });
+        // });
 
-        $('#id_state_choice_2').on('click', function(){
+        // $('#id_state_choice_2').on('click', function(){
 
-            $('#id_city_choice_2').val([]);
+        //     $('#id_city_choice_2').val([]);
 
-            $('#id_state_choice_3').val([]);
-            $('#id_city_choice_3').val([]);
-        })
+        //     $('#id_state_choice_3').val([]);
+        //     $('#id_city_choice_3').val([]);
+        // })
 
-        $('#id_city_choice_2').on('click', function(){
-            $('#id_state_choice_3').val([]);
-            $('#id_city_choice_3').val([]);
-        })
+        // $('#id_city_choice_2').on('click', function(){
+        //     $('#id_state_choice_3').val([]);
+        //     $('#id_city_choice_3').val([]);
+        // })
 
-        $("#id_state_choice_3").on('change', function() {
-            let list_city = getListCity();
-            $.ajax({
-                headers: { "X-CSRFToken": csrf_token },
-                type: "POST",
-                url: "{% url 'getcity' %}",
-                data: JSON.stringify({ 
-                    state: $("#id_state_choice_3").val(),
-                    cities: list_city,
-                }),
-                success: function (result) {
-                    {% comment %} console.log(result); {% endcomment %}
-                    let option = '<option value="">--Select--</option>'
-                    result.forEach((item)=>{
-                        option += `<option value="${item.id}">${item.city_name}</option>`
-                    })
-                    $("#id_city_choice_3").html(option);
-                }
-            });
-        });
-        $('#id_state_choice_3').on('click', function(){
-            $("#id_city_choice_3").val([]);
-        });
+        // $("#id_state_choice_3").on('change', function() {
+        //     let list_city = getListCity();
+        //     $.ajax({
+        //         headers: { "X-CSRFToken": csrf_token },
+        //         type: "POST",
+        //         url: "{% url 'getcity' %}",
+        //         data: JSON.stringify({ 
+        //             state: $("#id_state_choice_3").val(),
+        //             cities: list_city,
+        //         }),
+        //         success: function (result) {
+        //             {% comment %} console.log(result); {% endcomment %}
+        //             let option = '<option value="">--Select--</option>'
+        //             result.forEach((item)=>{
+        //                 option += `<option value="${item.id}">${item.city_name}</option>`
+        //             })
+        //             $("#id_city_choice_3").html(option);
+        //         }
+        //     });
+        // });
+        // $('#id_state_choice_3').on('click', function(){
+        //     $("#id_city_choice_3").val([]);
+        // });
 
-        function getListCity() {
-            let list_city = [];
+        // function getListCity() {
+        //     let list_city = [];
 
-            if($("#id_city_choice_1").val() != "") {
-                list_city[0] = parseInt($("#id_city_choice_1").val());
-            } else {
-                list_city[0] = 0;
-            }
+        //     if($("#id_city_choice_1").val() != "") {
+        //         list_city[0] = parseInt($("#id_city_choice_1").val());
+        //     } else {
+        //         list_city[0] = 0;
+        //     }
 
-            if($("#id_city_choice_2").val() != "") {
-                list_city[1] = parseInt($("#id_city_choice_2").val());
-            } else {
-                list_city[1] = 0;
-            }
+        //     if($("#id_city_choice_2").val() != "") {
+        //         list_city[1] = parseInt($("#id_city_choice_2").val());
+        //     } else {
+        //         list_city[1] = 0;
+        //     }
 
-            if($("#id_city_choice_3").val() != "") {
-                list_city[2] = parseInt($("#id_city_choice_3").val());
-            } else {
-                list_city[2] = 0;
-            }
+        //     if($("#id_city_choice_3").val() != "") {
+        //         list_city[2] = parseInt($("#id_city_choice_3").val());
+        //     } else {
+        //         list_city[2] = 0;
+        //     }
 
-            return list_city;
-        }        
+        //     return list_city;
+        // }        
     });
     </script>
 {% endblock javascripts %}

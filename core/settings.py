@@ -22,7 +22,7 @@ SECRET_KEY = env('SECRET_KEY', default='S#perS3crEt_007')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = env('DEBUG')
-DEBUG = False
+DEBUG = True
 
 # Assets Management
 ASSETS_ROOT = os.getenv('ASSETS_ROOT', '/static/assets') 
@@ -86,17 +86,28 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.0/ref/settings/#databases
 
-DATABASES = { 
-        'default': {
-            'ENGINE'  : 'django.db.backends.postgresql', 
-            'NAME'    : os.getenv('DB_NAME'     , 'navy_manpower'),
-            'USER'    : os.getenv('DB_USERNAME' , 'navyuser'),
-            'PASSWORD': os.getenv('DB_PASS'     , 'Root1234#$'),
-            'HOST'    : os.getenv('DB_HOST'     , 'localhost'),
-            # 'PORT'    : os.getenv('DB_PORT'     , 3306),
-            }, 
-        }
+# DATABASES = { 
+#         'default': {
+#             'ENGINE'  : 'django.db.backends.postgresql', 
+#             'NAME'    : os.getenv('DB_NAME'     , 'vetportal'),
+#             'USER'    : os.getenv('DB_USERNAME' , 'vetuser'),
+#             'PASSWORD': os.getenv('DB_PASS'     , 'Root1234#$'),
+#             'HOST'    : os.getenv('DB_HOST'     , 'localhost'),
+#             # 'PORT'    : os.getenv('DB_PORT'     , 3306),
+#             }, 
+#         }
 
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'smevet',
+        'USER': 'postgres',
+        'PASSWORD': 'Root1234#$',
+        'HOST': 'localhost',
+        'PORT': '5432',
+
+    }
+}
 # if os.environ.get('DB_ENGINE') and os.environ.get('DB_ENGINE') == "postgres":
 #     DATABASES = { 
 #       'default': {
@@ -200,12 +211,12 @@ SESSION_COOKIE_AGE = 900
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_SAVE_EVERY_REQUEST = True
 
-CSRF_COOKIE_SECURE = True
-SECURE_HSTS_SECONDS = 900
-SECURE_CONTENT_TYPE_NOSNIFF = True
-SECURE_BROWSER_XSS_FILTER = True
-SECURE_SSL_REDIRECT = True
-SESSION_COOKIE_SECURE = True
-X_FRAME_OPTIONS = 'DENY'
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-SECURE_HSTS_PRELOAD = True
+# CSRF_COOKIE_SECURE = True
+# SECURE_HSTS_SECONDS = 900
+# SECURE_CONTENT_TYPE_NOSNIFF = True
+# SECURE_BROWSER_XSS_FILTER = True
+# SECURE_SSL_REDIRECT = True
+# SESSION_COOKIE_SECURE = True
+# X_FRAME_OPTIONS = 'DENY'
+# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+# SECURE_HSTS_PRELOAD = True

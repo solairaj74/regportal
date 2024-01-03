@@ -6,7 +6,7 @@ from django.shortcuts import redirect, render
 from django.contrib import messages
 
 from . import forms
-from .models import State, City, Application,User
+from .models import Application,User
 
 from apps.authentication.views import send_registration_success_email
 from django.contrib.auth.decorators import login_required
@@ -100,25 +100,14 @@ def application_save_view(request):
                 "gender",
                 "contact_number",
                 "email_id",
-                'ppo_number',
-                'aadhaar_last',
                 "highest_qualification",
-                "state_choice_1",
-                "city_choice_1",
-                "state_choice_2",
-                "city_choice_2",
-                "state_choice_3",
-                "city_choice_3",
-                'signal_regiment',
-                'comfortable_windows',
-                'terminal_linux',
-                'cbt_familiar',
-                'network_config',
-                'office_work',
-                'travel_willing',
-                'is_pwd',
-                'has_laptop',
-                'was_examiner',
+                "jobstatus",
+                "highest_qualification",
+                "college_institution",
+                "work_experience",
+                "teach_experience",
+                "college_address",
+                "residence_address",
             )[0]
 
             # print(request.user.email)
@@ -128,18 +117,18 @@ def application_save_view(request):
             data = {}
 
             for key, val in submitted_info.items():
-                if key in ["state_choice_1", "state_choice_2", "state_choice_3"]:
-                    state_name = State.objects.filter(
-                        id=val).values("state_name")[0]
-                    data[key] = state_name['state_name']
+                # if key in ["state_choice_1", "state_choice_2", "state_choice_3"]:
+                #     state_name = State.objects.filter(
+                #         id=val).values("state_name")[0]
+                #     data[key] = state_name['state_name']
 
-                elif key in ["city_choice_1", "city_choice_2", "city_choice_3"]:
-                    city_name = City.objects.filter(
-                        id=val).values('city_name')[0]
-                    # print(city_name)
-                    data[key] = city_name['city_name']
+                # elif key in ["city_choice_1", "city_choice_2", "city_choice_3"]:
+                #     city_name = City.objects.filter(
+                #         id=val).values('city_name')[0]
+                #     # print(city_name)
+                #     data[key] = city_name['city_name']
 
-                elif key == "date_of_birth":
+                if key == "date_of_birth":
                     data[key] = val.strftime("%b %d, %Y")
 
                 else:
@@ -176,7 +165,7 @@ def application_save_view(request):
 
             # send mail about successful save
             username = request.user.username
-            mail_subject = 'DGR Registration Successful'
+            mail_subject = 'Teacher Registration Successful'
             to_email = request.user.email
             protocol = 'https' if request.is_secure() else 'http'
 

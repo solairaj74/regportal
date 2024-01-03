@@ -6,6 +6,7 @@ qualification_choices = [
     ('Diploma / ITI', 'Diploma/ITI'),
     ('Bachelors', 'Bachelors'),
     ('Masters', 'Masters'),
+    ('Doctorate', 'Doctorate'),
     ('Others', 'Others')
 ]
 
