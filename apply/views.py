@@ -210,8 +210,14 @@ def adminmenu(request):
     try:
         all_users = User.objects.filter(is_active=False)
         profiles = User.objects.all()
+        subjects = Subjects.objects.all()
+        reports = Application.objects.all().values().order_by('id')
+        for rep in reports:
+             rep['dom_exp'] = Subjects.objects.filter(id__in=eval(rep['domain_expert'])).values_list('subject',flat=True)
+           
+        context= {'all_users':all_users,'profiles':profiles ,'subjects':subjects,'reports':reports,}
 
-        return render(request, 'home/usermanagement.html',{'all_users':all_users,'profiles':profiles})
+        return render(request, 'home/usermanagement.html',context)
     except Exception as e:
         print("Error in downlaod the excel sheet report",e)
         return('/')

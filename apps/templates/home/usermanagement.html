@@ -10,7 +10,7 @@
 {% block content %}
 {% csrf_token %}
 <!-- [ Main Content ] start -->
-<div class="pcoded-main-container">
+<div class="mt-5">
     <div class="pcoded-content">
         {%for message in messages %}
         {% if 'info' in message.tags %}
@@ -35,7 +35,15 @@
                 <!-- Nav tabs -->
                 <ul class="nav nav-tabs" id="myTab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
+                        <button class="nav-link active" id="subject-tab" data-bs-toggle="tab" data-bs-target="#subject"
+                            type="button" role="tab" aria-controls="subject" aria-selected="true">Subject</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="download-tab" data-bs-toggle="tab" data-bs-target="#download"
+                            type="button" role="tab" aria-controls="download" aria-selected="false">Download Report</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link " id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
                             type="button" role="tab" aria-controls="home" aria-selected="true">Profile
                             Activation</button>
                     </li>
@@ -49,7 +57,63 @@
 
                 <!-- Tab panes -->
                 <div class="tab-content">
-                    <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                    <div class="tab-pane active" id="subject" role="tabpanel" aria-labelledby="subject-tab">
+                        <div class="row mt-3">
+                            <h4 class="mt-2">Master Subjects</h4>
+                            <ol>
+                                {% for subject in subjects %}
+                                <li class="m-3">{{subject}}</li>
+                                {% endfor %}
+                            </ol>
+                            <div class="col-3">
+                                <!-- <button type="button" class="btn btn-success">Add Subject</button> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="download" role="tabpanel" aria-labelledby="download-tab">
+                        <!-- <h4 class="mt-2">Download Report</h4> -->
+                        <div class="table-responsive mt-3" >
+                            <table class="table table-primary"  id="QueDatatable" >
+                                <thead>
+                                    <tr>
+                                        <th scope="col">S.No</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Gender</th>
+                                        <th scope="col">Contact</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Qualification</th>
+                                        <th scope="col">College</th>
+                                        <th scope="col">Experience</th>
+                                        <th scope="col">Domain</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for rep in reports %}
+                                    <tr class="">
+                                        <td>{{forloop.counter }}</td>
+                                        <td>{{rep.applicant_name}}</td>
+                                        <td>{{rep.gender}}</td>
+                                        <td>{{rep.contact_number}}</td>
+                                        <td>{{rep.email_id}}</td>
+                                        <td>{{rep.highest_qualification}}</td>
+                                        <td>{{rep.college_institution}}</td>
+                                        <td>{{rep.work_experience}} Year</td>
+                                        <td>
+                                            <ul>
+                                            {% for dom in rep.dom_exp %}
+                                            <li> {{dom}}  </li>
+                                            {% endfor %}
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                   {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                    </div>
+                    <!-- Profile Activation -->
+                    <div class="tab-pane" id="home" role="tabpanel" aria-labelledby="home-tab">
                         <div class="row mt-3">
                             <div class="col-3 mb-3">
                                 <label for="" class="form-label">Select User</label>
@@ -157,5 +221,15 @@
 
         });
     })
+    $('#QueDatatable').DataTable({
+            // order: [[0, 'desc']],
+            dom: 'Bfrtip',
+            buttons: [{
+                extend: 'excelHtml5',
+                title: 'List of Users',
+                text: '<i class="fas text-success fa-file-excel"> Download</i>',
+                titleAttr: 'EXCEL',
+            }],
+        });
 </script>
 {% endblock javascripts %}
