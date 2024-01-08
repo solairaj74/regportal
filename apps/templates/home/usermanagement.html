@@ -52,7 +52,10 @@
                             type="button" role="tab" aria-controls="profile" aria-selected="false">Reset
                             Password</button>
                     </li>
-
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="filter-tab" data-bs-toggle="tab" data-bs-target="#filter"
+                            type="button" role="tab" aria-controls="filter" aria-selected="false">Filter Data</button>
+                    </li>
                 </ul>
 
                 <!-- Tab panes -->
@@ -167,6 +170,53 @@
                             </div>
                         </form>
                     </div>
+                    <!-- New tab pane for Filter Data -->
+                    <div class="tab-pane" id="filter" role="tabpanel" aria-labelledby="filter-tab">
+                        <div class="row mt-3">
+                            <h4>Filter Data</h4>
+                            {% csrf_token %}
+                            <div class="col-md-3">
+                                <label for="domain" class="form-label">Domain</label>
+                                <select class="form-select form-select-sm" id="domain" name="domain">
+                                    <option value="">Select Domain</option>
+                                    <!-- Django template rendering to populate domain options -->
+                                    {% for domain in subjects %}
+                                        <option value="{{ domain.id }}">{{ domain.subject }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="teachExp" class="form-label">Teaching Experience</label>
+                                <input type="text" class="form-control form-control-sm" id="teachExp" name="teachExp" placeholder="Enter experience">
+                            </div>
+                            <!-- ... other filtering elements ... -->
+                            <div class="col-md-2 mt-4">
+                                <button type="button" id="applyfilter" class="btn btn-primary btn-sm">Apply Filter</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive mt-3">
+                            <table class="table table-striped table-bordered" id="filteredTable">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>SR.NO</th>
+                                        <th>Name</th>
+                                        <th>DATE OF BIRTH</th>
+                                        <th>CONTACT</th>
+                                        <th>EMAIL</th>
+                                        <th>QUALIFICATION</th>
+                                        <th>EXPERIENCE</th>
+                                        <th>DOMAIN</th>
+                                        <!-- Add other table headers as needed -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Table body content will be populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -177,6 +227,58 @@
 
 {% block javascripts %}
 <script>
+     $("#applyfilter").on('click', function () {
+    var domainID = $("#domain").val()
+    var teachExp = $("#teachExp").val()
+    $.ajax({
+        url: "/FilterTeachers/",
+        method: "POST",
+        data: {
+            domainID: domainID,
+            teachExp: teachExp,
+            csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+        },
+        success: function (data) {
+            console.log(data)
+            if (data && data.length > 0) {
+                // Clear existing table rows
+                $('#filteredTable tbody').empty();
+
+                // Loop through the fetched data and populate the table
+                $.each(data, function (index, teacher) {
+                    var newRow = '<tr>' +
+                        '<td>' + (index + 1) + '</td>' +
+                        '<td>' + teacher.applicant_name + '</td>' +
+                        '<td>' + teacher.date_of_birth + '</td>' +
+                        '<td>' + teacher.contact_number + '</td>' +
+                        '<td>' + teacher.email_id + '</td>' +
+                        '<td>' + teacher.highest_qualification + '</td>' +
+                        '<td>' + teacher.teach_experience + '</td>' +
+                        '<td>' + teacher.domain_expert + '</td>' +
+                        '</tr>';
+
+                    $('#filteredTable tbody').append(newRow);
+                });
+            } else {
+                // No data found, handle accordingly
+                $('#filteredTable tbody').empty();
+                $('#filteredTable tbody').append('<tr><td colspan="8">No records found</td></tr>');
+            }
+        },
+        error: function (xhr, status, error) {
+            // Handle error cases
+            console.error(xhr.responseText);
+            $('#filteredTable tbody').empty();
+            $('#filteredTable tbody').append('<tr><td colspan="8">Error fetching data</td></tr>');
+        }
+    });
+});
+
+    document.getElementById('teachExp').addEventListener('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, ''); // Replace non-numeric characters with an empty string
+    });
+
+
     $(document).ready(function () {
         $("#activate").click(function () {
             let user = $("#user").val()

@@ -13,6 +13,8 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
+from apply.models import Application,Subjects
+from django.db.models import Q
 
 
 from django.core.mail import send_mail
@@ -230,6 +232,50 @@ def returnCaptcha(request):
     to_json_response['key'] = CaptchaStore.generate_key()
     to_json_response['image_url'] = captcha_image_url(to_json_response['key'])
     return JsonResponse(to_json_response)
+
+
+class FilterTeachers(View):
+    def post(self, request):
+        if request.method == 'POST':
+            domain_id = request.POST.get('domainID')
+            exp = request.POST.get('teachExp')  
+            teachers = Application.objects.all()           
+            # Fetch subject names based on IDs in domain_expert field
+            subject_names = Subjects.objects.filter(id__in=domain_id.split(',')).values_list('subject', flat=True)
+            subject_names = list(subject_names)
+            # Filter based on domain if exp is not provided
+            if not exp:
+                filtered_teachers = [
+                    {
+                        'applicant_name': teacher.applicant_name,
+                        'date_of_birth': teacher.date_of_birth,
+                        'contact_number': str(teacher.contact_number),
+                        'email_id': teacher.email_id,
+                        'highest_qualification': teacher.highest_qualification,
+                        'teach_experience': teacher.teach_experience,
+                        'domain_expert': subject_names,                        
+                    }
+                    for teacher in teachers if domain_id in teacher.domain_expert
+                ]
+            else:
+                filtered_teachers = [
+                    {
+                        'applicant_name': teacher.applicant_name,
+                        'date_of_birth': teacher.date_of_birth,
+                        'contact_number': str(teacher.contact_number),
+                        'email_id': teacher.email_id,
+                        'highest_qualification': teacher.highest_qualification,
+                        'teach_experience': teacher.teach_experience,
+                        'domain_expert': subject_names,
+                        # Add other fields needed in the response
+                    }
+                    for teacher in teachers if domain_id in teacher.domain_expert and int(teacher.teach_experience) >= int(exp)
+                ]
+            #print(filtered_teachers)
+            return JsonResponse(filtered_teachers, safe=False)
+        else:
+            return JsonResponse({'error': 'Invalid request'})
+
 
 class PasswordReset(LoginRequiredMixin, View):
     login_url = '/login/'
