@@ -236,45 +236,50 @@ def returnCaptcha(request):
 
 class FilterTeachers(View):
     def post(self, request):
-        if request.method == 'POST':
-            domain_id = request.POST.get('domainID')
-            exp = request.POST.get('teachExp')  
-            teachers = Application.objects.all()           
-            # Fetch subject names based on IDs in domain_expert field
-            subject_names = Subjects.objects.filter(id__in=domain_id.split(',')).values_list('subject', flat=True)
-            subject_names = list(subject_names)
-            # Filter based on domain if exp is not provided
-            if not exp:
-                filtered_teachers = [
-                    {
-                        'applicant_name': teacher.applicant_name,
-                        'date_of_birth': teacher.date_of_birth,
-                        'contact_number': str(teacher.contact_number),
-                        'email_id': teacher.email_id,
-                        'highest_qualification': teacher.highest_qualification,
-                        'teach_experience': teacher.teach_experience,
-                        'domain_expert': subject_names,                        
-                    }
-                    for teacher in teachers if domain_id in teacher.domain_expert
-                ]
+        try:
+            if request.method == 'POST':
+                domain_id = request.POST.get('domainID')
+                exp = request.POST.get('teachExp')  
+                teachers = Application.objects.all()           
+                
+                # Fetch subject names based on IDs in domain_expert field
+                subject_names = Subjects.objects.filter(id__in=domain_id.split(',')).values_list('subject', flat=True)
+                subject_names = list(subject_names)
+                
+                # Filter based on domain if exp is not provided
+                if not exp:
+                    filtered_teachers = [
+                        {
+                            'applicant_name': teacher.applicant_name,
+                            'date_of_birth': teacher.date_of_birth,
+                            'contact_number': str(teacher.contact_number),
+                            'email_id': teacher.email_id,
+                            'highest_qualification': teacher.highest_qualification,
+                            'teach_experience': teacher.teach_experience,
+                            'domain_expert': subject_names,                        
+                        }
+                        for teacher in teachers if domain_id in teacher.domain_expert
+                    ]
+                else:
+                    filtered_teachers = [
+                        {
+                            'applicant_name': teacher.applicant_name,
+                            'date_of_birth': teacher.date_of_birth,
+                            'contact_number': str(teacher.contact_number),
+                            'email_id': teacher.email_id,
+                            'highest_qualification': teacher.highest_qualification,
+                            'teach_experience': teacher.teach_experience,
+                            'domain_expert': subject_names,
+                            # Add other fields needed in the response
+                        }
+                        for teacher in teachers if domain_id in teacher.domain_expert and int(teacher.teach_experience) >= int(exp)
+                    ]
+                return JsonResponse(filtered_teachers, safe=False)
             else:
-                filtered_teachers = [
-                    {
-                        'applicant_name': teacher.applicant_name,
-                        'date_of_birth': teacher.date_of_birth,
-                        'contact_number': str(teacher.contact_number),
-                        'email_id': teacher.email_id,
-                        'highest_qualification': teacher.highest_qualification,
-                        'teach_experience': teacher.teach_experience,
-                        'domain_expert': subject_names,
-                        # Add other fields needed in the response
-                    }
-                    for teacher in teachers if domain_id in teacher.domain_expert and int(teacher.teach_experience) >= int(exp)
-                ]
-            #print(filtered_teachers)
-            return JsonResponse(filtered_teachers, safe=False)
-        else:
-            return JsonResponse({'error': 'Invalid request'})
+                return JsonResponse({'error': 'Invalid request'})
+        except Exception as e:
+            return JsonResponse({'error': f'Something went wrong: {e}'})
+
 
 
 class PasswordReset(LoginRequiredMixin, View):
