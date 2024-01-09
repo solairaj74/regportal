@@ -30,6 +30,10 @@
     .invalid-feedback{
         display: block;
     }
+    .required-symbol {
+    color: red; 
+    margin-left: 2px; 
+}
     </style>
 {% endblock stylesheets %}
 {% block content %}
@@ -64,14 +68,14 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="email_id">Email*</label>
+                                                        <label class="form-label" for="email_id">Email<span class="required-symbol">*</span></label>
                                                         {{ form.email_id }}
                                                         {% if form.email_id.errors %}<div class="invalid-feedback">{{ form.email_id.errors|striptags }}</div>{% endif %}
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="applicant_name">Name*</label>
+                                                        <label class="form-label" for="applicant_name">Name<span class="required-symbol">*</span></label>
                                                         {{ form.applicant_name }}
                                                         {% if form.applicant_name.errors %}
                                                             <div class="invalid-feedback">{{ form.applicant_name.errors|striptags }}</div>
@@ -82,14 +86,14 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="date_of_birth">Date of Birth*</label>
+                                                        <label class="form-label" for="date_of_birth">Date of Birth<span class="required-symbol">*</span></label>
                                                         {{ form.date_of_birth }}
                                                         {% if form.date_of_birth.errors %}<div class="invalid-feedback">{{ form.date_of_birth.errors|striptags }}</div>{% endif %}
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="contact_number">Mobile Number*</label>
+                                                        <label class="form-label" for="contact_number">Mobile Number<span class="required-symbol">*</span></label>
                                                         {{ form.contact_number }}
                                                         {% if form.contact_number.errors %}
                                                             <div class="invalid-feedback">{{ form.contact_number.errors|striptags }}</div>
@@ -114,7 +118,7 @@
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="highest_qualification">Highest Qualification*</label>
+                                                        <label class="form-label" for="highest_qualification">Highest Qualification<span class="required-symbol">*</span></label>
                                                         {{ form.highest_qualification }}
                                                         {% if form.highest_qualification.errors %}
                                                             <div class="invalid-feedback">{{ form.highest_qualification.errors|striptags }}</div>
@@ -124,7 +128,7 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="college_institution">College/Institution Name*</label>
+                                                            <label class="form-label" for="college_institution">College/Institution Name<span class="required-symbol">*</span></label>
                                                             {{ form.college_institution }}
                                                             {% if form.college_institution.errors %}
                                                                 <div class="invalid-feedback">{{ form.college_institution.errors|striptags }}</div>
@@ -133,7 +137,7 @@
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="college_address">College/Institution Address*</label>
+                                                            <label class="form-label" for="college_address">College/Institution Address<span class="required-symbol">*</span></label>
                                                             {{ form.college_address }}
                                                             <!-- {% if form.college_address.errors %}
                                                                 <div class="invalid-feedback">{{ form.college_address.errors|striptags }}</div>
@@ -145,7 +149,7 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="work_experience">Total Work Experience*</label>
+                                                            <label class="form-label" for="work_experience">Total Work Experience<span class="required-symbol">*</span></label>
                                                             {{ form.work_experience }}
                                                             {% if form.work_experience.errors %}
                                                                 <div class="invalid-feedback">{{ form.work_experience.errors|striptags }}</div>
@@ -154,7 +158,7 @@
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="teach_experience">Total Teaching Experience*</label>
+                                                            <label class="form-label" for="teach_experience">Total Teaching Experience<span class="required-symbol">*</span></label>
                                                             {{ form.teach_experience }}
                                                             {% if form.teach_experience.errors %}
                                                                 <div class="invalid-feedback">{{ form.teach_experience.errors|striptags }}</div>
@@ -176,7 +180,7 @@
                                                     </div> 
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="residence_address">Residential Address*</label>
+                                                            <label class="form-label" for="residence_address">Residential Address<span class="required-symbol">*</span></label>
                                                             {{ form.residence_address }}
                                                             <!-- {% if form.college_address.errors %}
                                                                 <div class="invalid-feedback">{{ form.college_address.errors|striptags }}</div>
@@ -187,7 +191,7 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="domain_experience">Domain Experience*</label>
+                                                            <label class="form-label" for="domain_experience">Domain Experience<span class="required-symbol">*</span></label>
                                                            {{form.domain_expert}}
                                                         </div>
                                                     </div>

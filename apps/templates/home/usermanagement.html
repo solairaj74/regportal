@@ -173,7 +173,7 @@
                     <!-- New tab pane for Filter Data -->
                     <div class="tab-pane" id="filter" role="tabpanel" aria-labelledby="filter-tab">
                         <div class="row mt-3">
-                            <h4>Filter Data</h4>
+                           <!-- <h4>Filter Data</h4> -->
                             {% csrf_token %}
                             <div class="col-md-3">
                                 <label for="domain" class="form-label">Domain</label>
@@ -194,20 +194,29 @@
                             <div class="col-md-2 mt-4">
                                 <button type="button" id="applyfilter" class="btn btn-primary btn-sm">Apply Filter</button>
                             </div>
+                        </div> 
+                      
+                        
+                            <!-- Add the "Download Teacher Data" button -->
+                        <div class="mt-3">
+                            <button type="button" id="downloadTeacherData" class="btn btn-primary btn-sm">Download Teachers Data</button>
                         </div>
-
+                     
+                                              
                         <div class="table-responsive mt-3">
                             <table class="table table-striped table-bordered" id="filteredTable">
                                 <thead class="table-primary">
                                     <tr>
                                         <th>SR.NO</th>
-                                        <th>Name</th>
-                                        <th>DATE OF BIRTH</th>
+                                        <th>Name</th>                                       
                                         <th>CONTACT</th>
                                         <th>EMAIL</th>
+                                        <th>ADDRESS</th>
                                         <th>QUALIFICATION</th>
-                                        <th>EXPERIENCE</th>
+                                        <th>TOTAL EXP.</th>
+                                        <th>TEACHING EXP.</th>
                                         <th>DOMAIN</th>
+                                        <th>OTHERS</th>
                                         <!-- Add other table headers as needed -->
                                     </tr>
                                 </thead>
@@ -226,6 +235,7 @@
 {% endblock content %}
 
 {% block javascripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.5/xlsx.full.min.js"></script>
 <script>
      $("#applyfilter").on('click', function () {
     var domainID = $("#domain").val()
@@ -248,13 +258,15 @@
                 $.each(data, function (index, teacher) {
                     var newRow = '<tr>' +
                         '<td>' + (index + 1) + '</td>' +
-                        '<td>' + teacher.applicant_name + '</td>' +
-                        '<td>' + teacher.date_of_birth + '</td>' +
+                        '<td>' + teacher.applicant_name + '</td>' +                        
                         '<td>' + teacher.contact_number + '</td>' +
                         '<td>' + teacher.email_id + '</td>' +
+                        '<td>' + teacher.residence_address + '</td>' +
                         '<td>' + teacher.highest_qualification + '</td>' +
+                        '<td>' + teacher.work_experience + '</td>' +
                         '<td>' + teacher.teach_experience + '</td>' +
                         '<td>' + teacher.domain_expert + '</td>' +
+                        '<td>' + teacher.other_expert + '</td>' +
                         '</tr>';
 
                     $('#filteredTable tbody').append(newRow);
@@ -277,6 +289,55 @@
     document.getElementById('teachExp').addEventListener('input', function () {
         this.value = this.value.replace(/[^0-9]/g, ''); // Replace non-numeric characters with an empty string
     });
+
+// Download Teacher Data functionality
+$("#downloadTeacherData").on('click', function () {
+    var domainID = $("#domain").val();
+    var teachExp = $("#teachExp").val();
+
+    $.ajax({
+        url: "/FilterTeachers/",
+        method: "POST",
+        data: {
+            domainID: domainID,
+            teachExp: teachExp,
+            csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
+        },
+        success: function (data) {
+            if (data && data.length > 0) {
+                var formattedData = data.map(function (teacher) {
+                    return {
+                        'applicant_name': teacher.applicant_name,                       
+                        'contact_number': teacher.contact_number,
+                        'email_id': teacher.email_id,
+                        'residence_address': teacher.residence_address,
+                        'highest_qualification': teacher.highest_qualification,
+                        'work_experience': teacher.work_experience,
+                        'teach_experience': teacher.teach_experience,
+                        'domain_expert': teacher.domain_expert.join(', '), // Assuming domain_expert is an array
+                        'other_expert': teacher.other_expert,
+                    };
+                });
+
+                var workbook = XLSX.utils.book_new();
+                var worksheet = XLSX.utils.json_to_sheet(formattedData);
+                XLSX.utils.book_append_sheet(workbook, worksheet, 'Filtered Teachers');
+                
+                var today = new Date();
+                var fileName = 'filtered_teachers_' + today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate() + '.xlsx';
+                XLSX.writeFile(workbook, fileName);
+            } else {
+                console.log('No records found');
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error(xhr.responseText);
+            console.log('Error fetching data');
+        }
+    });
+});
+ 
+
 
 
     $(document).ready(function () {

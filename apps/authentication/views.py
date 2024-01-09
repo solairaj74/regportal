@@ -240,37 +240,38 @@ class FilterTeachers(View):
             if request.method == 'POST':
                 domain_id = request.POST.get('domainID')
                 exp = request.POST.get('teachExp')  
-                teachers = Application.objects.all()           
-                
-                # Fetch subject names based on IDs in domain_expert field
+                teachers = Application.objects.all()                          
                 subject_names = Subjects.objects.filter(id__in=domain_id.split(',')).values_list('subject', flat=True)
-                subject_names = list(subject_names)
-                
+                subject_names = list(subject_names)               
                 # Filter based on domain if exp is not provided
                 if not exp:
                     filtered_teachers = [
                         {
-                            'applicant_name': teacher.applicant_name,
-                            'date_of_birth': teacher.date_of_birth,
+                            'applicant_name': teacher.applicant_name,                            
                             'contact_number': str(teacher.contact_number),
                             'email_id': teacher.email_id,
+                            'residence_address': teacher.residence_address,
                             'highest_qualification': teacher.highest_qualification,
+                            'work_experience': teacher.work_experience,
                             'teach_experience': teacher.teach_experience,
-                            'domain_expert': subject_names,                        
+                            'domain_expert': subject_names,
+                            'other_expert': teacher.other_expert,
+
                         }
                         for teacher in teachers if domain_id in teacher.domain_expert
                     ]
                 else:
                     filtered_teachers = [
                         {
-                            'applicant_name': teacher.applicant_name,
-                            'date_of_birth': teacher.date_of_birth,
+                            'applicant_name': teacher.applicant_name,                            
                             'contact_number': str(teacher.contact_number),
                             'email_id': teacher.email_id,
+                            'residence_address': teacher.residence_address,
                             'highest_qualification': teacher.highest_qualification,
+                            'work_experience': teacher.work_experience,
                             'teach_experience': teacher.teach_experience,
                             'domain_expert': subject_names,
-                            # Add other fields needed in the response
+                            'other_expert': teacher.other_expert,
                         }
                         for teacher in teachers if domain_id in teacher.domain_expert and int(teacher.teach_experience) >= int(exp)
                     ]
