@@ -197,6 +197,21 @@
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="form-group">
+                                                            <label class="form-label" for="activities">
+                                                                What activities you want to carry out?*
+                                                            </label>
+                                                            <div class="form-control">
+                                                                {% for activity in form.activities %}{{ activity }} <br>{% endfor %}
+                                                            </div>
+                                                            {% if form.activities.errors %}
+                                                                <div class="invalid-feedback">
+                                                                    {{ form.activities.errors|striptags }}
+                                                                </div>
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
                                                             <label class="form-label" for="other_expert">Other Expertise Area </label><br><i> <small>[Note:Enter Comma Separted Values(Physics,Science,History)]</small>
                                                                 {{form.other_expert}}</i>
                                                         </div>
@@ -261,7 +276,14 @@
             let selectedOptionsText = selectedOptions.map(function() {
                 return $(this).text();
             }).get().join(', ');
+            
+            var selectedValues = [];
+                $('input[name="activities"]:checked').each(function() {
+                    selectedValues.push($(this).parent().text().trim())
+                });
 
+                console.log("Selected values: " + selectedValues.join(", "));
+            
             let previewForm = `
             <div class="container center">
                 <h4>Check the details and click confirm</h4>
@@ -362,7 +384,12 @@
                             <div class="form-control">${selectedOptionsText}</div>
                         </div>
                     </div>
-
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="activities">Activities*</label>
+                            <div class="form-control">${selectedValues}</div>
+                        </div>
+                    </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="form-label" for="other_expert">Other Expertise Area </label>

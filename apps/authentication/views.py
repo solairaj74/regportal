@@ -13,7 +13,7 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
-from apply.models import Application,Subjects
+from apply.models import Application,Subjects,User_Roles
 from django.db.models import Q
 
 
@@ -239,43 +239,45 @@ class FilterTeachers(View):
         try:
             if request.method == 'POST':
                 domain_id = request.POST.get('domainID')
-                exp = request.POST.get('teachExp')  
-                teachers = Application.objects.all()                          
-                subject_names = Subjects.objects.filter(id__in=domain_id.split(',')).values_list('subject', flat=True)
-                subject_names = list(subject_names)               
-                # Filter based on domain if exp is not provided
-                if not exp:
-                    filtered_teachers = [
-                        {
-                            'applicant_name': teacher.applicant_name,                            
-                            'contact_number': str(teacher.contact_number),
-                            'email_id': teacher.email_id,
-                            'residence_address': teacher.residence_address,
-                            'highest_qualification': teacher.highest_qualification,
-                            'work_experience': teacher.work_experience,
-                            'teach_experience': teacher.teach_experience,
-                            'domain_expert': subject_names,
-                            'other_expert': teacher.other_expert,
+                exp = request.POST.get('teachExp')
+                activity = request.POST.get('activity')
 
-                        }
-                        for teacher in teachers if domain_id in teacher.domain_expert
-                    ]
-                else:
-                    filtered_teachers = [
-                        {
-                            'applicant_name': teacher.applicant_name,                            
-                            'contact_number': str(teacher.contact_number),
-                            'email_id': teacher.email_id,
-                            'residence_address': teacher.residence_address,
-                            'highest_qualification': teacher.highest_qualification,
-                            'work_experience': teacher.work_experience,
-                            'teach_experience': teacher.teach_experience,
-                            'domain_expert': subject_names,
-                            'other_expert': teacher.other_expert,
-                        }
-                        for teacher in teachers if domain_id in teacher.domain_expert and int(teacher.teach_experience) >= int(exp)
-                    ]
-                return JsonResponse(filtered_teachers, safe=False)
+                teachers = Application.objects.all()
+                # print(domain_id,type(domain_id))
+                if domain_id is not None and domain_id != "":
+                    teachers = teachers.filter(domain_expert__contains=domain_id)
+
+                if exp is not None and exp != "":
+                    teachers = teachers.filter(work_experience__gte=exp)
+
+                if activity is not None and activity != "":
+                    teachers = teachers.filter(activities__contains=activity)
+
+
+                # domain = [(qc.id, qc.subject) for qc in Subjects.objects.filter(id=domain_id)] if domain_id else [(qc.id, qc.subject) for qc in Subjects.objects.all()]
+                domain = [(qc.id, qc.subject) for qc in Subjects.objects.all()]
+                # action = [(qc.role_id, qc.role_name) for qc in User_Roles.objects.filter(role_id=activity)] if activity else [(qc.role_id, qc.role_name) for qc in User_Roles.objects.all()]
+                action = [(qc.role_id, qc.role_name) for qc in User_Roles.objects.all()]
+
+
+                all_teachers = [
+                    {
+                        'applicant_name': teacher.applicant_name,                            
+                        'contact_number': str(teacher.contact_number),
+                        'email_id': teacher.email_id,
+                        'residence_address': teacher.residence_address,
+                        'highest_qualification': teacher.highest_qualification,
+                        'work_experience': teacher.work_experience,
+                        'teach_experience': teacher.teach_experience,
+                        'domain_expert': '<br>'.join(subject for number, subject in domain if str(number) in teacher.domain_expert), 
+                        'activities': '<br>'.join(act for number, act in action if str(number) in teacher.activities), 
+                        'other_expert': teacher.other_expert,
+                    }
+                    for teacher in teachers
+                ]
+               
+                return JsonResponse(all_teachers, safe=False)
+
             else:
                 return JsonResponse({'error': 'Invalid request'})
         except Exception as e:

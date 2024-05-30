@@ -121,6 +121,10 @@ class Application(models.Model):
         null=False, blank=False, max_length=500,unique=True,
         help_text="domain_expert"
     )
+    activities = models.CharField(
+        verbose_name="Activities", max_length=150,
+        blank=False, null=False, unique=False,
+    )
     other_expert = models.CharField(
         verbose_name="domain_expert",
         null=True, blank=True, max_length=500,
@@ -213,3 +217,14 @@ class Application(models.Model):
 
     def __str__(self):
         return str(self.applicant_name) +  "_" + str(self.email_id)
+
+
+class User_Roles(models.Model):
+    role_id=models.AutoField(primary_key=True)
+    role_name = models.CharField(max_length=100, blank=True)
+    role_desc = models.CharField(max_length=100, blank=True)
+    created_by = models.IntegerField(default=1)
+    updated_by = models.IntegerField(default=1)
+    created_date = models.DateTimeField(blank=True, null=True, auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True,blank=True, null=True,)
+    isactive = models.SmallIntegerField(blank=True, null=True, default = 1)

@@ -138,13 +138,28 @@
                                                         {% endfor %}
                                                     </ul>
                                                 </td>
+                                                <td>
+                                                    Activities
+                                                </td>
+                                                <td>
+                                                    <ul>
+                                                        {% for act in info.activities %}
+                                                            <li>
+                                                                {{ act }}
+                                                            </li>
+                                                            <br/>
+                                                        {% endfor %}
+                                                    </ul>
+                                                </td>
                                                 {% if  info.other_expert %}
-                                                <td>
-                                                    Other Expertise Area
-                                                </td>
-                                                <td>
-                                                    {{ info.other_expert }}
-                                                </td>
+                                                <tr>
+                                                    <td>
+                                                        Other Expertise Area
+                                                    </td>
+                                                    <td>
+                                                        {{ info.other_expert }}
+                                                    </td>
+                                                </tr>
                                                 {% endif %}
                                             </tr>
                                         </tbody>

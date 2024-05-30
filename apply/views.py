@@ -6,7 +6,7 @@ from django.shortcuts import redirect, render
 from django.contrib import messages
 
 from . import forms
-from .models import Application,User,Subjects
+from .models import Application,User,Subjects,User_Roles
 
 from apps.authentication.views import send_registration_success_email
 from django.contrib.auth.decorators import login_required
@@ -109,6 +109,7 @@ def application_save_view(request):
                 "college_address",
                 "residence_address",
                 "domain_expert",
+                "activities",
                 "other_expert",
                
             )[0]
@@ -120,7 +121,7 @@ def application_save_view(request):
             data = {}
 
             for key, val in submitted_info.items():
-                if key in ["domain_expert", "date_of_birth"]:
+                if key in ["domain_expert", "date_of_birth",'activities']:
                 #     state_name = State.objects.filter(
                 #         id=val).values("state_name")[0]
                 #     data[key] = state_name['state_name']
@@ -132,6 +133,10 @@ def application_save_view(request):
                 #     data[key] = city_name['city_name']
                     if key == "domain_expert":
                         data[key] = Subjects.objects.filter(id__in=eval(val)).values_list('subject',flat=True)
+                        print(data[key])
+                    
+                    if key == "activities":
+                        data[key] = User_Roles.objects.filter(role_id__in=eval(val)).values_list('role_name',flat=True)
                         print(data[key])
                         
                     if key == "date_of_birth":
@@ -212,10 +217,12 @@ def adminmenu(request):
         profiles = User.objects.all()
         subjects = Subjects.objects.all()
         reports = Application.objects.all().values().order_by('id')
+        roles = User_Roles.objects.all()
         for rep in reports:
              rep['dom_exp'] = Subjects.objects.filter(id__in=eval(rep['domain_expert'])).values_list('subject',flat=True)
-           
-        context= {'all_users':all_users,'profiles':profiles ,'subjects':subjects,'reports':reports,}
+             rep['activity'] =  User_Roles.objects.filter(role_id__in=eval(rep['activities'])).values_list('role_name',flat=True)
+                       
+        context= {'all_users':all_users,'profiles':profiles ,'subjects':subjects,'reports':reports,'roles':roles}
 
         return render(request, 'home/usermanagement.html',context)
     except Exception as e:

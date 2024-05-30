@@ -88,6 +88,7 @@
                                         <th scope="col">College</th>
                                         <th scope="col">Experience</th>
                                         <th scope="col">Domain</th>
+                                        <th scope="col">Activities</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -105,6 +106,13 @@
                                             <ul>
                                             {% for dom in rep.dom_exp %}
                                             <li> {{dom}}  </li>
+                                            {% endfor %}
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                            {% for act in rep.activity %}
+                                            <li> {{act}}  </li>
                                             {% endfor %}
                                             </ul>
                                         </td>
@@ -185,11 +193,22 @@
                                     {% endfor %}
                                 </select>
                             </div>
-
+                            <div class="col-md-3">
+                                <label for="activity" class="form-label">Activities</label>
+                                <select class="form-select form-select-sm" id="activity" name="activity">
+                                    <option value="">Select Activity</option>
+                                    <!-- Django template rendering to populate domain options -->
+                                    {% for act in roles %}
+                                        <option value="{{ act.role_id }}">{{ act.role_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                           
                             <div class="col-md-3">
                                 <label for="teachExp" class="form-label">Teaching Experience</label>
                                 <input type="text" class="form-control form-control-sm" id="teachExp" name="teachExp" placeholder="Enter experience">
                             </div>
+                            
                             <!-- ... other filtering elements ... -->
                             <div class="col-md-2 mt-4">
                                 <button type="button" id="applyfilter" class="btn btn-primary btn-sm">Apply Filter</button>
@@ -198,9 +217,9 @@
                       
                         
                             <!-- Add the "Download Teacher Data" button -->
-                        <div class="mt-3">
+                        <!-- <div class="mt-3">
                             <button type="button" id="downloadTeacherData" class="btn btn-primary btn-sm">Download Teachers Data</button>
-                        </div>
+                        </div> -->
                      
                                               
                         <div class="table-responsive mt-3">
@@ -216,6 +235,7 @@
                                         <th>TOTAL EXP.</th>
                                         <th>TEACHING EXP.</th>
                                         <th>DOMAIN</th>
+                                        <th>ACTIVITY</th>
                                         <th>OTHERS</th>
                                         <!-- Add other table headers as needed -->
                                     </tr>
@@ -240,12 +260,14 @@
      $("#applyfilter").on('click', function () {
     var domainID = $("#domain").val()
     var teachExp = $("#teachExp").val()
+    var activity = $("#activity").val()
     $.ajax({
         url: "/FilterTeachers/",
         method: "POST",
         data: {
             domainID: domainID,
             teachExp: teachExp,
+            activity,activity,
             csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
         },
         success: function (data) {
@@ -253,7 +275,6 @@
             if (data && data.length > 0) {
                 // Clear existing table rows
                 $('#filteredTable tbody').empty();
-
                 // Loop through the fetched data and populate the table
                 $.each(data, function (index, teacher) {
                     var newRow = '<tr>' +
@@ -266,6 +287,7 @@
                         '<td>' + teacher.work_experience + '</td>' +
                         '<td>' + teacher.teach_experience + '</td>' +
                         '<td>' + teacher.domain_expert + '</td>' +
+                        '<td>' + teacher.activities + '</td>' +
                         '<td>' + teacher.other_expert + '</td>' +
                         '</tr>';
 
@@ -290,53 +312,7 @@
         this.value = this.value.replace(/[^0-9]/g, ''); // Replace non-numeric characters with an empty string
     });
 
-// Download Teacher Data functionality
-$("#downloadTeacherData").on('click', function () {
-    var domainID = $("#domain").val();
-    var teachExp = $("#teachExp").val();
 
-    $.ajax({
-        url: "/FilterTeachers/",
-        method: "POST",
-        data: {
-            domainID: domainID,
-            teachExp: teachExp,
-            csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
-        },
-        success: function (data) {
-            if (data && data.length > 0) {
-                var formattedData = data.map(function (teacher) {
-                    return {
-                        'applicant_name': teacher.applicant_name,                       
-                        'contact_number': teacher.contact_number,
-                        'email_id': teacher.email_id,
-                        'residence_address': teacher.residence_address,
-                        'highest_qualification': teacher.highest_qualification,
-                        'work_experience': teacher.work_experience,
-                        'teach_experience': teacher.teach_experience,
-                        'domain_expert': teacher.domain_expert.join(', '), // Assuming domain_expert is an array
-                        'other_expert': teacher.other_expert,
-                    };
-                });
-
-                var workbook = XLSX.utils.book_new();
-                var worksheet = XLSX.utils.json_to_sheet(formattedData);
-                XLSX.utils.book_append_sheet(workbook, worksheet, 'Filtered Teachers');
-                
-                var today = new Date();
-                var fileName = 'filtered_teachers_' + today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate() + '.xlsx';
-                XLSX.writeFile(workbook, fileName);
-            } else {
-                console.log('No records found');
-            }
-        },
-        error: function (xhr, status, error) {
-            console.error(xhr.responseText);
-            console.log('Error fetching data');
-        }
-    });
-});
- 
 
 
 

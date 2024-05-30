@@ -7,7 +7,7 @@ from . import models
 from .choices import gender_choices
 
 from datetime import date
-from .models import Subjects
+from .models import Subjects,User_Roles
 
 
 def calculate_age(born):
@@ -105,6 +105,7 @@ class ApplicationForm(forms.ModelForm):
             "college_address",
             "residence_address",
             "domain_expert",
+            "activities",
             "other_expert"
             
 
@@ -229,6 +230,15 @@ class ApplicationForm(forms.ModelForm):
                 #     'class': 'form-control'
                 # }
             ),
+            'activities': forms.widgets.CheckboxSelectMultiple(
+                attrs={
+                    'class': 'form-check-input',
+                },
+                # choices=['1','2'],
+                choices=User_Roles.objects.all().values_list('role_id','role_name').distinct('role_id'),
+
+            ),
+
              'other_expert': forms.widgets.TextInput(
                 attrs={
                     'class': 'form-control',
