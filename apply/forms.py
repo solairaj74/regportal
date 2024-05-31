@@ -83,6 +83,14 @@ class ApplicationForm(forms.ModelForm):
                     'Total work experience should be greater'
                 ]
             )
+       
+        selected_activities = self.cleaned_data.get('activities')
+        if not selected_activities:
+            self._errors['activities'] = self.error_class(
+                [
+                    'Please select at least one activity.'
+                ]
+            )
         return self.cleaned_data
 
     class Meta:
@@ -358,3 +366,4 @@ class ApplicationForm(forms.ModelForm):
             #     }
             # ),
         }
+    
