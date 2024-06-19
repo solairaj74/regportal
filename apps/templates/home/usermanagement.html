@@ -89,6 +89,7 @@
                                         <th scope="col">Experience</th>
                                         <th scope="col">Domain</th>
                                         <th scope="col">Activities</th>
+                                        <th scope="col">Category</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -115,6 +116,9 @@
                                             <li> {{act}}  </li>
                                             {% endfor %}
                                             </ul>
+                                        </td>
+                                        <td>
+                                            {{ rep.category }}
                                         </td>
                                     </tr>
                                    {% endfor %}
@@ -184,6 +188,15 @@
                            <!-- <h4>Filter Data</h4> -->
                             {% csrf_token %}
                             <div class="col-md-3">
+                                <label for="teachExp" class="form-label">Teacher's Category</label>
+                                <select class="form-select form-select-sm" id="categ" name="categ">
+                                    <option value="">Select Category</option>
+                                    <option value="Senior secondary school teacher">Senior secondary school teacher</option>
+                                    <option value="College/University teaching faculty">College/University teaching faculty</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="col-md-3">
                                 <label for="domain" class="form-label">Domain</label>
                                 <select class="form-select form-select-sm" id="domain" name="domain">
                                     <option value="">Select Domain</option>
@@ -210,7 +223,7 @@
                             </div>
                             
                             <!-- ... other filtering elements ... -->
-                            <div class="col-md-2 mt-4">
+                            <div class="mt-4 text-center">
                                 <button type="button" id="applyfilter" class="btn btn-primary btn-sm">Apply Filter</button>
                             </div>
                         </div> 
@@ -236,6 +249,7 @@
                                         <th>TEACHING EXP.</th>
                                         <th>DOMAIN</th>
                                         <th>ACTIVITY</th>
+                                        <th>CATEGORY</th>
                                         <th>OTHERS</th>
                                         <!-- Add other table headers as needed -->
                                     </tr>
@@ -261,13 +275,15 @@
     var domainID = $("#domain").val()
     var teachExp = $("#teachExp").val()
     var activity = $("#activity").val()
+    var category = $("#categ").val()
     $.ajax({
         url: "/FilterTeachers/",
         method: "POST",
         data: {
             domainID: domainID,
             teachExp: teachExp,
-            activity,activity,
+            activity:activity,
+            category:category,
             csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val()
         },
         success: function (data) {
@@ -288,6 +304,7 @@
                         '<td>' + teacher.teach_experience + '</td>' +
                         '<td>' + teacher.domain_expert + '</td>' +
                         '<td>' + teacher.activities + '</td>' +
+                        '<td>' + teacher.category + '</td>' +
                         '<td>' + teacher.other_expert + '</td>' +
                         '</tr>';
 

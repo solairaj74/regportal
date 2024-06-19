@@ -130,6 +130,7 @@ class Application(models.Model):
         null=True, blank=True, max_length=500,
         help_text="domain_expert"
     )
+    category = models.CharField(max_length=250,  blank=True)
     # subject = models.CharField(
     #     max_length=30, null=True, blank=True, unique=False, help_text="Optional")
 

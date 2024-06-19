@@ -111,6 +111,7 @@ def application_save_view(request):
                 "domain_expert",
                 "activities",
                 "other_expert",
+                "category"
                
             )[0]
 

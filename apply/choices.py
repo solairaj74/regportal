@@ -1,4 +1,5 @@
 gender_choices = [("Male", "Male"), ("Female", "Female"), ("Others", "Others")]
+category_choices = [("Senior secondary school teacher","Senior secondary school teacher"), ("College/University teaching faculty","College/University teaching faculty")]
 
 qualification_choices = [
     ('10th / SSC', '10th/SSC'),

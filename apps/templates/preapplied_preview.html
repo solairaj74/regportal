@@ -151,6 +151,7 @@
                                                         {% endfor %}
                                                     </ul>
                                                 </td>
+                                                
                                                 {% if  info.other_expert %}
                                                 <tr>
                                                     <td>
@@ -161,6 +162,14 @@
                                                     </td>
                                                 </tr>
                                                 {% endif %}
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    Category
+                                                </td>
+                                                <td>
+                                                    {{ info.category }}
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -444,6 +453,7 @@
                                     <div class="row add-margin-top"></div> {% endcomment %} -->
                                 </div>
                             </div>
+                            {% include 'layouts/renumeration.html' %}
                         </div>
                     </div>
                 </div>

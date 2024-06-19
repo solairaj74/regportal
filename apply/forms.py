@@ -4,7 +4,7 @@ from django import forms
 
 from . import models
 
-from .choices import gender_choices
+from .choices import gender_choices,category_choices
 
 from datetime import date
 from .models import Subjects,User_Roles
@@ -114,7 +114,8 @@ class ApplicationForm(forms.ModelForm):
             "residence_address",
             "domain_expert",
             "activities",
-            "other_expert"
+            "other_expert",
+            "category"
             
 
 
@@ -253,6 +254,13 @@ class ApplicationForm(forms.ModelForm):
                      'required': False
 
                 }
+            ),
+             'category': forms.widgets.RadioSelect(
+                attrs={
+                    'class': 'form-radio-input',
+                    'required': True
+                },
+                choices=category_choices,
             ),
             # 'subject': forms.widgets.TextInput(
             #     attrs={

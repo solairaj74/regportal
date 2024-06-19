@@ -9,15 +9,9 @@
         font-weight: bold; 
         align-items: center; 
         text-align: center;
-        margin-top: 5vh;
+        
     }
-    .top-container-div{
-        margin-top: 5vh;
-    }
-
-    .add-margin-top{
-        margin-top: 1.5vh;
-    }
+   
     .center{
         text-align: center;
     }
@@ -37,11 +31,12 @@
     </style>
 {% endblock stylesheets %}
 {% block content %}
-    <div class="top-container-div">
+{% include 'layouts/renumeration.html' %}
+    <div >
         <!-- [ Main Content ] start -->
         <!--suppress ALL -->
-        <div class="pcoded-main-container">
-            <div class="pcoded-content">
+        <div>
+            <div>
                 <!-- [ Main Content ] start -->
                 <div class="row">
                     <!-- [ sample-page ] start -->
@@ -208,6 +203,19 @@
                                                                     {{ form.activities.errors|striptags }}
                                                                 </div>
                                                             {% endif %}
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="other_expert">Teacher's Category<span class="required-symbol">*</span></label>
+                                                            {% comment %} <br/> {% endcomment %}
+                                                            <div class="form-control">
+                                                                <span name="gender">
+                                                                    {% for entry in form.category %}
+                                                                        <span>{{ entry }}&nbsp;</span>
+                                                                    {% endfor %}
+                                                                </span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
@@ -388,6 +396,12 @@
                         <div class="form-group">
                             <label class="form-label" for="activities">Activities*</label>
                             <div class="form-control">${selectedValues}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" for="category">Category*</label>
+                            <div class="form-control">${$('input[name=category]:checked', '#myform').val()}</div>
                         </div>
                     </div>
                     <div class="col-md-6">

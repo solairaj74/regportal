@@ -241,9 +241,13 @@ class FilterTeachers(View):
                 domain_id = request.POST.get('domainID')
                 exp = request.POST.get('teachExp')
                 activity = request.POST.get('activity')
+                category = request.POST.get('category')
 
                 teachers = Application.objects.all()
                 # print(domain_id,type(domain_id))
+                if category is not None and category != "":
+                    teachers = teachers.filter(category__contains=category)
+                    
                 if domain_id is not None and domain_id != "":
                     teachers = teachers.filter(domain_expert__contains=domain_id)
 
@@ -272,6 +276,7 @@ class FilterTeachers(View):
                         'domain_expert': '<br>'.join(subject for number, subject in domain if str(number) in teacher.domain_expert), 
                         'activities': '<br>'.join(act for number, act in action if str(number) in teacher.activities), 
                         'other_expert': teacher.other_expert,
+                        'category': teacher.category,
                     }
                     for teacher in teachers
                 ]
