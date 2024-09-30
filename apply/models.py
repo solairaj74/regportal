@@ -229,3 +229,16 @@ class User_Roles(models.Model):
     created_date = models.DateTimeField(blank=True, null=True, auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True,blank=True, null=True,)
     isactive = models.SmallIntegerField(blank=True, null=True, default = 1)
+
+class SurveyDetails(models.Model):
+    id = models.AutoField(primary_key=True)
+    subject = models.CharField(max_length=100)
+    category = models.CharField(max_length=100)
+    book_name = models.TextField(max_length=100)
+    author = models.CharField(max_length=100)
+    publication = models.CharField(max_length=100,null=True)
+    source_link = models.URLField(max_length=250)
+    createdby = models.ForeignKey(User,on_delete=models.PROTECT)
+    is_deleted = models.BooleanField(default=False)
+    created_date = models.DateTimeField(blank=True, null=True, auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True,blank=True, null=True,)

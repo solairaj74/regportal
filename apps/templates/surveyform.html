@@ -1,0 +1,301 @@
+{% extends "layouts/base.html" %}
+{% block title %}
+Survey Form
+{% endblock title %}
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+<style>
+    /* Global reset and styles */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: #f8f9fa;
+        color: #212529;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .container {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        max-width: 900px;
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    h2 {
+        font-size: 28px;
+        color: #343a40;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .form-group select, 
+    .form-group input, 
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+        font-size: 18px; /* Increased font size for select dropdowns */
+        background-color: #e9ecef;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-group select option {
+        font-size: 15px; /* Decreased font size for dropdown options */
+    }
+
+    .form-group input, 
+    .form-group textarea {
+        font-size: 17px; /* Kept the input and textarea font size normal */
+    }
+
+    .form-group select:focus, 
+    .form-group input:focus, 
+    .form-group textarea:focus {
+        border-color: #17a2b8;
+        box-shadow: 0 4px 12px rgba(23, 162, 184, 0.2);
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        background-color: #17a2b8;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s;
+    }
+
+    button:hover {
+        background-color: #138496;
+        transform: translateY(-2px);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+    /* Table styling */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        table-layout: fixed;
+    }
+
+    table th, table td {
+        padding: 16px;
+        border: 1px solid #dee2e6;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    table th {
+        background-color: #f8f9fa;
+        font-weight: bold;
+        color: #495057;
+    }
+
+    table td {
+        word-wrap: break-word;
+    }
+
+    table a {
+        color: #17a2b8;
+        text-decoration: none;
+        word-break: break-word;
+    }
+
+    table a:hover {
+        text-decoration: underline;
+    }
+
+    /* Button styling inside table */
+    .delete-btn {
+        background-color: #dc3545;
+        color: #fff;
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+        text-align: center;
+        width: 100%;
+    }
+
+    .delete-btn:hover {
+        background-color: #c82333;
+    }
+
+    /* Responsive styles for mobile */
+    @media (max-width: 768px) {
+        table th, table td {
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        h2 {
+            font-size: 24px;
+        }
+
+        .delete-btn {
+            font-size: 14px;
+            padding: 6px 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        table th, table td {
+            font-size: 12px;
+        }
+
+        h2 {
+            font-size: 18px;
+        }
+    }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+<div class="container">
+    <h2>Survey Form</h2>
+    <form id="surveyForm" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="subject">Subject:</label>
+            <select id="subject" name="subject" required>
+                <option value="">Select Subject</option>
+                <option value="English Grammar">English Grammar</option>
+                <option value="Analytical Reasoning">Analytical Reasoning</option>
+                <option value="Verbal Reasoning">Verbal Reasoning</option>
+                <option value="Non-Verbal Reasoning">Non-Verbal Reasoning</option>
+                <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+                <option value="General Awareness">General Awareness</option>
+                <option value="General Intelligence">General Intelligence</option>
+                <option value="General Knowledge">General Knowledge</option>
+                <option value="Logical Reasoning">Logical Reasoning</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <select id="category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="SSC">SSC</option>
+                <option value="HSC">HSC</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Graduation">Graduation</option>
+                <option value="Post Graduation">Post Graduation</option>
+                <option value="Others">Others</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="bookName">Book Name:</label>
+            <textarea id="bookName" name="bookName" placeholder="Enter Book Name" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="authorName">Author:</label>
+            <input type="text" id="authorName" name="authorName" placeholder="Enter Author Name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="publicationName">Publication (Optional):</label>
+            <input type="text" id="publicationName" name="publicationName" placeholder="Enter Publication Name">
+        </div>
+
+        <div class="form-group">
+            <label for="bookLink">Link to Source:</label>
+            <input type="url" id="bookLink" name="bookLink" placeholder="Enter Book Link" required>
+        </div>
+
+        <button type="submit">Add Book</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>Books List</h2>
+    <table id="booksTable">
+        <thead>
+            <tr>
+                <th>Book Name</th>
+                <th>Author</th>
+                <th>Publication</th>
+                <th>Link</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for details in data %}
+            <tr>
+                <td>{{ details.book_name }}</td>
+                <td>{{ details.author }}</td>
+                <td>{{ details.publication }}</td>
+                <td><a href="{{ details.source_link }}" target="_blank">View Source</a></td>
+                <td><button type="button" class="delete-btn" data-id="{{ details.id }}">Delete</button></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}
+
+<!-- Specific Page JS goes HERE -->
+{% block javascripts %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('.delete-btn').on('click', function() {
+        var bookId = $(this).data('id');
+
+        if (confirm("Are you sure you want to delete this book?")) {
+            $.ajax({
+                url: `/delete-book/${bookId}/`,  // Make sure the URL matches your Django URL pattern
+                type: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'  // Include the CSRF token
+                },
+                success: function(response) {
+                    alert(response.message);
+                    location.reload(); // Optionally refresh the page
+                },
+                error: function(xhr) {
+                    alert("Error deleting the book: " + xhr.responseJSON.message);
+                }
+            });
+        }
+    });
+});
+</script>
+{% endblock javascripts %}

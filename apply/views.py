@@ -6,10 +6,12 @@ from django.shortcuts import redirect, render
 from django.contrib import messages
 
 from . import forms
-from .models import Application,User,Subjects,User_Roles
+from .models import Application,User,Subjects,User_Roles,SurveyDetails
 
 from apps.authentication.views import send_registration_success_email
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views import View
 
 # Create your views here.
 
@@ -242,3 +244,37 @@ def ac_activate(request,id):
     except Exception as e:
         print("Error in downlaod the excel sheet report",e)
         return('/')
+    
+class SurveyResponse(LoginRequiredMixin,View):
+
+    def get(self,request):
+        data = SurveyDetails.objects.filter(createdby=request.user)
+        return render(request,'surveyform.html',{'data':data})
+    
+    def post(self,request):
+        subject = request.POST.get('subject')
+        category = request.POST.get('category')
+        book_name = request.POST.get('bookName')
+        author = request.POST.get('authorName')
+        publication = request.POST.get('publicationName')
+        source_link = request.POST.get('bookLink')
+
+        details = SurveyDetails()
+        details.subject = subject
+        details.category = category
+        details.book_name = book_name
+        details.author = author
+        details.publication = publication
+        details.source_link = source_link
+        details.createdby = request.user
+        details.save()
+        return redirect('/survey')
+    
+
+def delete_book(request, book_id):
+    try:
+        book = SurveyDetails.objects.get(id=book_id)
+        book.delete()
+        return JsonResponse({"message": "Book deleted successfully"}, status=200)
+    except SurveyDetails.DoesNotExist:
+        return JsonResponse({"message": "Book not found"}, status=404)
