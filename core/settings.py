@@ -100,9 +100,9 @@ WSGI_APPLICATION = 'core.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'vetportal',
-        'USER': 'postgres',
-        'PASSWORD': 'postgres',
+        'NAME': 'omkar',
+        'USER': 'boss',
+        'PASSWORD': 'boss',
         'HOST': 'localhost',
         'PORT': '5432',
 
