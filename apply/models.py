@@ -232,12 +232,21 @@ class User_Roles(models.Model):
 
 class SurveyDetails(models.Model):
     id = models.AutoField(primary_key=True)
+<<<<<<< HEAD
     subject = models.CharField(max_length=1000)
     category = models.CharField(max_length=1000)
     book_name = models.TextField(max_length=1000)
     author = models.CharField(max_length=1000)
     publication = models.CharField(max_length=1000,null=True)
     source_link = models.URLField(max_length=2500)
+=======
+    subject = models.CharField(max_length=100)
+    category = models.CharField(max_length=100)
+    book_name = models.TextField(max_length=100)
+    author = models.CharField(max_length=100)
+    publication = models.CharField(max_length=100,null=True)
+    source_link = models.URLField(max_length=250)
+>>>>>>> origin/viswanath
     createdby = models.ForeignKey(User,on_delete=models.PROTECT)
     is_deleted = models.BooleanField(default=False)
     created_date = models.DateTimeField(blank=True, null=True, auto_now_add=True)
