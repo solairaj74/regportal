@@ -21,8 +21,8 @@ urlpatterns = [
     path('ac_activate/<int:id>', ac_activate, name="ac_activate"),
     path('PasswordReset/', PasswordReset.as_view(), name="PasswordReset"), 
     path('FilterTeachers/', FilterTeachers.as_view(), name='FilterTeachers'),
-    path('survey',SurveyResponse.as_view(),name='survey'),
-    path('delete-book/<int:book_id>/', delete_book, name='delete_book'),
+    path('survey',SurveyResponse.as_view() ,name='survey'),
+    path('delete-book/<int:book_id>/', delete_book , name='delete_book'),
 
 
 

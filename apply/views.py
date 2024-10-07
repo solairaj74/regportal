@@ -248,27 +248,34 @@ def ac_activate(request,id):
 class SurveyResponse(LoginRequiredMixin,View):
 
     def get(self,request):
-        data = SurveyDetails.objects.filter(createdby=request.user)
-        return render(request,'surveyform.html',{'data':data})
-    
+        try:
+            data = SurveyDetails.objects.filter(createdby=request.user)
+            return render(request,'surveyform.html',{'data':data})
+        except Exception as e:
+            print('Error',str(e))
+            return('/')
     def post(self,request):
-        subject = request.POST.get('subject')
-        category = request.POST.get('category')
-        book_name = request.POST.get('bookName')
-        author = request.POST.get('authorName')
-        publication = request.POST.get('publicationName')
-        source_link = request.POST.get('bookLink')
+        try:
+            subject = request.POST.get('subject')
+            category = request.POST.get('category')
+            book_name = request.POST.get('bookName')
+            author = request.POST.get('authorName')
+            publication = request.POST.get('publicationName')
+            source_link = request.POST.get('bookLink')
 
-        details = SurveyDetails()
-        details.subject = subject
-        details.category = category
-        details.book_name = book_name
-        details.author = author
-        details.publication = publication
-        details.source_link = source_link
-        details.createdby = request.user
-        details.save()
-        return redirect('/survey')
+            details = SurveyDetails()
+            details.subject = subject
+            details.category = category
+            details.book_name = book_name
+            details.author = author
+            details.publication = publication
+            details.source_link = source_link
+            details.createdby = request.user
+            details.save()
+            return redirect('/survey')
+        except Exception as e:
+            print('Error',str(e))
+            return redirect('/')
     
 
 def delete_book(request, book_id):
