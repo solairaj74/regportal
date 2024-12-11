@@ -31,12 +31,14 @@
     </style>
 {% endblock stylesheets %}
 {% block content %}
+{% if is_doctore == False %}
 {% include 'layouts/renumeration.html' %}
-    <div >
-        <!-- [ Main Content ] start -->
-        <!--suppress ALL -->
-        <div>
-            <div>
+{% endif %}
+<div class="top-container-div">
+    <!-- [ Main Content ] start -->
+    <!--suppress ALL -->
+    <div style="margin-top: 26px;">
+        <div class="pcoded-content">
                 <!-- [ Main Content ] start -->
                 <div class="row">
                     <!-- [ sample-page ] start -->

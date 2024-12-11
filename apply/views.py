@@ -1,12 +1,12 @@
 import datetime
 import json
-
+import xlrd
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.contrib import messages
 
 from . import forms
-from .models import Application,User,Subjects,User_Roles,SurveyDetails
+from .models import Application,User,Subjects,User_Roles,SurveyDetails,Doctors_list
 
 from apps.authentication.views import send_registration_success_email
 from django.contrib.auth.decorators import login_required
@@ -92,7 +92,10 @@ def fetch_city_name(city_id):
 
 @login_required(login_url="/login/")
 def application_save_view(request):
-    # print(request.user.email)
+    is_doctor = False
+    emailids = Doctors_list.objects.values_list('email_id', flat=True)
+    if request.user.email in emailids:
+        is_doctor = True
     if request.method == "GET":
 
         if request.user.email != None and Application.objects.filter(email_id=request.user.email).exists():
@@ -152,6 +155,7 @@ def application_save_view(request):
 
             context = {
                 "info": data,
+                'is_doctore':is_doctor,
                 # 'username': request.user.username
             }
 
@@ -159,8 +163,12 @@ def application_save_view(request):
 
             return render(request, 'preapplied_preview.html', context)
         else:
+            
+            
+           
             context = {'form': forms.ApplicationForm(
                 initial={'email_id': request.user.email}),
+                'is_doctore':is_doctor,
                 }
             return render(request, 'application.html', context)
 

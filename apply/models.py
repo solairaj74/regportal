@@ -242,3 +242,12 @@ class SurveyDetails(models.Model):
     is_deleted = models.BooleanField(default=False)
     created_date = models.DateTimeField(blank=True, null=True, auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True,blank=True, null=True)
+
+class Doctors_list(models.Model):
+    id = models.AutoField(primary_key=True)
+    email_id = models.EmailField()
+    phone_number = models.CharField(max_length=20,null=True,blank=True)
+    isactive = models.SmallIntegerField(default=1,null=True, blank=True)
+    created_date = models.DateTimeField(blank=True, null=True, auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True,blank=True, null=True)
+    createdby = models.ForeignKey(User,on_delete=models.PROTECT)
