@@ -1,6 +1,5 @@
 import datetime
 import json
-import xlrd
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.contrib import messages
