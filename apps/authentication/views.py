@@ -176,31 +176,21 @@ def register_user(request):
         form = SignUpForm(request.POST)
 
         if form.is_valid():
-            # try:
+            # Save the user and activate immediately
             user = form.save(commit=False)
-            user.is_active=False
-            
+            user.is_active = True  # Activate the user immediately
             user.save()
-            
-            activateEmail(request, user, form.cleaned_data.get('email'))
-            
-            #cus_send_mail(request, user, form.cleaned_data.get('email'))
 
+            # Authenticate and log the user in
             username = form.cleaned_data.get("username")
             raw_password = form.cleaned_data.get("password1")
             user = authenticate(username=username, password=raw_password)
-            
-            msg = '<h5>Please check your email inbox for account activation email and then login.</h5><br><h5>If the mail does not appear in the Inbox, please check the spam folder</h5><br>'
-            success = True    
-            # except Exception as e:
-            #     print("Exception occurred")
-            #     print(e)
-            #     success=False
-
-            # return redirect("/login/")
+            if user is not None:
+                login(request, user)  # Log in the user automatically
+                return redirect('login')  # Redirect to login page
 
         else:
-            msg = ''
+            msg = 'Form is not valid. Please correct the errors below.'
             print(form.errors)
     else:
         form = SignUpForm()
@@ -217,14 +207,14 @@ def send_registration_success_email(mail_subject, to_email, username, protocol):
 
     plain_message = strip_tags(html_message)
 
-    send_mail(
-        mail_subject, 
-        plain_message, 
-        settings.EMAIL_HOST_USER, 
-        [to_email],
-        fail_silently=False,
-        html_message=html_message
-    )
+    # send_mail(
+    #     mail_subject, 
+    #     plain_message, 
+    #     settings.EMAIL_HOST_USER, 
+    #     [to_email],
+    #     fail_silently=False,
+    #     html_message=html_message
+    # )
     
     
 def returnCaptcha(request):
